@@ -220,7 +220,7 @@
         const trail = el('polyline', { fill: 'none', stroke: ACCENT, 'stroke-width': 1.5, 'stroke-opacity': 0.5, 'stroke-dasharray': '2 4', 'stroke-linecap': 'round' }, back);
         const cone = el('polygon', { fill: 'rgba(31,79,224,0.06)', stroke: 'rgba(31,79,224,0.35)', 'stroke-width': 1, 'stroke-dasharray': '3 3' }, back);
         const obj = el('g', {}, back);
-        const objRect = el('rect', { width: 34, height: 34, rx: 4, fill: 'rgba(255,255,255,0.9)', stroke: INK, 'stroke-width': 1.4, 'stroke-dasharray': '4 3' }, obj);
+        const objRect = el('rect', { width: 34, height: 34, rx: 8, fill: 'rgba(255,255,255,0.9)', stroke: INK, 'stroke-width': 1.4, 'stroke-dasharray': '4 3' }, obj);
         const objLbl = el('text', { 'font-family': 'JetBrains Mono, monospace', 'font-size': 10.5, fill: '#6b7180' }, obj);
         objLbl.textContent = 'object';
         const hand = createHandRenderer(svg, { bone: 2.4, joint: 3.6, tip: 5 });
@@ -445,10 +445,7 @@
     function initHeader() {
         const hdr = document.getElementById('hdr');
         const btn = document.getElementById('menu-btn');
-        const onScroll = () => hdr && hdr.classList.toggle('scrolled', window.scrollY > 8);
-        window.addEventListener('scroll', onScroll, { passive: true });
-        onScroll();
-        if (btn && hdr) {
+                if (btn && hdr) {
             btn.addEventListener('click', () => {
                 const open = hdr.classList.toggle('open');
                 btn.setAttribute('aria-expanded', String(open));

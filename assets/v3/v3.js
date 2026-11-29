@@ -1,0 +1,553 @@
+/* Sverkaus v3 — hand-keypoint illustrations, episode viewer, UI */
+(function () {
+    'use strict';
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const SVGNS = 'http://www.w3.org/2000/svg';
+    const ACCENT = '#1f4fe0';
+    const INK = '#0b0d12';
+
+    /* ------------------------------------------------------------------
+       Parametric 21-keypoint hand (MediaPipe topology)
+       Local frame: wrist at origin, fingers toward -y, palm normal +z.
+    ------------------------------------------------------------------ */
+    const FINGERS = [
+        { b: [-22, -18, 4], a: -2.30, L: [28, 23, 19] }, // thumb (CMC base)
+        { b: [-25, -80, 0], a: -1.73, L: [37, 23, 19] }, // index
+        { b: [-8, -86, 0],  a: -1.60, L: [41, 26, 20] }, // middle
+        { b: [9, -82, 0],   a: -1.48, L: [38, 24, 19] }, // ring
+        { b: [24, -71, 0],  a: -1.35, L: [30, 20, 17] }  // pinky
+    ];
+    const BONES = [
+        [0, 1], [1, 2], [2, 3], [3, 4],
+        [0, 5], [5, 6], [6, 7], [7, 8],
+        [5, 9], [9, 10], [10, 11], [11, 12],
+        [9, 13], [13, 14], [14, 15], [15, 16],
+        [13, 17], [0, 17], [17, 18], [18, 19], [19, 20]
+    ];
+    const TIPS = [4, 8, 12, 16, 20];
+
+    function handLocal(p) {
+        const pts = [[0, 0, 0]];
+        FINGERS.forEach((fg, i) => {
+            const f = p.f[i];
+            let a = fg.a;
+            const spread = p.spread || 0;
+            if (i === 1) a -= spread * 0.14;
+            if (i === 3) a += spread * 0.1;
+            if (i === 4) a += spread * 0.22;
+            let bend = [0, 0, 1];
+            if (i === 0) {
+                const opp = p.opp || 0;
+                a += opp * 0.95;
+                // thumb curls toward palm centre as it opposes
+                bend = norm([0.55 * opp, -0.15 * opp, 1]);
+            }
+            const d = [Math.cos(a), Math.sin(a), 0];
+            let pt = fg.b.slice();
+            pts.push(pt.slice());
+            let cum = 0;
+            for (let s = 0; s < 3; s++) {
+                cum += f[s];
+                const c = Math.cos(cum), sn = Math.sin(cum);
+                const v = [d[0] * c + bend[0] * sn, d[1] * c + bend[1] * sn, d[2] * c + bend[2] * sn];
+                pt = [pt[0] + fg.L[s] * v[0], pt[1] + fg.L[s] * v[1], pt[2] + fg.L[s] * v[2]];
+                pts.push(pt.slice());
+            }
+        });
+        // contact constraint: pull thumb tip and index tip together for a pinch
+        const w = p.pinch || 0;
+        if (w > 0) {
+            const T4 = pts[4], I8 = pts[8];
+            const d = [I8[0] - T4[0], I8[1] - T4[1], I8[2] - T4[2]];
+            [[2, 0.3], [3, 0.65], [4, 1]].forEach(([j, k]) => { for (let c = 0; c < 3; c++) pts[j][c] += d[c] * w * 0.7 * k; });
+            [[6, 0.2], [7, 0.6], [8, 1]].forEach(([j, k]) => { for (let c = 0; c < 3; c++) pts[j][c] -= d[c] * w * 0.3 * k; });
+        }
+        return pts;
+    }
+
+    function norm(v) { const l = Math.hypot(v[0], v[1], v[2]) || 1; return [v[0] / l, v[1] / l, v[2] / l]; }
+
+    function rotate(pt, rx, ry, rz) {
+        let [x, y, z] = pt;
+        // pitch (x)
+        let c = Math.cos(rx), s = Math.sin(rx);
+        [y, z] = [y * c - z * s, y * s + z * c];
+        // yaw (y)
+        c = Math.cos(ry); s = Math.sin(ry);
+        [x, z] = [x * c + z * s, -x * s + z * c];
+        // roll (z)
+        c = Math.cos(rz); s = Math.sin(rz);
+        [x, y] = [x * c - y * s, x * s + y * c];
+        return [x, y, z];
+    }
+
+    function project(pose, view) {
+        const local = handLocal(pose);
+        const F = 520;
+        return local.map(p => {
+            const lp = [p[0], p[1] + 70, p[2]]; // rotate about palm centre
+            const r = rotate(lp, view.rx, view.ry, view.rz || 0);
+            const k = F / (F - r[2]);
+            return [view.ox + (view.mirror ? -1 : 1) * view.k * r[0] * k, view.oy + view.k * (r[1] - 70) * k, r[2]];
+        });
+    }
+
+    function projectLocal(pt, view) {
+        const F = 520;
+        const r = rotate([pt[0], pt[1] + 70, pt[2]], view.rx, view.ry, view.rz || 0);
+        const k = F / (F - r[2]);
+        return [view.ox + (view.mirror ? -1 : 1) * view.k * r[0] * k, view.oy + view.k * (r[1] - 70) * k];
+    }
+
+    /* ------------------------------------------------------------------
+       SVG hand renderer
+    ------------------------------------------------------------------ */
+    function el(tag, attrs, parent) {
+        const n = document.createElementNS(SVGNS, tag);
+        for (const k in attrs) n.setAttribute(k, attrs[k]);
+        if (parent) parent.appendChild(n);
+        return n;
+    }
+
+    function createHandRenderer(svg, opts) {
+        opts = opts || {};
+        const gBack = el('g', {}, svg);
+        const gPalm = el('path', { fill: 'rgba(11,13,18,0.035)', stroke: 'none' }, svg);
+        const gBones = el('g', { stroke: INK, 'stroke-width': opts.bone || 2.2, 'stroke-linecap': 'round' }, svg);
+        const gJoints = el('g', {}, svg);
+        const lines = BONES.map(() => el('line', {}, gBones));
+        const dots = [];
+        for (let i = 0; i < 21; i++) {
+            const isTip = TIPS.includes(i);
+            dots.push(el('circle', {
+                r: isTip ? (opts.tip || 4.6) : (opts.joint || 3.4),
+                fill: isTip ? ACCENT : '#fff',
+                stroke: isTip ? ACCENT : INK,
+                'stroke-width': isTip ? 0 : 1.6
+            }, gJoints));
+        }
+        return {
+            back: gBack,
+            draw(P) {
+                BONES.forEach((b, i) => {
+                    const a = P[b[0]], c = P[b[1]];
+                    const ln = lines[i];
+                    ln.setAttribute('x1', a[0].toFixed(1)); ln.setAttribute('y1', a[1].toFixed(1));
+                    ln.setAttribute('x2', c[0].toFixed(1)); ln.setAttribute('y2', c[1].toFixed(1));
+                    // depth cue: nearer bones darker
+                    const depth = (a[2] + c[2]) / 2;
+                    ln.setAttribute('stroke-opacity', Math.max(0.35, Math.min(1, 0.75 + depth / 120)).toFixed(2));
+                });
+                P.forEach((p, i) => {
+                    dots[i].setAttribute('cx', p[0].toFixed(1));
+                    dots[i].setAttribute('cy', p[1].toFixed(1));
+                });
+                const palm = [0, 1, 5, 9, 13, 17].map(i => P[i]);
+                gPalm.setAttribute('d', 'M' + palm.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('L') + 'Z');
+            }
+        };
+    }
+
+    /* ------------------------------------------------------------------
+       Pose helpers
+    ------------------------------------------------------------------ */
+    const POSES = {
+        open:    { f: [[0.12, 0.12, 0.08], [0.12, 0.1, 0.06], [0.1, 0.1, 0.06], [0.12, 0.1, 0.06], [0.16, 0.12, 0.08]], opp: 0.1, spread: 0.6 },
+        relaxed: { f: [[0.2, 0.25, 0.2], [0.3, 0.35, 0.25], [0.35, 0.4, 0.3], [0.4, 0.45, 0.3], [0.45, 0.5, 0.35]], opp: 0.35, spread: 0.3 },
+        preshape:{ f: [[0.3, 0.35, 0.25], [0.55, 0.5, 0.3], [0.4, 0.45, 0.25], [0.5, 0.55, 0.3], [0.6, 0.55, 0.35]], opp: 0.85, spread: 0.35, pinch: 0.15 },
+        pinch:   { f: [[0.4, 0.5, 0.35], [0.85, 0.8, 0.5], [0.5, 0.55, 0.3], [0.6, 0.65, 0.35], [0.7, 0.65, 0.4]], opp: 1.1, spread: 0.25, pinch: 1 },
+        slip:    { f: [[0.25, 0.3, 0.2], [0.55, 0.5, 0.3], [0.45, 0.5, 0.3], [0.55, 0.6, 0.35], [0.65, 0.6, 0.4]], opp: 0.8, spread: 0.3, pinch: 0.35 },
+        power:   { f: [[0.45, 0.6, 0.45], [1.15, 1.35, 0.85], [1.2, 1.4, 0.9], [1.2, 1.4, 0.9], [1.15, 1.35, 0.85]], opp: 0.85, spread: 0.0 },
+        flat:    { f: [[0.1, 0.08, 0.05], [0.08, 0.06, 0.04], [0.06, 0.05, 0.04], [0.08, 0.06, 0.04], [0.1, 0.08, 0.05]], opp: 0.05, spread: 0.55 },
+        top:     { f: [[0.3, 0.35, 0.25], [0.75, 0.9, 0.55], [0.8, 0.95, 0.6], [0.8, 0.95, 0.6], [0.8, 0.9, 0.55]], opp: 0.7, spread: 0.25 }
+    };
+
+    function lerp(a, b, t) { return a + (b - a) * t; }
+    function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+    function mixPose(A, B, t) {
+        return {
+            f: A.f.map((row, i) => row.map((v, j) => lerp(v, B.f[i][j], t))),
+            opp: lerp(A.opp, B.opp, t),
+            spread: lerp(A.spread, B.spread, t),
+            pinch: lerp(A.pinch || 0, B.pinch || 0, t)
+        };
+    }
+
+    /* ------------------------------------------------------------------
+       HERO: looping episode — reach, grasp, slip, recover, place, release
+    ------------------------------------------------------------------ */
+    const T = 8.0;
+    const KEYS = [
+        { t: 0.0, pose: 'open',     tx: 70,  ty: -30, force: 0.0 },
+        { t: 1.5, pose: 'preshape', tx: 18,  ty: 0,   force: 0.02 },
+        { t: 2.6, pose: 'pinch',    tx: 0,   ty: 10,  force: 0.88 },
+        { t: 3.7, pose: 'pinch',    tx: -10, ty: -14, force: 0.84 },
+        { t: 4.1, pose: 'slip',     tx: -12, ty: -6,  force: 0.22 },
+        { t: 4.8, pose: 'pinch',    tx: -14, ty: -12, force: 0.95 },
+        { t: 6.4, pose: 'pinch',    tx: -50, ty: 6,   force: 0.86 },
+        { t: 7.2, pose: 'open',     tx: -56, ty: -6,  force: 0.03 },
+        { t: 8.0, pose: 'open',     tx: 70,  ty: -30, force: 0.0 }
+    ];
+    const EVENTS = [
+        { t: 0.0, k: 'REACH', c: '' },
+        { t: 2.6, k: 'GRASP', c: '' },
+        { t: 4.0, k: 'SLIP', c: 'slip' },
+        { t: 4.8, k: 'RECOVER', c: 'recover' },
+        { t: 5.8, k: 'PLACE', c: '' },
+        { t: 7.2, k: 'RELEASE', c: '' }
+    ];
+
+    function sampleKeys(t) {
+        let i = 0;
+        while (i < KEYS.length - 2 && t >= KEYS[i + 1].t) i++;
+        const A = KEYS[i], B = KEYS[i + 1];
+        const u = ease(Math.max(0, Math.min(1, (t - A.t) / (B.t - A.t))));
+        // jumping back to start at loop end: fade via 'open' anyway
+        return {
+            pose: mixPose(POSES[A.pose], POSES[B.pose], u),
+            tx: lerp(A.tx, B.tx, u), ty: lerp(A.ty, B.ty, u),
+            force: lerp(A.force, B.force, u)
+        };
+    }
+
+    function initHero() {
+        const svg = document.getElementById('hero-hand');
+        if (!svg) return;
+
+        // wrist camera FOV cone + object + trail live behind the hand
+        const back = el('g', {}, svg);
+        const trail = el('polyline', { fill: 'none', stroke: ACCENT, 'stroke-width': 1.5, 'stroke-opacity': 0.5, 'stroke-dasharray': '2 4', 'stroke-linecap': 'round' }, back);
+        const cone = el('polygon', { fill: 'rgba(31,79,224,0.06)', stroke: 'rgba(31,79,224,0.35)', 'stroke-width': 1, 'stroke-dasharray': '3 3' }, back);
+        const obj = el('g', {}, back);
+        const objRect = el('rect', { width: 34, height: 34, rx: 4, fill: 'rgba(255,255,255,0.9)', stroke: INK, 'stroke-width': 1.4, 'stroke-dasharray': '4 3' }, obj);
+        const objLbl = el('text', { 'font-family': 'JetBrains Mono, monospace', 'font-size': 10.5, fill: '#6b7180' }, obj);
+        objLbl.textContent = 'object';
+        const hand = createHandRenderer(svg, { bone: 2.4, joint: 3.6, tip: 5 });
+        const cam = el('g', {}, svg);
+        const camBody = el('rect', { width: 18, height: 12, rx: 2.5, fill: INK }, cam);
+        const camLbl = el('text', { 'font-family': 'JetBrains Mono, monospace', 'font-size': 10.5, fill: '#6b7180' }, cam);
+        camLbl.textContent = 'wrist cam';
+
+        const ro = document.getElementById('ro-t');
+        const roEv = document.getElementById('ro-ev');
+        const playhead = document.getElementById('playhead');
+        const tracks = document.getElementById('tracks');
+        const evRow = document.getElementById('events');
+        const tactile = document.getElementById('tactile');
+
+        // static tactile waveform for the whole loop
+        if (tactile) {
+            let d = '';
+            for (let x = 0; x <= 400; x += 2) {
+                const t = (x / 400) * T;
+                const f = sampleKeys(Math.min(t, T - 0.001)).force;
+                const noise = Math.sin(x * 0.9) * 0.04 + Math.sin(x * 2.3) * 0.03;
+                const y = 11 - Math.max(0, f + (f > 0.1 ? noise : 0)) * 10;
+                d += (x === 0 ? 'M' : 'L') + x + ' ' + y.toFixed(2);
+            }
+            el('path', { d: d + 'L400 12L0 12Z', fill: 'rgba(31,79,224,0.16)' }, tactile);
+            el('path', { d, fill: 'none', stroke: ACCENT, 'stroke-width': 1.2, 'vector-effect': 'non-scaling-stroke' }, tactile);
+        }
+        if (evRow) {
+            EVENTS.slice(1).forEach(e => {
+                const s = document.createElement('span');
+                s.className = 'ev ' + e.c;
+                s.textContent = e.k.toLowerCase();
+                s.style.left = (e.t / T * 100) + '%';
+                evRow.appendChild(s);
+            });
+        }
+
+        const trailPts = [];
+        let lastEv = '';
+
+        function frame(t) {
+            const s = sampleKeys(t);
+            const view = { rx: 0.22, ry: -0.66 + Math.sin(t / T * Math.PI * 2) * 0.1, rz: 0.06, k: 1.5, ox: 300 + s.tx, oy: 318 + s.ty };
+            const P = project(s.pose, view);
+
+            // object between thumb & index once grasped
+            const mx = (P[4][0] + P[8][0]) / 2, my = (P[4][1] + P[8][1]) / 2;
+            const grasped = s.force > 0.5;
+            if (t < 2.4) {
+                // object waits at the grasp location
+                const gp = project(POSES.pinch, { rx: 0.22, ry: -0.66 + Math.sin(2.6 / T * Math.PI * 2) * 0.1, rz: 0.06, k: 1.5, ox: 300, oy: 328 });
+                const gx = (gp[4][0] + gp[8][0]) / 2, gy = (gp[4][1] + gp[8][1]) / 2;
+                objRect.setAttribute('x', gx - 17); objRect.setAttribute('y', gy - 17);
+                objLbl.setAttribute('x', gx - 17); objLbl.setAttribute('y', gy + 32);
+                obj.setAttribute('opacity', 1);
+            } else if (t < 7.3) {
+                const sag = (t > 4.0 && t < 4.8) ? Math.sin((t - 4.0) / 0.8 * Math.PI) * 9 : 0;
+                objRect.setAttribute('x', mx - 17); objRect.setAttribute('y', my - 17 + sag);
+                objLbl.setAttribute('x', mx - 17); objLbl.setAttribute('y', my + 32 + sag);
+                obj.setAttribute('opacity', 1);
+            } else {
+                obj.setAttribute('opacity', Math.max(0, 1 - (t - 7.3) / 0.4));
+            }
+            objRect.setAttribute('stroke', grasped ? ACCENT : INK);
+
+            // wrist camera + FOV cone
+            const camPt = projectLocal([4, 18, 26], view);
+            camBody.setAttribute('x', camPt[0] - 9); camBody.setAttribute('y', camPt[1] - 6);
+            camLbl.setAttribute('x', camPt[0] + 14); camLbl.setAttribute('y', camPt[1] + 22);
+            cone.setAttribute('points', [camPt, P[8], P[12], P[16]].map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' '));
+
+            // index-tip trajectory
+            trailPts.push([P[8][0], P[8][1]]);
+            if (trailPts.length > 70) trailPts.shift();
+            trail.setAttribute('points', trailPts.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' '));
+
+            hand.draw(P);
+
+            if (ro) ro.textContent = t.toFixed(2) + ' s';
+            let ev = EVENTS[0];
+            EVENTS.forEach(e => { if (t >= e.t) ev = e; });
+            if (roEv && ev.k !== lastEv) {
+                roEv.textContent = ev.k;
+                roEv.className = 'viewer-event ' + ev.c;
+                lastEv = ev.k;
+            }
+            if (playhead && tracks && evRow) {
+                const tb = tracks.getBoundingClientRect();
+                const bb = evRow.getBoundingClientRect();
+                playhead.style.left = (bb.left - tb.left + (t / T) * bb.width) + 'px';
+            }
+        }
+
+        if (reduceMotion) { frame(3.0); return; }
+
+        let running = false, start = null, raf = 0, offset = 0;
+        function loop(ts) {
+            if (!running) return;
+            if (start === null) start = ts - offset * 1000;
+            const t = ((ts - start) / 1000) % T;
+            offset = t;
+            if (t < 0.05) trailPts.length = 0;
+            frame(t);
+            raf = requestAnimationFrame(loop);
+        }
+        frame(0);
+        const io = new IntersectionObserver(entries => {
+            entries.forEach(en => {
+                if (en.isIntersecting && !running) { running = true; start = null; raf = requestAnimationFrame(loop); }
+                else if (!en.isIntersecting && running) { running = false; cancelAnimationFrame(raf); }
+            });
+        }, { threshold: 0.05 });
+        io.observe(svg);
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden && running) { running = false; cancelAnimationFrame(raf); }
+        });
+    }
+
+    /* ------------------------------------------------------------------
+       WORKPLACE TILES: one pose per domain, animated once into place
+    ------------------------------------------------------------------ */
+    const DASH = { fill: 'rgba(255,255,255,0.92)', stroke: INK, 'stroke-width': 1.3, 'stroke-dasharray': '4 3', 'stroke-linejoin': 'round' };
+    function avg(P, ids) { return ids.reduce((a, i) => [a[0] + P[i][0] / ids.length, a[1] + P[i][1] / ids.length], [0, 0]); }
+
+    const TILES = {
+        kitchen: {
+            hands: [{ pose: 'top', view: { rx: 0.9, ry: -0.3, rz: 0.05, k: 1.25, ox: 290, oy: 282 } }],
+            obj(g, H) {
+                const P = H[0];
+                const c = avg(P, [6, 10, 14, 18, 3]);
+                const w = Math.hypot(P[5][0] - P[17][0], P[5][1] - P[17][1]) * 1.25, h = w * 1.25;
+                const top = c[1] - h * 0.42;
+                el('path', Object.assign({ d: `M${c[0] - w / 2} ${top} L${c[0] - w / 2 + 6} ${top + h} A ${w / 2 - 6} 9 0 0 0 ${c[0] + w / 2 - 6} ${top + h} L${c[0] + w / 2} ${top}` }, DASH), g);
+                el('ellipse', Object.assign({ cx: c[0], cy: top, rx: w / 2, ry: 10 }, DASH), g);
+                // steam
+                [-14, 0, 14].forEach((dx, i) => el('path', { d: `M${c[0] + dx} ${top - 18} q 6 -10 0 -20 q -6 -10 0 -20`, fill: 'none', stroke: ACCENT, 'stroke-width': 1.3, 'stroke-opacity': 0.55 - i * 0.1, 'stroke-linecap': 'round' }, g));
+            }
+        },
+        workshop: {
+            hands: [{ pose: 'pinch', view: { rx: 0.2, ry: -0.62, rz: 0.1, k: 1.3, ox: 320, oy: 280 } }],
+            obj(g, H) {
+                const P = H[0];
+                const m = [(P[4][0] + P[8][0]) / 2, (P[4][1] + P[8][1]) / 2];
+                el('path', { d: `M${m[0] + 4} ${m[1] + 8} C ${m[0] + 30} ${m[1] + 90}, ${m[0] + 140} ${m[1] + 40}, ${m[0] + 230} ${m[1] + 120}`, stroke: INK, 'stroke-width': 2.2, fill: 'none', 'stroke-opacity': 0.5 }, g);
+                el('rect', { x: m[0] - 11, y: m[1] - 8, width: 22, height: 16, rx: 3, fill: '#fff', stroke: ACCENT, 'stroke-width': 1.6 }, g);
+                const sx = m[0] - 170, sy = m[1] + 40;
+                el('rect', Object.assign({ x: sx, y: sy, width: 64, height: 38, rx: 5 }, DASH), g);
+                el('rect', { x: sx + 22, y: sy + 12, width: 20, height: 14, rx: 2, fill: 'none', stroke: INK, 'stroke-width': 1.2 }, g);
+                el('path', { d: `M${m[0] - 16} ${m[1] + 6} L ${sx + 70} ${sy + 14}`, stroke: ACCENT, 'stroke-width': 1.4, 'stroke-dasharray': '2 4', fill: 'none', 'stroke-linecap': 'round' }, g);
+            }
+        },
+        laundry: {
+            hands: [
+                { pose: 'flat', view: { rx: 0.95, ry: 0.0, rz: 0.28, k: 1.0, ox: 200, oy: 250 } },
+                { pose: 'flat', view: { rx: 0.95, ry: 0.0, rz: 0.28, k: 1.0, ox: 360, oy: 250, mirror: true } }
+            ],
+            obj(g, H) {
+                const pts = H[0].concat(H[1]);
+                const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+                const x0 = Math.min(...xs) - 30, x1 = Math.max(...xs) + 30, y0 = Math.min(...ys) - 18, y1 = Math.max(...ys) + 30;
+                const mx = (x0 + x1) / 2;
+                el('path', Object.assign({ d: `M${x0 + 34} ${y0} Q ${mx} ${y0 - 16} ${x1 - 34} ${y0} L ${x1} ${y1} Q ${mx} ${y1 + 14} ${x0} ${y1} Z` }, DASH), g);
+                el('path', { d: `M${x0 + 30} ${(y0 + y1) / 2 + 10} Q ${mx} ${(y0 + y1) / 2 - 10} ${x1 - 30} ${(y0 + y1) / 2 + 10}`, fill: 'none', stroke: INK, 'stroke-opacity': 0.22, 'stroke-width': 1.2 }, g);
+                el('path', { d: `M${mx - 26} ${y1 + 26} l -26 0 m 6 -5 l -6 5 l 6 5 M${mx + 26} ${y1 + 26} l 26 0 m -6 -5 l 6 5 l -6 5`, fill: 'none', stroke: ACCENT, 'stroke-width': 1.5, 'stroke-linecap': 'round' }, g);
+            }
+        },
+        logistics: {
+            hands: [{ pose: 'preshape', view: { rx: 0.55, ry: -0.3, rz: 3.0, k: 0.92, ox: 270, oy: 150 } }],
+            obj(g, H) {
+                const P = H[0];
+                const tipY = Math.max(...[4, 8, 12, 16, 20].map(i => P[i][1]));
+                const c = avg(P, [4, 8, 12, 16, 20]);
+                const w = 150, h = 50, dx = 40, dy = 18;
+                const x = c[0] - w / 2 - dx / 2, y = tipY + 30;
+                el('path', Object.assign({ d: `M${x} ${y + dy} L${x + dx} ${y} L${x + dx + w} ${y} L${x + w} ${y + dy} Z` }, DASH), g);
+                el('path', Object.assign({ d: `M${x} ${y + dy} L${x + w} ${y + dy} L${x + w} ${y + dy + h} L${x} ${y + dy + h} Z` }, DASH), g);
+                el('path', Object.assign({ d: `M${x + w} ${y + dy} L${x + w + dx} ${y} L${x + w + dx} ${y + h} L${x + w} ${y + dy + h} Z` }, DASH), g);
+                el('path', { d: `M${c[0]} ${tipY + 6} l 0 20 m -5 -6 l 5 6 l 5 -6`, fill: 'none', stroke: ACCENT, 'stroke-width': 1.5, 'stroke-linecap': 'round' }, g);
+            }
+        }
+    };
+
+    function initTiles() {
+        document.querySelectorAll('svg[data-hand]').forEach(svg => {
+            const cfg = TILES[svg.dataset.hand];
+            if (!cfg) return;
+            const objLayer = el('g', {}, svg);
+            const renderers = cfg.hands.map(() => createHandRenderer(svg, { bone: 2, joint: 3.1, tip: 4.2 }));
+            cfg.obj(objLayer, cfg.hands.map(h => project(POSES[h.pose], h.view)));
+
+            function drawAt(u) {
+                const e = ease(u);
+                cfg.hands.forEach((h, i) => renderers[i].draw(project(mixPose(POSES.open, POSES[h.pose], e), h.view)));
+                objLayer.setAttribute('opacity', (0.25 + 0.75 * e).toFixed(2));
+            }
+            if (reduceMotion) { drawAt(1); return; }
+            drawAt(0);
+            let animating = false;
+            function play() {
+                if (animating) return;
+                animating = true;
+                const t0 = performance.now();
+                (function step(now) {
+                    const u = Math.min(1, (now - t0) / 1400);
+                    drawAt(u);
+                    if (u < 1) requestAnimationFrame(step); else animating = false;
+                })(t0);
+            }
+            const io = new IntersectionObserver(es => {
+                es.forEach(e => { if (e.isIntersecting) { play(); io.disconnect(); } });
+            }, { threshold: 0.4 });
+            io.observe(svg);
+            const card = svg.closest('.wp');
+            if (card) card.addEventListener('mouseenter', () => { if (!animating) { drawAt(0); play(); } });
+        });
+    }
+
+    /* ------------------------------------------------------------------
+       UI: header, menu, reveal, gate bar, form
+    ------------------------------------------------------------------ */
+    function initHeader() {
+        const hdr = document.getElementById('hdr');
+        const btn = document.getElementById('menu-btn');
+        const onScroll = () => hdr && hdr.classList.toggle('scrolled', window.scrollY > 8);
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+        if (btn && hdr) {
+            btn.addEventListener('click', () => {
+                const open = hdr.classList.toggle('open');
+                btn.setAttribute('aria-expanded', String(open));
+            });
+            hdr.querySelectorAll('.nav a').forEach(a => a.addEventListener('click', () => {
+                hdr.classList.remove('open');
+                btn.setAttribute('aria-expanded', 'false');
+            }));
+        }
+    }
+
+    function initReveal() {
+        const items = document.querySelectorAll('.rv');
+        if (reduceMotion || !('IntersectionObserver' in window)) { items.forEach(i => i.classList.add('in')); return; }
+        const io = new IntersectionObserver(es => {
+            es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+        items.forEach(i => io.observe(i));
+    }
+
+    function initGate() {
+        const bar = document.getElementById('gate-bar');
+        if (!bar || reduceMotion) return;
+        const spans = bar.querySelectorAll('span');
+        spans.forEach(s => { s.style.transform = 'scaleX(0)'; s.style.transition = 'transform 1.1s cubic-bezier(.2,.7,.1,1)'; });
+        const io = new IntersectionObserver(es => {
+            es.forEach(e => {
+                if (e.isIntersecting) {
+                    spans.forEach((s, i) => setTimeout(() => { s.style.transform = 'none'; }, 120 + i * 140));
+                    io.disconnect();
+                }
+            });
+        }, { threshold: 0.5 });
+        io.observe(bar);
+    }
+
+    function initForm() {
+        const form = document.getElementById('form');
+        if (!form) return;
+        const status = document.getElementById('f-status');
+        const submit = document.getElementById('f-submit');
+        const msg = document.getElementById('f-msg');
+        const msgLabel = document.getElementById('f-msg-label');
+        const name = document.getElementById('f-name');
+        let intent = 'Robotics team';
+        const copy = {
+            'Robotics team': { label: 'Task, robot, sensors & format', ph: 'e.g. bimanual towel folding, parallel-jaw gripper, wrist + head RGB, LeRobot', name: 'Jane Doe, Acme Robotics' },
+            'Workplace / site': { label: 'Your site & typical manual work', ph: 'e.g. commercial laundry in Lviv, 20 staff, folding and sorting linen', name: 'Jane Doe, Acme Laundry' }
+        };
+        form.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => {
+            form.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+            intent = b.dataset.intent;
+            msgLabel.textContent = copy[intent].label;
+            msg.placeholder = copy[intent].ph;
+            name.placeholder = copy[intent].name;
+        }));
+        if (form.dataset.default === 'site' || location.hash === '#contact-site') {
+            const siteBtn = form.querySelector('[data-intent="Workplace / site"]');
+            if (siteBtn) siteBtn.click();
+        }
+
+        const setStatus = (cls, html) => { status.className = 'form-status ' + cls; status.innerHTML = html; };
+        form.addEventListener('submit', async e => {
+            e.preventDefault();
+            const fd = new FormData(form);
+            const n = String(fd.get('name') || '').trim();
+            const em = String(fd.get('email') || '').trim();
+            const m = String(fd.get('message') || '').trim();
+            if (!n || !em || !m) { setStatus('err', 'Please fill in all fields.'); return; }
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { setStatus('err', 'Please enter a valid email.'); return; }
+            submit.disabled = true;
+            setStatus('', 'Sending…');
+            const mail = `<a href="mailto:gleb@sverkaus.com?subject=${encodeURIComponent('Sverkaus: ' + n)}&body=${encodeURIComponent(m)}">email us directly</a>`;
+            try {
+                const res = await fetch('/api/partner-inquiry', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name: n, email: em, message: `[${intent}] ${m}`, website: fd.get('website') || '', lang: 'en' })
+                });
+                if (res.ok) { form.reset(); setStatus('ok', 'Thanks — we’ll get back to you shortly.'); }
+                else setStatus('err', 'Couldn’t send. Please ' + mail + '.');
+            } catch {
+                setStatus('err', 'Network error. Please ' + mail + '.');
+            } finally {
+                submit.disabled = false;
+            }
+        });
+    }
+
+    window.__svkHand = { project, POSES, createHandRenderer, el };
+
+    function boot() {
+        initHeader();
+        initReveal();
+        initHero();
+        initTiles();
+        initGate();
+        initForm();
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+    else boot();
+})();

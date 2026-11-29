@@ -442,15 +442,124 @@
     /* ------------------------------------------------------------------
        UI: header, menu, reveal, gate bar, form
     ------------------------------------------------------------------ */
+    /* ------------------------------------------------------------------
+       Liquid-glass header
+       - docks into a floating pill once the page scrolls
+       - pill width = exact content width (measured on a hidden clone)
+       - rim refraction: a displacement map sized to the pill, regenerated
+         whenever the pill changes size (Chromium only; others keep blur)
+    ------------------------------------------------------------------ */
+    const LG_SCALE = 60; // must match feDisplacementMap scale
+
+    function buildGlassMap(W, H) {
+        const c = document.createElement('canvas');
+        c.width = W; c.height = H;
+        const ctx = c.getContext('2d');
+        const img = ctx.createImageData(W, H);
+        const d = img.data;
+        const r = H / 2;
+        const rim = Math.min(14, r * 0.5);          // refracting band width
+        for (let y = 0; y < H; y++) {
+            for (let x = 0; x < W; x++) {
+                const px = x + 0.5, py = y + 0.5;
+                const cx = Math.min(Math.max(px, r), W - r);
+                const dx = px - cx, dy = py - r;
+                const dist = Math.hypot(dx, dy);
+                const depth = r - dist;              // distance inside the edge
+                let vx = 0, vy = 0;
+                if (depth < rim && dist > 0.001) {
+                    const k = Math.max(0, depth);
+                    const t = 1 - k / rim;
+                    // reflect content across the inner rim line, eased in
+                    const off = 2 * (rim - k) * (0.55 + 0.45 * t);
+                    vx = -dx / dist * off;
+                    vy = -dy / dist * off;
+                }
+                const i = (y * W + x) * 4;
+                d[i] = Math.round(Math.min(255, Math.max(0, (0.5 + vx / LG_SCALE) * 255)));
+                d[i + 1] = Math.round(Math.min(255, Math.max(0, (0.5 + vy / LG_SCALE) * 255)));
+                d[i + 2] = 128;
+                d[i + 3] = 255;
+            }
+        }
+        ctx.putImageData(img, 0, 0);
+        return c.toDataURL('image/png');
+    }
+
+    function supportsRefraction() {
+        const ua = navigator.userAgent;
+        const chromium = /Chrome\/|Chromium\/|Edg\//.test(ua) && !/CriOS|FxiOS|EdgiOS/.test(ua);
+        return chromium && window.CSS && CSS.supports('backdrop-filter', 'url(#a)');
+    }
+
     function initHeader() {
         const hdr = document.getElementById('hdr');
+        const bar = document.getElementById('bar');
         const btn = document.getElementById('menu-btn');
-                if (btn && hdr) {
+        if (!hdr || !bar) return;
+
+        // exact docked width: measure a hidden clone in docked state
+        function measureDocked() {
+            const ghost = document.createElement('div');
+            ghost.className = 'hdr docked';
+            ghost.style.cssText = 'position:fixed;visibility:hidden;pointer-events:none;top:-200px;left:0;right:0;';
+            const b = bar.cloneNode(true);
+            b.removeAttribute('id');
+            b.style.cssText = 'width:max-content;transition:none;';
+            b.querySelectorAll('*').forEach(n => { n.style.transition = 'none'; });
+            ghost.appendChild(b);
+            document.body.appendChild(ghost);
+            const w = Math.ceil(b.getBoundingClientRect().width);
+            ghost.remove();
+            hdr.style.setProperty('--bar-dock-w', w + 'px');
+        }
+        measureDocked();
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(measureDocked);
+        window.addEventListener('resize', () => requestAnimationFrame(measureDocked));
+
+        let docked = false, onDark = false, ticking = false;
+        const darkSections = Array.from(document.querySelectorAll('.dark, .ftr'));
+        function onScroll() {
+            ticking = false;
+            const y = window.scrollY;
+            const next = docked ? y > 6 : y > 28;    // hysteresis
+            if (next !== docked) { docked = next; hdr.classList.toggle('docked', docked); }
+            // which material is under the pill's centre line?
+            const probe = 40;
+            const dark = darkSections.some(sec => { const r = sec.getBoundingClientRect(); return r.top <= probe && r.bottom >= probe; });
+            if (dark !== onDark) { onDark = dark; hdr.classList.toggle('on-dark', dark); }
+        }
+        window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+        onScroll();
+
+        // refraction map follows the pill size (incl. during the morph)
+        if (supportsRefraction() && !reduceMotion) {
+            const feImg = document.getElementById('lg-map');
+            const glass = bar.querySelector('.glass');
+            if (feImg && glass && 'ResizeObserver' in window) {
+                document.documentElement.classList.add('lg-refract');
+                let lastW = 0, lastH = 0, pending = false;
+                const update = () => {
+                    pending = false;
+                    const r = glass.getBoundingClientRect();
+                    const W = Math.round(r.width), H = Math.round(r.height);
+                    if (W < 8 || H < 8 || (Math.abs(W - lastW) < 2 && H === lastH)) return;
+                    lastW = W; lastH = H;
+                    feImg.setAttribute('href', buildGlassMap(W, H));
+                    feImg.setAttribute('width', W);
+                    feImg.setAttribute('height', H);
+                };
+                new ResizeObserver(() => { if (!pending) { pending = true; requestAnimationFrame(update); } }).observe(glass);
+                update();
+            }
+        }
+
+        if (btn) {
             btn.addEventListener('click', () => {
                 const open = hdr.classList.toggle('open');
                 btn.setAttribute('aria-expanded', String(open));
             });
-            hdr.querySelectorAll('.nav a').forEach(a => a.addEventListener('click', () => {
+            hdr.querySelectorAll('.mnav a').forEach(a => a.addEventListener('click', () => {
                 hdr.classList.remove('open');
                 btn.setAttribute('aria-expanded', 'false');
             }));

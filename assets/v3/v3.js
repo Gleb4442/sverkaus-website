@@ -457,7 +457,7 @@
         const img = ctx.createImageData(W, H);
         const d = img.data;
         const r = H / 2;
-        const rim = Math.min(14, r * 0.5);          // refracting band width
+        const rim = Math.min(11, r * 0.4);          // refracting band width
         for (let y = 0; y < H; y++) {
             for (let x = 0; x < W; x++) {
                 const px = x + 0.5, py = y + 0.5;
@@ -498,39 +498,81 @@
         if (!hdr || !bar) return;
 
         // exact docked width: measure a hidden clone in docked state
+        let dockW = 600;
         function measureDocked() {
             const ghost = document.createElement('div');
             ghost.className = 'hdr docked';
             ghost.style.cssText = 'position:fixed;visibility:hidden;pointer-events:none;top:-200px;left:0;right:0;';
             const b = bar.cloneNode(true);
             b.removeAttribute('id');
+            b.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
             b.style.cssText = 'width:max-content;transition:none;';
-            b.querySelectorAll('*').forEach(n => { n.style.transition = 'none'; });
+            b.querySelectorAll('*').forEach(n => { n.style.cssText = 'transition:none;'; });
             ghost.appendChild(b);
             document.body.appendChild(ghost);
-            const w = Math.ceil(b.getBoundingClientRect().width);
+            dockW = Math.ceil(b.getBoundingClientRect().width);
             ghost.remove();
-            hdr.style.setProperty('--bar-dock-w', w + 'px');
         }
         measureDocked();
-        if (document.fonts && document.fonts.ready) document.fonts.ready.then(measureDocked);
-        window.addEventListener('resize', () => requestAnimationFrame(measureDocked));
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { measureDocked(); render(); });
+        window.addEventListener('resize', () => requestAnimationFrame(() => { measureDocked(); render(); }));
 
-        let docked = false, onDark = false, ticking = false;
+        /* Scroll-linked morph: progress follows the scroll position over
+           DOCK_RANGE px and is lightly smoothed, so a fast flick still
+           glides instead of snapping. */
+        const DOCK_RANGE = 220;
+        const brandEl = bar.querySelector('.brand');
+        const wordEl = bar.querySelector('.brand-word');
+        const slotEl = bar.querySelector('.brand-slot');
+        const glassEl = bar.querySelector('.glass');
+        const smooth = t => t * t * (3 - 2 * t);
+        const lerpN = (a, b, t) => a + (b - a) * t;
+        let target = 0, cur = 0, morphRaf = 0;
+        let docked = false, onDark = false;
         const darkSections = Array.from(document.querySelectorAll('.pilot-dark-band, .dark'));
-        function onScroll() {
-            ticking = false;
-            const y = window.scrollY;
-            const next = docked ? y > 6 : y > 28;    // hysteresis
-            if (next !== docked) { docked = next; hdr.classList.toggle('docked', docked); if (window.__svkDockKick) window.__svkDockKick(); }
-            // which material is under the pill's centre line?
+
+        function render() {
+            const e = smooth(cur);
+            const gutter = Math.min(30, Math.max(18, window.innerWidth * 0.03));
+            const expW = hdr.clientWidth - 2 * gutter;
+            const mobile = window.innerWidth <= 900;
+            bar.style.width = lerpN(expW, dockW, e).toFixed(1) + 'px';
+            bar.style.height = lerpN(72, 56, e).toFixed(1) + 'px';
+            bar.style.transform = `translate3d(0, ${lerpN(0, 12, e).toFixed(2)}px, 0)`;
+            bar.style.paddingLeft = lerpN(0, mobile ? 8 : 10, e).toFixed(1) + 'px';
+            bar.style.paddingRight = lerpN(0, mobile ? 6 : 8, e).toFixed(1) + 'px';
+            if (glassEl) glassEl.style.opacity = Math.min(1, e * 1.25).toFixed(3);
+            if (wordEl) {
+                const w = Math.max(0, 1 - e * 1.4);
+                wordEl.style.maxWidth = (140 * w).toFixed(1) + 'px';
+                wordEl.style.opacity = w.toFixed(3);
+            }
+            if (brandEl) brandEl.style.gap = (10 * (1 - e)).toFixed(1) + 'px';
+            if (slotEl) { const z = lerpN(38, 36, e).toFixed(1) + 'px'; slotEl.style.width = z; slotEl.style.height = z; }
+
+            const nowDocked = cur > 0.5;
+            if (nowDocked !== docked) { docked = nowDocked; hdr.classList.toggle('docked', docked); }
             const probe = 40;
             const dark = darkSections.some(sec => { const r = sec.getBoundingClientRect(); return r.top <= probe && r.bottom >= probe; });
             if (dark !== onDark) { onDark = dark; hdr.classList.toggle('on-dark', dark); }
             document.documentElement.classList.toggle('on-dark-star', dark && docked);
+            if (window.__svkDockKick) window.__svkDockKick();
         }
-        window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
-        onScroll();
+
+        function step() {
+            const d = target - cur;
+            cur = Math.abs(d) < 0.002 ? target : cur + d * 0.2;
+            render();
+            morphRaf = cur !== target ? requestAnimationFrame(step) : 0;
+        }
+        function onScroll() {
+            target = Math.min(1, Math.max(0, window.scrollY / DOCK_RANGE));
+            if (reduceMotion) { cur = target; render(); return; }
+            if (!morphRaf) morphRaf = requestAnimationFrame(step);
+        }
+        window.addEventListener('scroll', onScroll, { passive: true });
+        target = cur = Math.min(1, Math.max(0, window.scrollY / DOCK_RANGE));
+        render();
 
         // refraction map follows the pill size (incl. during the morph)
         if (supportsRefraction() && !reduceMotion) {
@@ -543,7 +585,7 @@
                     pending = false;
                     const r = glass.getBoundingClientRect();
                     const W = Math.round(r.width), H = Math.round(r.height);
-                    if (W < 8 || H < 8 || (Math.abs(W - lastW) < 2 && H === lastH)) return;
+                    if (W < 8 || H < 8 || (Math.abs(W - lastW) < 4 && Math.abs(H - lastH) < 2)) return;
                     lastW = W; lastH = H;
                     feImg.setAttribute('href', buildGlassMap(W, H));
                     feImg.setAttribute('width', W);

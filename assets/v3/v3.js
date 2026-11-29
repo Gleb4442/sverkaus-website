@@ -4,8 +4,8 @@
 
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const SVGNS = 'http://www.w3.org/2000/svg';
-    const ACCENT = '#1f4fe0';
-    const INK = '#0b0d12';
+    const ACCENT = '#2563eb';
+    const INK = '#0f172a';
 
     /* ------------------------------------------------------------------
        Parametric 21-keypoint hand (MediaPipe topology)
@@ -434,8 +434,7 @@
                 es.forEach(e => { if (e.isIntersecting) { play(); io.disconnect(); } });
             }, { threshold: 0.4 });
             io.observe(svg);
-            const card = svg.closest('.wp');
-            if (card) card.addEventListener('mouseenter', () => { if (!animating) { drawAt(0); play(); } });
+            svg.addEventListener('replay', () => { if (!animating) { drawAt(0); play(); } });
         });
     }
 
@@ -518,16 +517,17 @@
         window.addEventListener('resize', () => requestAnimationFrame(measureDocked));
 
         let docked = false, onDark = false, ticking = false;
-        const darkSections = Array.from(document.querySelectorAll('.dark, .ftr'));
+        const darkSections = Array.from(document.querySelectorAll('.pilot-dark-band, .dark'));
         function onScroll() {
             ticking = false;
             const y = window.scrollY;
             const next = docked ? y > 6 : y > 28;    // hysteresis
-            if (next !== docked) { docked = next; hdr.classList.toggle('docked', docked); }
+            if (next !== docked) { docked = next; hdr.classList.toggle('docked', docked); if (window.__svkDockKick) window.__svkDockKick(); }
             // which material is under the pill's centre line?
             const probe = 40;
             const dark = darkSections.some(sec => { const r = sec.getBoundingClientRect(); return r.top <= probe && r.bottom >= probe; });
             if (dark !== onDark) { onDark = dark; hdr.classList.toggle('on-dark', dark); }
+            document.documentElement.classList.toggle('on-dark-star', dark && docked);
         }
         window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
         onScroll();
@@ -566,81 +566,143 @@
         }
     }
 
-    function initReveal() {
-        const items = document.querySelectorAll('.rv');
-        if (reduceMotion || !('IntersectionObserver' in window)) { items.forEach(i => i.classList.add('in')); return; }
-        const io = new IntersectionObserver(es => {
-            es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-        items.forEach(i => io.observe(i));
-    }
+    /* ------------------------------------------------------------------
+       Mascot dock: the hero star rises 1:1 with scroll (never dips, never
+       overlaps the headline) and lands in the glass pill's brand slot.
+       The slot moves while the pill morphs, so the target is re-read
+       every frame for a short window after any change.
+    ------------------------------------------------------------------ */
+    function initMascot() {
+        const carrier = document.getElementById('logo-dock-carrier');
+        const heroSlot = document.getElementById('logo-hero-slot');
+        const navSlot = document.getElementById('brand-slot');
+        if (!carrier || !navSlot) return;
 
-    function initGate() {
-        const bar = document.getElementById('gate-bar');
-        if (!bar || reduceMotion) return;
-        const spans = bar.querySelectorAll('span');
-        spans.forEach(s => { s.style.transform = 'scaleX(0)'; s.style.transition = 'transform 1.1s cubic-bezier(.2,.7,.1,1)'; });
-        const io = new IntersectionObserver(es => {
-            es.forEach(e => {
-                if (e.isIntersecting) {
-                    spans.forEach((s, i) => setTimeout(() => { s.style.transform = 'none'; }, 120 + i * 140));
-                    io.disconnect();
-                }
-            });
-        }, { threshold: 0.5 });
-        io.observe(bar);
-    }
+        if (sessionStorage.getItem('sverkaus-intro-done')) carrier.classList.remove('animating');
+        else if (heroSlot) setTimeout(() => sessionStorage.setItem('sverkaus-intro-done', 'true'), 2250);
 
-    function initForm() {
-        const form = document.getElementById('form');
-        if (!form) return;
-        const status = document.getElementById('f-status');
-        const submit = document.getElementById('f-submit');
-        const msg = document.getElementById('f-msg');
-        const msgLabel = document.getElementById('f-msg-label');
-        const name = document.getElementById('f-name');
-        let intent = 'Robotics team';
-        const copy = {
-            'Robotics team': { label: 'Task, robot, sensors & format', ph: 'e.g. bimanual towel folding, parallel-jaw gripper, wrist + head RGB, LeRobot', name: 'Jane Doe, Acme Robotics' },
-            'Workplace / site': { label: 'Your site & typical manual work', ph: 'e.g. commercial laundry in Lviv, 20 staff, folding and sorting linen', name: 'Jane Doe, Acme Laundry' }
-        };
-        form.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => {
-            form.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-            intent = b.dataset.intent;
-            msgLabel.textContent = copy[intent].label;
-            msg.placeholder = copy[intent].ph;
-            name.placeholder = copy[intent].name;
-        }));
-        if (form.dataset.default === 'site' || location.hash === '#contact-site') {
-            const siteBtn = form.querySelector('[data-intent="Workplace / site"]');
-            if (siteBtn) siteBtn.click();
+        let base = 130, heroX = 0, heroY = 0, progress = 0, liveUntil = 0, raf = 0;
+
+        function measure() {
+            base = window.innerWidth <= 768 ? 90 : 130;
+            carrier.style.width = base + 'px';
+            carrier.style.height = base + 'px';
+            if (heroSlot) {
+                const r = heroSlot.getBoundingClientRect();
+                heroX = r.left + r.width / 2;
+                heroY = r.top + window.scrollY + r.height / 2;
+            }
         }
 
-        const setStatus = (cls, html) => { status.className = 'form-status ' + cls; status.innerHTML = html; };
+        function frame() {
+            const s = navSlot.getBoundingClientRect();
+            const navX = s.left + s.width / 2, navY = s.top + s.height / 2;
+            const target = (s.width || 36) / base;
+            let cx = navX, cy = navY, scale = target, p = 1;
+            if (heroSlot) {
+                const sy = Math.max(0, window.scrollY);
+                const range = Math.max(120, heroY - navY);
+                p = Math.min(1, sy / range);
+                const tX = 1 - Math.pow(1 - p, 2);
+                const tS = 1 - Math.pow(1 - p, 2.2);
+                cx = heroX + (navX - heroX) * tX;
+                cy = p < 1 ? heroY - sy : navY;               // 1:1 upward, then locked to the slot
+                scale = Math.pow(target, tS);
+            }
+            progress = p;
+            const half = base / 2;
+            carrier.style.transform = `translate3d(${(cx - half).toFixed(2)}px, ${(cy - half).toFixed(2)}px, 0) scale(${scale.toFixed(5)})`;
+            carrier.style.opacity = '1';
+        }
+
+        function loop() {
+            frame();
+            if (performance.now() < liveUntil) raf = requestAnimationFrame(loop);
+            else raf = 0;
+        }
+        function kick(ms) {
+            liveUntil = Math.max(liveUntil, performance.now() + (ms || 900));
+            if (!raf) raf = requestAnimationFrame(loop);
+        }
+        window.__svkDockKick = () => kick(900);
+
+        measure(); frame(); kick(1200);
+        window.addEventListener('scroll', () => kick(900), { passive: true });
+        window.addEventListener('resize', () => { measure(); kick(900); });
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { measure(); kick(900); });
+
+        const activate = () => {
+            if (!heroSlot) { window.location.href = '/v3'; return; }
+            if (progress > 0.35) { window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+            carrier.classList.remove('animating'); void carrier.offsetWidth; carrier.classList.add('animating');
+        };
+        carrier.addEventListener('click', activate);
+        carrier.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activate(); } });
+    }
+
+    /* Block 03: workplace list switches the illustration on the stage */
+    function initShowcase() {
+        const wrap = document.getElementById('workplace-showcase');
+        if (!wrap) return;
+        const items = wrap.querySelectorAll('.showcase-item');
+        const layers = wrap.querySelectorAll('.art-layer');
+        const tag = document.getElementById('showcase-tag');
+        items.forEach(it => it.addEventListener('click', () => {
+            items.forEach(x => { const on = x === it; x.classList.toggle('active', on); x.setAttribute('aria-selected', String(on)); });
+            layers.forEach(l => {
+                const on = l.dataset.layer === it.dataset.art;
+                l.classList.toggle('active', on);
+                if (on) { const svg = l.querySelector('svg'); if (svg) svg.dispatchEvent(new Event('replay')); }
+            });
+            if (tag) tag.textContent = it.dataset.tag || '';
+        }));
+    }
+
+    /* Original accordion API used by the partners markup */
+    window.toggleVacancy = function (id) {
+        const item = document.getElementById(id);
+        if (!item) return;
+        const open = item.classList.toggle('expanded');
+        const header = item.querySelector('.vacancy-row-header');
+        const txt = item.querySelector('.toggle-text');
+        if (header) header.setAttribute('aria-expanded', String(open));
+        if (txt) txt.textContent = open ? 'Close' : 'Details';
+    };
+    document.querySelectorAll('.vacancy-row-header').forEach(h => h.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); h.click(); }
+    }));
+
+    /* Contact form (original markup) -> /api/partner-inquiry */
+    function initForm() {
+        const form = document.getElementById('partner-form');
+        if (!form) return;
+        const intentInput = document.getElementById('partner-intent');
+        const status = document.getElementById('partner-status');
+        const submit = document.getElementById('partner-submit-btn');
+        form.querySelectorAll('.intent-pill').forEach(p => p.addEventListener('click', () => {
+            form.querySelectorAll('.intent-pill').forEach(x => { const on = x === p; x.classList.toggle('active', on); x.setAttribute('aria-pressed', String(on)); });
+            if (intentInput) intentInput.value = p.dataset.intent || '';
+        }));
+        const set = (cls, html) => { if (status) { status.className = 'partner-status ' + cls; status.innerHTML = html; } };
         form.addEventListener('submit', async e => {
             e.preventDefault();
             const fd = new FormData(form);
-            const n = String(fd.get('name') || '').trim();
-            const em = String(fd.get('email') || '').trim();
-            const m = String(fd.get('message') || '').trim();
-            if (!n || !em || !m) { setStatus('err', 'Please fill in all fields.'); return; }
-            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { setStatus('err', 'Please enter a valid email.'); return; }
-            submit.disabled = true;
-            setStatus('', 'Sending…');
-            const mail = `<a href="mailto:gleb@sverkaus.com?subject=${encodeURIComponent('Sverkaus: ' + n)}&body=${encodeURIComponent(m)}">email us directly</a>`;
+            const n = String(fd.get('name') || '').trim(), em = String(fd.get('email') || '').trim(), m = String(fd.get('message') || '').trim();
+            if (!n || !em || !m) { set('error', 'Please fill in all fields.'); return; }
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { set('error', 'Please enter a valid email.'); return; }
+            const intent = intentInput ? intentInput.value : '';
+            const mail = `<a href="mailto:gleb@sverkaus.com?subject=${encodeURIComponent('Sverkaus: ' + n)}&body=${encodeURIComponent(m)}">email us</a>`;
+            if (submit) submit.disabled = true;
+            set('', 'Sending…');
             try {
                 const res = await fetch('/api/partner-inquiry', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ name: n, email: em, message: `[${intent}] ${m}`, website: fd.get('website') || '', lang: 'en' })
+                    method: 'POST', headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name: n, email: em, message: intent ? `[${intent}] ${m}` : m, website: fd.get('website') || '', lang: 'en' })
                 });
-                if (res.ok) { form.reset(); setStatus('ok', 'Thanks — we’ll get back to you shortly.'); }
-                else setStatus('err', 'Couldn’t send. Please ' + mail + '.');
-            } catch {
-                setStatus('err', 'Network error. Please ' + mail + '.');
-            } finally {
-                submit.disabled = false;
-            }
+                if (res.ok) { form.reset(); if (intentInput) intentInput.value = intent; set('success', 'Sent. We’ll get back to you shortly.'); }
+                else set('error', 'Couldn’t send — please ' + mail + '.');
+            } catch { set('error', 'Network error — please ' + mail + '.'); }
+            finally { if (submit) submit.disabled = false; }
         });
     }
 
@@ -648,10 +710,10 @@
 
     function boot() {
         initHeader();
-        initReveal();
+        initMascot();
         initHero();
         initTiles();
-        initGate();
+        initShowcase();
         initForm();
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);

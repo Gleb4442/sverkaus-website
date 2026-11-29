@@ -4,29 +4,32 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, follow">
-    <title>Sverkaus — Robot-learning data from real work</title>
-    <meta name="description" content="Sverkaus Physical AI Data Lab produces specification-driven, QA-gated robot-learning data inside working kitchens, workshops, laundries and warehouses: synced head and wrist views, 3D hand pose, optional tactile, real failures and recoveries — delivered in LeRobot, RLDS, MCAP or HDF5.">
+    <title>Sverkaus — Physical AI Data Lab</title>
+    <meta name="description" content="Sverkaus Physical AI Data Lab: specification-driven robot-learning data captured inside live workplaces — wrist and head views, 3D hands, tactile gloves, real slips and recoveries, Edge QA, delivered in LeRobot, RLDS, MCAP or HDF5.">
     <link rel="canonical" href="https://sverkaus.com/">
     <link rel="alternate" type="text/plain" href="/llms.txt" title="Sverkaus LLM Context">
     <link rel="alternate" type="text/plain" href="/llms-full.txt" title="Sverkaus Full Technical Context">
-    <meta property="og:title" content="Sverkaus — Robot-learning data from real work">
-    <meta property="og:description" content="Specification-driven capture inside real workplaces. Wrist views, 3D hands, touch and real recoveries — QA-gated, in your format.">
+    <meta property="og:title" content="Sverkaus — Physical AI Data Lab">
+    <meta property="og:description" content="Robot-ready data from real work. Wrist views, 3D hands, real recoveries — QA-gated, in your format.">
     <meta property="og:image" content="https://sverkaus.com/assets/og-sverkaus.png">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/assets/v3/v3.css?v=3">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        if (sessionStorage.getItem('sverkaus-intro-done')) {
+            document.documentElement.classList.add('intro-done');
+        }
+    </script>
+    <link rel="stylesheet" href="/assets/css/site.css?v=20261128c">
+    <link rel="stylesheet" href="/assets/v3/v3.css?v=4">
 </head>
 <body>
 
-<!-- Brand mark: original Sverkaus star with eyes -->
+<!-- Liquid-glass refraction filter (Chromium); map is generated to the pill's size -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <symbol id="mark" viewBox="-20 -20 240 240">
-        <polygon points="100.0,-10.0 124.9,39.9 177.8,22.2 160.1,75.1 210.0,100.0 160.1,124.9 177.8,177.8 124.9,160.1 100.0,210.0 75.1,160.1 22.2,177.8 39.9,124.9 -10.0,100.0 39.9,75.1 22.2,22.2 75.1,39.9" fill="none" stroke="currentColor" stroke-width="15" stroke-linejoin="miter" stroke-miterlimit="10"/>
-        <ellipse cx="85" cy="100" rx="13" ry="21" fill="currentColor"/>
-        <ellipse cx="115" cy="100" rx="13" ry="21" fill="currentColor"/>
-    </symbol>
     <filter id="lg-refract" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
         <feGaussianBlur in="SourceGraphic" stdDeviation="4.5" result="soft"/>
         <feImage id="lg-map" x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="map"/>
@@ -38,446 +41,291 @@
     <div class="bar" id="bar">
         <span class="glass" aria-hidden="true"></span>
         <a href="/v3" class="brand" aria-label="Sverkaus home">
-            <svg viewBox="-20 -20 240 240" aria-hidden="true"><use href="#mark"/></svg>
-            <span class="brand-word">SVERKAUS</span>
+            <span class="brand-slot" id="brand-slot" aria-hidden="true"></span>
+            <span class="brand-word">Sverkaus</span>
         </a>
         <nav class="nav" aria-label="Main">
-            <a href="#receive">What you get</a>
-            <a href="#workplaces">Workplaces</a>
-            <a href="#pilot">Pilot</a>
-            <a href="/v3-partners">For workplaces</a>
+            <a href="/v3" aria-current="page">Overview</a>
+            <a href="/methodology">Specs</a>
+            <a href="/v3-partners">Partners</a>
             <a href="/careers">Careers</a>
         </nav>
         <div class="hdr-cta">
-            <a href="#contact" class="btn btn-primary btn-sm">Scope a pilot</a>
+            <a href="#contact" class="pill-btn primary">Scope a Pilot</a>
             <button class="menu-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="mnav"><span></span></button>
         </div>
     </div>
     <nav class="mnav" id="mnav" aria-label="Mobile">
-        <a href="#receive">What you get</a>
-        <a href="#workplaces">Workplaces</a>
-        <a href="#pilot">Pilot</a>
-        <a href="/v3-partners">For workplaces</a>
+        <a href="/v3">Overview</a>
+        <a href="/methodology">Specs</a>
+        <a href="/v3-partners">Partners</a>
         <a href="/careers">Careers</a>
     </nav>
 </header>
 
-<main>
+<!-- Scroll-linked mascot: flies from the hero into the glass pill -->
+<div class="logo-icon-container logo-dock-carrier animating" id="logo-dock-carrier" role="button" tabindex="0" aria-label="Sverkaus mascot — click to replay or return to top" title="Sverkaus">
+    <svg class="logo-icon" viewBox="-180 -180 560 560" shape-rendering="geometricPrecision">
+        <g class="star-root">
+            <g class="star-body">
+                <polygon points="100.0,-10.0 124.9,39.9 177.8,22.2 160.1,75.1 210.0,100.0 160.1,124.9 177.8,177.8 124.9,160.1 100.0,210.0 75.1,160.1 22.2,177.8 39.9,124.9 -10.0,100.0 39.9,75.1 22.2,22.2 75.1,39.9" fill="none" stroke="#0f172a" stroke-width="15" stroke-linejoin="miter" stroke-miterlimit="10" />
+            </g>
+            <g class="star-eyes">
+                <ellipse class="star-eye star-eye-left" cx="85" cy="100" rx="13" ry="21" fill="#0f172a" />
+                <g class="star-eye-right-group">
+                    <ellipse class="star-eye star-eye-right" cx="115" cy="100" rx="13" ry="21" fill="#0f172a" />
+                    <path class="star-eye-wink" d="M 106 104 Q 115 90 124 104" fill="none" stroke="#0f172a" stroke-width="7" stroke-linecap="round" />
+                </g>
+            </g>
+        </g>
+    </svg>
+</div>
 
-<!-- HERO -->
-<section class="hero">
-    <div class="wrap hero-grid">
-        <div>
-            <p class="eyebrow rv">Physical AI Data Lab</p>
-            <h1 class="h1 rv rv-d1">Robot&#8209;learning data from real work.</h1>
-            <p class="lede rv rv-d2">Specification-driven capture inside working kitchens, workshops and laundries — wrist views, 3D hands and touch, with real failures and recoveries. QA-gated and delivered in your format.</p>
-            <div class="hero-ctas rv rv-d3">
-                <a href="#contact" class="btn btn-primary">Scope a pilot <span class="arr">→</span></a>
-                <a href="#receive" class="btn btn-ghost">See a sample batch</a>
+<main class="main-wrapper">
+    <section class="hero-section">
+        <div class="hero-fold">
+            <div class="center-content">
+                <div class="logo-hero-slot" id="logo-hero-slot" aria-hidden="true"></div>
+                <p class="lab-name">Physical AI Data Lab</p>
+                <h1 class="hero-headline">Real Work. Robot-Ready Data.</h1>
+                <p class="hero-sub">Specification-driven capture inside live workplaces.</p>
+                <div class="hero-cta-pills">
+                    <a href="#contact" class="pill-btn primary">Scope a Pilot</a>
+                    <a href="#capture-stack" class="pill-btn ghost">What You Get</a>
+                </div>
             </div>
-            <div class="hero-status rv rv-d3">
-                <span><span class="live-dot"></span><b>Scoping first pilots</b> for Q1 2027</span>
-                <span>Base: <b>Ukraine</b> · DE / PL on request</span>
+            <div class="bottom-projects">
+                <div class="tagline">Wrist views · 3D hands · real recoveries</div>
             </div>
         </div>
 
-        <div class="viewer rv rv-d2" id="viewer" aria-label="Illustrative episode: synchronized camera streams, 3D hand pose, tactile signal and annotated grasp, slip and recovery events">
-            <div class="viewer-bar">
-                <span class="mono">episode ep_00014 · pinch_grasp_and_place</span>
-                <span class="tag">Illustrative</span>
-            </div>
-            <div class="viewer-stage">
-                <svg id="hero-hand" viewBox="0 0 560 368" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
-                <div class="viewer-readout">
-                    <span>t <b id="ro-t">0.00 s</b></span>
-                    <span>keypoints <b>21 per hand</b></span>
-                    <span>sync drift <b>1.9 ms</b></span>
-                </div>
-                <span class="viewer-event" id="ro-ev">REACH</span>
-            </div>
-            <div class="tracks" id="tracks">
-                <div class="track"><span>Head cam</span><div class="track-bar frames"></div></div>
-                <div class="track"><span>Wrist cam L/R</span><div class="track-bar frames wl"></div></div>
-                <div class="track"><span>3D hand pose</span><div class="track-bar points"></div></div>
-                <div class="track"><span>Tactile</span><div class="track-bar"><svg id="tactile" viewBox="0 0 400 12" preserveAspectRatio="none"></svg></div></div>
-                <div class="track"><span>Events</span><div class="track-bar events" id="events"></div></div>
-                <div class="playhead" id="playhead"></div>
-            </div>
-            <div class="viewer-cap">
-                <span>One episode = synced views + 3D hands + touch + labeled events.</span>
-            </div>
-        </div>
-    </div>
-</section>
+        <div class="overview-details">
 
-<!-- PRINCIPLES -->
-<section class="sec" id="why" style="padding-top: clamp(40px, 6vw, 80px);">
-    <div class="wrap">
-        <div class="sec-head">
-            <div>
-                <p class="eyebrow rv">Why live workplaces</p>
-                <h2 class="h2 rv rv-d1">Diversity beats repetition.</h2>
-            </div>
-            <p class="lede rv rv-d2">What robot-learning research shows — and how we capture for it.</p>
-        </div>
-
-        <div class="principles">
-            <article class="pr rv">
-                <span class="pr-n">01</span>
-                <h3 class="h3">More places, not more takes.</h3>
-                <div class="pr-body">
-                    <div class="pr-row"><span class="k">Research</span><p>Generalization grows with the number of distinct environments and objects. Extra demos on one setup plateau fast. <a class="cite" href="https://arxiv.org/abs/2410.18647" target="_blank" rel="noopener">Data Scaling Laws in Imitation Learning, 2024 ↗</a></p></div>
-                    <div class="pr-row we"><span class="k">We capture</span><p>Across many working sites, operators, objects and lighting — never one sterile bench.</p></div>
-                </div>
-            </article>
-            <article class="pr rv">
-                <span class="pr-n">02</span>
-                <h3 class="h3">Wrists and hands, not just a head-cam.</h3>
-                <div class="pr-body">
-                    <div class="pr-row"><span class="k">Research</span><p>Human demonstrations transfer to robot policies far better with wrist-camera views and 3D hand tracking. <a class="cite" href="https://arxiv.org/abs/2512.22414" target="_blank" rel="noopener">arXiv:2512.22414 ↗</a></p></div>
-                    <div class="pr-row we"><span class="k">We capture</span><p>Synced head, left-wrist and right-wrist views plus 3D hand pose in every episode — or UMI-style grippers matched to your robot.</p></div>
-                </div>
-            </article>
-            <article class="pr rv">
-                <span class="pr-n">03</span>
-                <h3 class="h3">Force needs sensors.</h3>
-                <div class="pr-body">
-                    <div class="pr-row"><span class="k">Research</span><p>Contact forces can't be recovered from video alone — fragile and deformable tasks need touch. <a class="cite" href="https://arxiv.org/abs/2506.01944" target="_blank" rel="noopener">Feel the Force, 2025 ↗</a></p></div>
-                    <div class="pr-row we"><span class="k">We capture</span><p>Tactile gloves or sEMG for contact-rich tasks, time-synced with every camera.</p></div>
-                </div>
-            </article>
-            <article class="pr rv">
-                <span class="pr-n">04</span>
-                <h3 class="h3">Mistakes are training data.</h3>
-                <div class="pr-body">
-                    <div class="pr-row"><span class="k">Problem</span><p>Perfect scripted takes never show a policy how to get out of a bad state.</p></div>
-                    <div class="pr-row we"><span class="k">We capture</span><p>A set quota of real slips and recoveries in every batch, labeled as events.</p></div>
-                </div>
-            </article>
-        </div>
-    </div>
-</section>
-
-<!-- WHAT YOU RECEIVE -->
-<section class="sec dark" id="receive">
-    <div class="wrap">
-        <div class="sec-head">
-            <div>
-                <p class="eyebrow rv">What you receive</p>
-                <h2 class="h2 rv rv-d1">Training-ready, not just recorded.</h2>
-            </div>
-            <p class="lede rv rv-d2">Every batch ships with calibration, provenance and a QA report. You pay per accepted hour — rejected data isn't billed.</p>
-        </div>
-
-        <div class="deliv-grid">
-            <div class="panel rv">
-                <p class="panel-title"><span>Batch structure</span><span class="mono">SVK-SAMPLE-2026-001</span></p>
-<pre class="tree"><span class="d">batch/</span>
-├─ manifest.json        <span class="c"># provenance, consent, rig</span>
-├─ qa_report.json       <span class="c"># per-episode gate</span>
-├─ calibration/         <span class="c"># intrinsics + extrinsics</span>
-└─ <span class="d">episodes/ep_00014/</span>
-   ├─ head_stereo.mp4
-   ├─ wrist_left.mp4
-   ├─ wrist_right.mp4
-   ├─ hand_pose_3d.parquet
-   ├─ tactile.parquet     <span class="c"># optional</span>
-   └─ <span class="a">events.json</span>        <span class="c"># grasp · slip · recover</span></pre>
-                <div class="formats" aria-label="Export formats">
-                    <span>LeRobot</span><span>RLDS</span><span>MCAP / Rerun</span><span>HDF5</span>
-                </div>
-            </div>
-
-            <div class="panel rv rv-d1">
-                <p class="panel-title"><span>Edge QA gate · 182 episodes</span><span class="tag" style="border-color:var(--dark-line);color:var(--dark-muted)">Illustrative</span></p>
-                <div class="gate">
-                    <div class="gate-bar" id="gate-bar">
-                        <span class="r" style="flex:150">150</span>
-                        <span class="h" style="flex:12"></span>
-                        <span class="x" style="flex:20">20</span>
+            <!-- 01. Why Sverkaus -->
+            <div class="overview-block" id="edge">
+                <div class="overview-kicker">01 · Why Sverkaus</div>
+                <h2 class="overview-heading">Generic Video Stalls. Live Shifts Transfer.</h2>
+                <div class="v2-compare-grid">
+                    <div class="v2-compare-card muted">
+                        <div class="v2-compare-head">
+                            <span class="v2-compare-label">Typical POV &amp; Studio Vendors</span>
+                            <span class="v2-compare-badge">Low Transfer</span>
+                        </div>
+                        <ul class="v2-compare-list">
+                            <li><span class="v2-ico bad">✕</span><span>Head-camera only. No wrist view, no 3D hands.</span></li>
+                            <li><span class="v2-ico bad">✕</span><span>Endless repeats on one sterile bench.</span></li>
+                            <li><span class="v2-ico bad">✕</span><span>Scripted perfect takes. No recoveries.</span></li>
+                            <li><span class="v2-ico bad">✕</span><span>Unchecked data. Problems found after delivery.</span></li>
+                        </ul>
                     </div>
-                    <div class="gate-legend">
-                        <span><b>Release</b>passed every check</span>
-                        <span><b>Hold</b>12 · human review</span>
-                        <span><b>Reject</b>not billed</span>
+                    <div class="v2-compare-card winner">
+                        <div class="v2-compare-head">
+                            <span class="v2-compare-label">Sverkaus</span>
+                            <span class="v2-compare-badge">Live Integrator</span>
+                        </div>
+                        <ul class="v2-compare-list">
+                            <li><span class="v2-ico good">✓</span><span><strong>Wrist + 3D hands</strong> — the views policies learn from.</span></li>
+                            <li><span class="v2-ico good">✓</span><span><strong>Real workplaces</strong> — diversity, zero staging.</span></li>
+                            <li><span class="v2-ico good">✓</span><span><strong>Slips &amp; recoveries kept</strong> — built for RL.</span></li>
+                            <li><span class="v2-ico good">✓</span><span><strong>Edge QA on site</strong> — checked before it ships.</span></li>
+                        </ul>
                     </div>
                 </div>
-                <ul class="checks">
-                    <li><span>Cross-stream sync drift, p95</span><span class="v">2.4 ms <i>/ ≤ 8</i></span></li>
-                    <li><span>Hands &amp; contact visible</span><span class="v">96.4%</span></li>
-                    <li><span>Dropped frames</span><span class="v">0.08%</span></li>
-                    <li><span>Reachable by your robot</span><span class="v">94.1%</span></li>
-                    <li><span>Privacy violations in released data</span><span class="v">0</span></li>
-                </ul>
             </div>
-        </div>
 
-        <div class="deliv-foot rv">
-            <span>Sample values. Thresholds are set by your spec.</span>
-            <span class="links">
-                <a class="link-arrow" href="/specs/provenance-manifest.sample.json" target="_blank" rel="noopener">Sample manifest (JSON) ↗</a>
-                <a class="link-arrow" href="/specs/edge-qa-report.sample.json" target="_blank" rel="noopener">Sample QA report (JSON) ↗</a>
-            </span>
-        </div>
-    </div>
-</section>
-
-<!-- WORKPLACES -->
-<section class="sec" id="workplaces">
-    <div class="wrap">
-        <div class="sec-head">
-            <div>
-                <p class="eyebrow rv">Workplaces</p>
-                <h2 class="h2 rv rv-d1">Real shifts. Real professionals.</h2>
-            </div>
-            <p class="lede rv rv-d2">We capture during actual work, with consenting staff, at partner sites — not in a staged studio.</p>
-        </div>
-
-        <div class="wp-grid">
-            <article class="wp rv">
-                <div class="wp-art"><span class="tag">Wrap grasp · cup</span><svg data-hand="kitchen" viewBox="0 0 560 315" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg></div>
-                <div class="wp-body">
-                    <h3 class="h3">Commercial kitchens</h3>
-                    <p>Prep, cutting, pouring, portioning.</p>
-                    <p class="wp-meta">Head + wrist views · optional thermal</p>
+            <!-- 02. What You Get -->
+            <div class="overview-block" id="capture-stack">
+                <div class="overview-kicker">02 · What You Get</div>
+                <h2 class="overview-heading">Configured Around Your Robot.</h2>
+                <div class="v2-trio-grid">
+                    <div class="v2-trio-card">
+                        <div class="v2-trio-photo art">
+                            <svg id="hero-hand" viewBox="0 0 560 350" preserveAspectRatio="xMidYMid meet" aria-label="Illustration: hand pinch-grasping an object, tracked by a wrist camera"></svg>
+                        </div>
+                        <div class="v2-trio-body">
+                            <div class="v2-trio-step">01 · Portable Capture</div>
+                            <div class="v2-trio-title">Wrist &amp; Head Cams</div>
+                            <p class="v2-trio-desc">Synced views from real shifts — or UMI grippers matched to your robot.</p>
+                        </div>
+                    </div>
+                    <div class="v2-trio-card">
+                        <div class="v2-trio-photo art">
+                            <svg data-hand="laundry" viewBox="0 0 560 350" preserveAspectRatio="xMidYMid meet" aria-label="Illustration: two tracked hands smoothing fabric"></svg>
+                        </div>
+                        <div class="v2-trio-body">
+                            <div class="v2-trio-step">02 · Hands &amp; Rigs</div>
+                            <div class="v2-trio-title">3D Hands, Gloves &amp; BYO</div>
+                            <p class="v2-trio-desc">Finger tracking, tactile gloves, or your own rig on site.</p>
+                        </div>
+                    </div>
+                    <div class="v2-trio-card deliverable">
+                        <div>
+                            <div class="v2-trio-step">03 · Ready to Train</div>
+                            <div class="v2-trio-title">Edge QA → Your Format</div>
+                            <ul class="v2-deliv-checks">
+                                <li><span>✓</span><em style="font-style:normal;">Synced head + wrist + hand pose</em></li>
+                                <li><span>✓</span><em style="font-style:normal;">Slips &amp; recoveries labeled</em></li>
+                                <li><span>✓</span><em style="font-style:normal;">Occlusion &amp; reachability checked</em></li>
+                                <li><span>✓</span><em style="font-style:normal;">Written consent &amp; provenance</em></li>
+                            </ul>
+                        </div>
+                        <div class="v2-deliv-formats">
+                            <span class="v2-deliv-fmt-kicker">Export Schemas</span>
+                            <span class="v2-deliv-fmt-list">LeRobot · RLDS · MCAP / Rerun · HDF5</span>
+                        </div>
+                    </div>
                 </div>
-            </article>
-            <article class="wp rv rv-d1">
-                <div class="wp-art"><span class="tag">Precision pinch · insert</span><svg data-hand="workshop" viewBox="0 0 560 315" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg></div>
-                <div class="wp-body">
-                    <h3 class="h3">Workshops &amp; assembly</h3>
-                    <p>Cables, connectors, fasteners, tools.</p>
-                    <p class="wp-meta">3D hands · tactile gloves</p>
+            </div>
+
+            <!-- 03. Live Workplaces -->
+            <div class="overview-block" id="domains">
+                <div class="overview-kicker">03 · Live Workplaces</div>
+                <h2 class="overview-heading">Real Work. Zero Staging.</h2>
+                <div class="workplace-showcase" id="workplace-showcase">
+                    <div class="showcase-list" role="tablist" aria-label="Workplaces">
+                        <button type="button" class="showcase-item active" role="tab" aria-selected="true" data-art="laundry" data-tag="LIVE SHIFT · DEFORMABLES · BIMANUAL">
+                            <span class="showcase-num">01</span>
+                            <span class="showcase-text"><span class="showcase-title">Laundries &amp; Soft Goods</span><span class="showcase-desc">Garments, linen, flexible packs.</span></span>
+                        </button>
+                        <button type="button" class="showcase-item" role="tab" aria-selected="false" data-art="workshop" data-tag="LIVE SHIFT · ASSEMBLY · PRECISION PINCH">
+                            <span class="showcase-num">02</span>
+                            <span class="showcase-text"><span class="showcase-title">Workshops &amp; Tooling</span><span class="showcase-desc">Connectors, cables, benches.</span></span>
+                        </button>
+                        <button type="button" class="showcase-item" role="tab" aria-selected="false" data-art="kitchen" data-tag="LIVE SHIFT · COMMERCIAL KITCHEN · WRAP GRASP">
+                            <span class="showcase-num">03</span>
+                            <span class="showcase-text"><span class="showcase-title">Commercial Kitchens</span><span class="showcase-desc">Pouring, prep, portioning.</span></span>
+                        </button>
+                        <button type="button" class="showcase-item" role="tab" aria-selected="false" data-art="logistics" data-tag="LIVE SHIFT · PICK &amp; PACK · REACH">
+                            <span class="showcase-num">04</span>
+                            <span class="showcase-text"><span class="showcase-title">Warehouses &amp; Packing</span><span class="showcase-desc">Picking, sorting, boxing.</span></span>
+                        </button>
+                    </div>
+                    <div class="showcase-stage art">
+                        <div class="art-layer active" data-layer="laundry"><svg data-hand="laundry" viewBox="0 0 560 350" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg></div>
+                        <div class="art-layer" data-layer="workshop"><svg data-hand="workshop" viewBox="0 0 560 350" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg></div>
+                        <div class="art-layer" data-layer="kitchen"><svg data-hand="kitchen" viewBox="0 0 560 350" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg></div>
+                        <div class="art-layer" data-layer="logistics"><svg data-hand="logistics" viewBox="0 0 560 350" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg></div>
+                        <div class="showcase-meta-bar">
+                            <span class="console-dot"></span>
+                            <span id="showcase-tag">LIVE SHIFT · DEFORMABLES · BIMANUAL</span>
+                        </div>
+                    </div>
                 </div>
-            </article>
-            <article class="wp rv">
-                <div class="wp-art"><span class="tag">Flat palm · deformable</span><svg data-hand="laundry" viewBox="0 0 560 315" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg></div>
-                <div class="wp-body">
-                    <h3 class="h3">Laundries &amp; textiles</h3>
-                    <p>Folding, smoothing, sorting soft goods.</p>
-                    <p class="wp-meta">Bimanual · wrist + base views</p>
+            </div>
+
+            <!-- 04. Pilot -->
+            <div class="overview-block pilot-dark-band" id="pilot">
+                <div class="overview-kicker">04 · Pilot</div>
+                <h2 class="overview-heading">Spec to Batch. Three Steps.</h2>
+                <div class="pilot-stepper dark">
+                    <div class="stepper-item">
+                        <div class="stepper-head"><span class="stepper-num">01</span><span class="stepper-line" aria-hidden="true"></span></div>
+                        <div class="stepper-title">Task &amp; Rig</div>
+                        <p class="stepper-desc">Bottleneck, sensors, QA gates.</p>
+                    </div>
+                    <div class="stepper-item">
+                        <div class="stepper-head"><span class="stepper-num">02</span><span class="stepper-line" aria-hidden="true"></span></div>
+                        <div class="stepper-title">Calibration Test</div>
+                        <p class="stepper-desc">Framing, sync, export.</p>
+                    </div>
+                    <div class="stepper-item">
+                        <div class="stepper-head"><span class="stepper-num">03</span><span class="stepper-line last" aria-hidden="true"></span></div>
+                        <div class="stepper-title">Live-Site Batch</div>
+                        <p class="stepper-desc">Edge QA, provenance, your format.</p>
+                    </div>
                 </div>
-            </article>
-            <article class="wp rv rv-d1">
-                <div class="wp-art"><span class="tag">Reach · pick</span><svg data-hand="logistics" viewBox="0 0 560 315" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg></div>
-                <div class="wp-body">
-                    <h3 class="h3">Logistics &amp; packing</h3>
-                    <p>Picking, sorting, boxing, labeling.</p>
-                    <p class="wp-meta">Head + wrist views · UMI grippers</p>
+                <div class="geo-ledger dark">
+                    <div class="geo-col">
+                        <span class="geo-kicker primary">Operating Base</span>
+                        <div class="geo-val">Ukraine</div>
+                        <div class="geo-sub">Engineering, Edge QA &amp; pilots.</div>
+                    </div>
+                    <div class="geo-col">
+                        <span class="geo-kicker">Project-Specific</span>
+                        <div class="geo-val">Germany · Poland · On Request</div>
+                        <div class="geo-sub">Scoped per site permissions &amp; rig.</div>
+                    </div>
                 </div>
-            </article>
-        </div>
-        <p class="wp-more rv">Construction, HVAC and other trades — on request.</p>
-    </div>
-</section>
+                <p class="subtle-note dark-note">Written site consent · Scoped privacy · Pay per accepted hour.</p>
+            </div>
 
-<!-- TWO-SIDED MODEL -->
-<section class="sec surface" id="model">
-    <div class="wrap">
-        <div class="sec-head">
-            <div>
-                <p class="eyebrow rv">How we're different</p>
-                <h2 class="h2 rv rv-d1">Data today. Deployment tomorrow.</h2>
-            </div>
-            <p class="lede rv rv-d2">We work with both sides of the automation gap — the teams building robots and the workplaces that will run them.</p>
-        </div>
-
-        <div class="model rv">
-            <div class="node">
-                <span class="node-k">Robotics teams get</span>
-                <h3 class="h3">Data that fits the bottleneck</h3>
-                <ul>
-                    <li>Captured to your spec, QA-gated</li>
-                    <li>Access to real workflows for evaluation</li>
-                    <li>Introductions to sites for future pilots</li>
-                </ul>
-            </div>
-            <div class="link" aria-hidden="true"><svg viewBox="0 0 56 20"><path d="M6 10h44M44 4l6 6-6 6M12 4 6 10l6 6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></div>
-            <div class="node core">
-                <svg width="40" height="40" style="color:#fff;margin-bottom:14px" aria-hidden="true"><use href="#mark"/></svg>
-                <span class="node-k">Sverkaus</span>
-                <h3 class="h3">Spec, capture, QA, rights</h3>
-                <div class="core-steps"><span>diagnose</span><span>collect</span><span>validate</span><span>iterate</span></div>
-            </div>
-            <div class="link" aria-hidden="true"><svg viewBox="0 0 56 20"><path d="M6 10h44M44 4l6 6-6 6M12 4 6 10l6 6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></div>
-            <div class="node">
-                <span class="node-k">Workplaces get</span>
-                <h3 class="h3">Paid participation, a path to automation</h3>
-                <ul>
-                    <li>Agreed pay for scheduled capture</li>
-                    <li>A review of which tasks could be automated</li>
-                    <li>Robot pilots with tech partners, when it makes sense</li>
-                </ul>
-            </div>
-        </div>
-
-        <div class="path rv">
-            <div class="now"><b>Data</b><span>Now</span></div>
-            <div><b>Evaluation</b><span>On real tasks</span></div>
-            <div><b>Pilot</b><span>With tech partners</span></div>
-            <div><b>Deployment</b><span>Long-term</span></div>
-        </div>
-        <p class="model-note rv">Deployment is a long-term path, not a promise in every deal — it happens with technology partners and only where the economics work for everyone.</p>
-    </div>
-</section>
-
-<!-- PILOT -->
-<section class="sec" id="pilot">
-    <div class="wrap">
-        <div class="sec-head">
-            <div>
-                <p class="eyebrow rv">Pilot</p>
-                <h2 class="h2 rv rv-d1">Spec to first batch.</h2>
-            </div>
-            <p class="lede rv rv-d2">Small, paid and measurable. We scale only after the data proves useful to your model.</p>
-        </div>
-
-        <div class="steps">
-            <div class="step rv">
-                <div class="step-n">01</div>
-                <h3 class="h3">Scope</h3>
-                <p>Your bottleneck, robot morphology, sensors and acceptance criteria.</p>
-            </div>
-            <div class="step rv rv-d1">
-                <div class="step-n">02</div>
-                <h3 class="h3">Calibration test</h3>
-                <p>A short recording to check framing, sync and export before scaling.</p>
-                <span class="mono">10–20 min</span>
-            </div>
-            <div class="step rv rv-d2">
-                <div class="step-n">03</div>
-                <h3 class="h3">Capture</h3>
-                <p>On site under an agreed SOP, including slips and recoveries.</p>
-            </div>
-            <div class="step rv rv-d3">
-                <div class="step-n">04</div>
-                <h3 class="h3">QA &amp; iterate</h3>
-                <p>Release, hold or reject per episode. Your eval results shape the next batch.</p>
-            </div>
-        </div>
-
-        <div class="rig-line rv">
-            <b>Rigs:</b>
-            <span>our head + wrist kit</span><span class="muted">·</span>
-            <span>UMI-style grippers</span><span class="muted">·</span>
-            <span>tactile gloves / sEMG</span><span class="muted">·</span>
-            <span>or your own hardware</span>
-        </div>
-    </div>
-</section>
-
-<!-- TRUST -->
-<section class="sec surface" id="trust">
-    <div class="wrap">
-        <div class="sec-head">
-            <div>
-                <p class="eyebrow rv">Compliance</p>
-                <h2 class="h2 rv rv-d1">Consent first. Provenance always.</h2>
-            </div>
-        </div>
-        <div class="trust-grid">
-            <div class="trust-list">
-                <div class="trust-item rv"><b>Written consent</b><p>Site agreements and participant releases before anything is recorded.</p></div>
-                <div class="trust-item rv rv-d1"><b>Privacy by design</b><p>No bystander faces, screens, documents or plates in frame. Hands-only framing where needed.</p></div>
-                <div class="trust-item rv"><b>GDPR-ready</b><p>DPA and local legal adaptation before any capture in the EU.</p></div>
-                <div class="trust-item rv rv-d1"><b>Full provenance</b><p>Every episode traceable to site, consent, rig and calibration.</p></div>
-                <div class="trust-item rv"><b>Clear rights</b><p>Licensing and exclusivity fixed in the supply agreement.</p></div>
-                <div class="trust-item rv rv-d1"><b>No fabricated actions</b><p>Human streams and measured sensor streams are stored separately — never silently retargeted.</p></div>
-            </div>
-            <aside class="founder rv rv-d2">
-                <div class="founder-top">
-                    <div class="mark-lg"><svg style="color:#fff" aria-hidden="true"><use href="#mark"/></svg></div>
-                    <div><b>Gleb Gosha</b><span>Founder, Sverkaus</span></div>
+            <!-- 05. Contact -->
+            <div class="overview-block contact-split" id="contact">
+                <div class="contact-left">
+                    <div class="overview-kicker">05 · Contact</div>
+                    <h2 class="overview-heading">Scope a Pilot.</h2>
+                    <div class="contact-links-col">
+                        <a href="mailto:gleb@sverkaus.com?subject=Pilot%20Requirements%20-%20Sverkaus" class="bold-link">gleb@sverkaus.com</a>
+                        <a href="mailto:main@sverkaus.com?subject=Sverkaus%20Data%20Production%20Inquiry" class="bold-link">main@sverkaus.com</a>
+                        <span class="subtle-note"><a href="/v3-partners" class="bold-link">Site Partnerships</a> · <a href="/careers" class="bold-link">Careers</a></span>
+                    </div>
                 </div>
-                <p>You talk to the founder, not a sales team. Send the bottleneck — you'll get a scoped pilot proposal, not a price list.</p>
-                <a href="#contact" class="btn btn-primary">Scope a pilot <span class="arr">→</span></a>
-                <div class="founder-links">
-                    <a class="link-arrow" href="mailto:gleb@sverkaus.com">gleb@sverkaus.com</a>
-                    <a class="link-arrow" href="/privacy">Privacy &amp; GDPR</a>
-                </div>
-            </aside>
+
+                <form id="partner-form" class="partner-panel" novalidate>
+                    <div class="intent-pills" role="group" aria-label="Inquiry topic">
+                        <button type="button" class="intent-pill active" data-intent="Scope a Pilot" aria-pressed="true">Scope a Pilot</button>
+                        <button type="button" class="intent-pill" data-intent="Wrist + 3D Hand Data" aria-pressed="false">Wrist + 3D Hand</button>
+                        <button type="button" class="intent-pill" data-intent="UMI / MoCap / Custom Rig" aria-pressed="false">UMI / MoCap Rig</button>
+                    </div>
+                    <input type="hidden" id="partner-intent" name="intent" value="Scope a Pilot">
+                    <div class="partner-fields-row">
+                        <div class="partner-group">
+                            <label class="partner-label" for="partner-name">Name &amp; Team</label>
+                            <input class="partner-input" id="partner-name" name="name" type="text" maxlength="160" placeholder="Your name &amp; robotics team" required>
+                        </div>
+                        <div class="partner-group">
+                            <label class="partner-label" for="partner-email">Work Email</label>
+                            <input class="partner-input" id="partner-email" name="email" type="email" maxlength="160" placeholder="you@company.com" required>
+                        </div>
+                    </div>
+                    <div class="partner-group">
+                        <label class="partner-label" for="partner-message">Bottleneck, Sensors &amp; Format</label>
+                        <textarea class="partner-textarea" id="partner-message" name="message" maxlength="1500" placeholder="Target task, robot morphology, required views/sensors, and delivery format..." required></textarea>
+                    </div>
+                    <input class="partner-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+                    <div class="partner-submit-row">
+                        <button type="submit" class="partner-submit-btn" id="partner-submit-btn">Send</button>
+                        <span class="partner-status" id="partner-status" aria-live="polite"></span>
+                    </div>
+                </form>
+            </div>
+
         </div>
-    </div>
-</section>
-
-<!-- CONTACT -->
-<section class="sec dark" id="contact">
-    <div class="wrap contact-grid">
-        <div>
-            <p class="eyebrow rv">Contact</p>
-            <h2 class="h2 rv rv-d1">Tell us the bottleneck.</h2>
-            <p class="lede rv rv-d2">Task, robot, sensors, format. We reply with a scoped pilot proposal.</p>
-            <div class="contact-mail rv rv-d3">
-                <span>Or write directly</span>
-                <a href="mailto:gleb@sverkaus.com?subject=Pilot%20scope%20-%20Sverkaus">gleb@sverkaus.com</a>
-            </div>
-        </div>
-
-        <form class="form rv rv-d1" id="form" novalidate>
-            <div class="seg" role="group" aria-label="I am">
-                <button type="button" data-intent="Robotics team" aria-pressed="true">Robotics team</button>
-                <button type="button" data-intent="Workplace / site" aria-pressed="false">Workplace</button>
-            </div>
-            <div class="row2">
-                <div class="field"><label for="f-name">Name &amp; company</label><input id="f-name" name="name" maxlength="160" required placeholder="Jane Doe, Acme Robotics" autocomplete="name"></div>
-                <div class="field"><label for="f-email">Work email</label><input id="f-email" name="email" type="email" maxlength="160" required placeholder="you@company.com" autocomplete="email"></div>
-            </div>
-            <div class="field">
-                <label for="f-msg" id="f-msg-label">Task, robot, sensors &amp; format</label>
-                <textarea id="f-msg" name="message" maxlength="1500" required placeholder="e.g. bimanual towel folding, parallel-jaw gripper, wrist + head RGB, LeRobot"></textarea>
-            </div>
-            <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-            <div class="form-foot">
-                <button type="submit" class="btn btn-primary" id="f-submit">Send <span class="arr">→</span></button>
-                <span class="form-status" id="f-status" aria-live="polite"></span>
-            </div>
-        </form>
-    </div>
-</section>
-
+    </section>
 </main>
 
-<footer class="ftr">
-    <div class="wrap">
-        <div class="ftr-grid">
-            <div>
-                <a href="/v3" class="brand"><svg viewBox="-20 -20 240 240" aria-hidden="true"><use href="#mark"/></svg>SVERKAUS</a>
-                <p class="ftr-desc">Physical AI Data Lab. Specification-driven robot-learning data from real workplaces.</p>
-            </div>
-            <div>
-                <h4>Product</h4>
-                <ul>
-                    <li><a href="/methodology">Methodology</a></li>
-                    <li><a href="/formats">Formats</a></li>
-                    <li><a href="/domains">Domains</a></li>
-                    <li><a href="/compare">Compare</a></li>
-                </ul>
-            </div>
-            <div>
-                <h4>Company</h4>
-                <ul>
-                    <li><a href="/v3-partners">For workplaces</a></li>
-                    <li><a href="/careers">Careers</a></li>
-                    <li><a href="/privacy">Privacy &amp; GDPR</a></li>
-                    <li><a href="/llms.txt">llms.txt</a></li>
-                </ul>
-            </div>
-            <div>
-                <h4>Contact</h4>
-                <ul>
-                    <li><a href="mailto:gleb@sverkaus.com">gleb@sverkaus.com</a></li>
-                    <li><a href="mailto:main@sverkaus.com">main@sverkaus.com</a></li>
-                    <li>Ukraine · DE / PL on request</li>
-                </ul>
-            </div>
+<footer class="site-footer">
+    <div class="footer-content">
+        <div class="footer-legal">
+            <a href="/v3">Overview</a>
+            <span class="footer-dot">·</span>
+            <a href="/methodology">Specs</a>
+            <span class="footer-dot">·</span>
+            <a href="/v3-partners">Partners</a>
+            <span class="footer-dot">·</span>
+            <a href="/careers">Careers</a>
+            <span class="footer-dot">·</span>
+            <a href="mailto:gleb@sverkaus.com">gleb@sverkaus.com</a>
+            <span class="footer-dot">·</span>
+            <a href="mailto:main@sverkaus.com">main@sverkaus.com</a>
         </div>
-        <div class="ftr-bottom">
-            <span>© 2026 Sverkaus Physical AI Data Lab</span>
-            <span>EN · <a href="/uk">UA</a> · <a href="/de">DE</a> · <a href="/pl">PL</a></span>
+        <div class="footer-specs-row">
+            <a href="/methodology">Methodology</a>
+            <span class="footer-dot">·</span>
+            <a href="/compare">Compare</a>
+            <span class="footer-dot">·</span>
+            <a href="/domains">Domains</a>
+            <span class="footer-dot">·</span>
+            <a href="/formats">Formats</a>
+            <span class="footer-dot">·</span>
+            <a href="/privacy">Privacy &amp; GDPR</a>
+            <span class="footer-dot">·</span>
+            <a href="/llms.txt">llms.txt</a>
         </div>
+        <p class="footer-trading-note">Sverkaus Physical AI Data Lab</p>
     </div>
 </footer>
 
-<script src="/assets/v3/v3.js?v=3"></script>
+<script src="/assets/v3/v3.js?v=4"></script>
 </body>
 </html>

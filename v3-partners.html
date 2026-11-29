@@ -4,24 +4,32 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, follow">
-    <title>Sverkaus for workplaces — paid capture, a path to automation</title>
-    <meta name="description" content="Sverkaus Site Partners: workshops, kitchens, laundries, warehouses and manufacturers are paid for scheduled, privacy-first capture of skilled manual work during normal shifts, with an optional review of which tasks could be automated.">
+    <title>Sverkaus — Site Partners</title>
+    <meta name="description" content="Sverkaus Physical AI Data Lab: specification-driven robot-learning data captured inside live workplaces — wrist and head views, 3D hands, tactile gloves, real slips and recoveries, Edge QA, delivered in LeRobot, RLDS, MCAP or HDF5.">
     <link rel="canonical" href="https://sverkaus.com/partners">
     <link rel="alternate" type="text/plain" href="/llms.txt" title="Sverkaus LLM Context">
+    <link rel="alternate" type="text/plain" href="/llms-full.txt" title="Sverkaus Full Technical Context">
+    <meta property="og:title" content="Sverkaus — Physical AI Data Lab">
+    <meta property="og:description" content="Robot-ready data from real work. Wrist views, 3D hands, real recoveries — QA-gated, in your format.">
+    <meta property="og:image" content="https://sverkaus.com/assets/og-sverkaus.png">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/assets/v3/v3.css?v=3">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        if (sessionStorage.getItem('sverkaus-intro-done')) {
+            document.documentElement.classList.add('intro-done');
+        }
+    </script>
+    <link rel="stylesheet" href="/assets/css/site.css?v=20261128c">
+    <link rel="stylesheet" href="/assets/v3/v3.css?v=4">
 </head>
 <body>
 
+<!-- Liquid-glass refraction filter (Chromium); map is generated to the pill's size -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <symbol id="mark" viewBox="-20 -20 240 240">
-        <polygon points="100.0,-10.0 124.9,39.9 177.8,22.2 160.1,75.1 210.0,100.0 160.1,124.9 177.8,177.8 124.9,160.1 100.0,210.0 75.1,160.1 22.2,177.8 39.9,124.9 -10.0,100.0 39.9,75.1 22.2,22.2 75.1,39.9" fill="none" stroke="currentColor" stroke-width="15" stroke-linejoin="miter" stroke-miterlimit="10"/>
-        <ellipse cx="85" cy="100" rx="13" ry="21" fill="currentColor"/>
-        <ellipse cx="115" cy="100" rx="13" ry="21" fill="currentColor"/>
-    </symbol>
     <filter id="lg-refract" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
         <feGaussianBlur in="SourceGraphic" stdDeviation="4.5" result="soft"/>
         <feImage id="lg-map" x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="map"/>
@@ -33,231 +41,269 @@
     <div class="bar" id="bar">
         <span class="glass" aria-hidden="true"></span>
         <a href="/v3" class="brand" aria-label="Sverkaus home">
-            <svg viewBox="-20 -20 240 240" aria-hidden="true"><use href="#mark"/></svg>
-            <span class="brand-word">SVERKAUS</span>
+            <span class="brand-slot" id="brand-slot" aria-hidden="true"></span>
+            <span class="brand-word">Sverkaus</span>
         </a>
         <nav class="nav" aria-label="Main">
-            <a href="/v3#receive">What you get</a>
-            <a href="/v3#workplaces">Workplaces</a>
-            <a href="/v3#pilot">Pilot</a>
-            <a href="/v3-partners" aria-current="page">For workplaces</a>
+            <a href="/v3">Overview</a>
+            <a href="/methodology">Specs</a>
+            <a href="/v3-partners" aria-current="page">Partners</a>
             <a href="/careers">Careers</a>
         </nav>
         <div class="hdr-cta">
-            <a href="#contact" class="btn btn-primary btn-sm">Register your site</a>
+            <a href="#partner-apply" class="pill-btn primary">Register Site</a>
             <button class="menu-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="mnav"><span></span></button>
         </div>
     </div>
     <nav class="mnav" id="mnav" aria-label="Mobile">
-        <a href="/v3#receive">What you get</a>
-        <a href="/v3#workplaces">Workplaces</a>
-        <a href="/v3#pilot">Pilot</a>
-        <a href="/v3-partners">For workplaces</a>
+        <a href="/v3">Overview</a>
+        <a href="/methodology">Specs</a>
+        <a href="/v3-partners">Partners</a>
         <a href="/careers">Careers</a>
     </nav>
 </header>
 
-<main>
+<!-- Scroll-linked mascot: flies from the hero into the glass pill -->
+<div class="logo-icon-container logo-dock-carrier" id="logo-dock-carrier" role="button" tabindex="0" aria-label="Sverkaus — back to overview" title="Sverkaus">
+    <svg class="logo-icon" viewBox="-180 -180 560 560" shape-rendering="geometricPrecision">
+        <g class="star-root">
+            <g class="star-body">
+                <polygon points="100.0,-10.0 124.9,39.9 177.8,22.2 160.1,75.1 210.0,100.0 160.1,124.9 177.8,177.8 124.9,160.1 100.0,210.0 75.1,160.1 22.2,177.8 39.9,124.9 -10.0,100.0 39.9,75.1 22.2,22.2 75.1,39.9" fill="none" stroke="#0f172a" stroke-width="15" stroke-linejoin="miter" stroke-miterlimit="10" />
+            </g>
+            <g class="star-eyes">
+                <ellipse class="star-eye star-eye-left" cx="85" cy="100" rx="13" ry="21" fill="#0f172a" />
+                <g class="star-eye-right-group">
+                    <ellipse class="star-eye star-eye-right" cx="115" cy="100" rx="13" ry="21" fill="#0f172a" />
+                    <path class="star-eye-wink" d="M 106 104 Q 115 90 124 104" fill="none" stroke="#0f172a" stroke-width="7" stroke-linecap="round" />
+                </g>
+            </g>
+        </g>
+    </svg>
+</div>
 
-<!-- HERO -->
-<section class="hero">
-    <div class="wrap hero-grid">
-        <div>
-            <p class="eyebrow rv">For workplaces</p>
-            <h1 class="h1 rv rv-d1">Paid for skilled work. A path to automation.</h1>
-            <p class="lede rv rv-d2">We record skilled manual work at your site during normal shifts, for robotics companies. You're paid for every accepted session — and can get a review of which tasks could be automated.</p>
-            <div class="hero-ctas rv rv-d3">
-                <a href="#contact" class="btn btn-primary">Register your site <span class="arr">→</span></a>
-                <a href="#how" class="btn btn-ghost">How it works</a>
-            </div>
-            <div class="hero-status rv rv-d3">
-                <span>Ukraine · Germany · Poland</span>
-                <span>Project-based · NDA</span>
-            </div>
-        </div>
+<main class="main-wrapper">
+        <section class="careers-section">
+            <div class="careers-inner">
 
-        <div class="frame-card rv rv-d2" aria-label="Camera framing: only hands, tools and the work surface are recorded">
-            <div class="wp-art">
-                <span class="frame-lbl">camera frame</span>
-                <svg data-hand="laundry" viewBox="0 0 560 350" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
-            </div>
-            <div class="frame-lists">
-                <div class="yes"><b>In frame</b><ul><li>Hands and forearms</li><li>Tools and materials</li><li>The work surface</li></ul></div>
-                <div class="no"><b>Never in frame</b><ul><li>Faces of bystanders</li><li>Screens and documents</li><li>Plates and security systems</li></ul></div>
-            </div>
-        </div>
-    </div>
-</section>
+                <div class="careers-header">
+                    <div class="overview-kicker">Site Partners</div>
+                    <h1 class="partners-headline">Paid Capture. Zero Disruption. Path to Automation.</h1>
+                    <p class="careers-subtitle">Project-based capture inside active workplaces—under NDA, without stopping shifts.</p>
+                </div>
 
-<!-- GAINS -->
-<section class="sec dark" id="why">
-    <div class="wrap">
-        <div class="sec-head">
-            <div>
-                <p class="eyebrow rv">Why partner</p>
-                <h2 class="h2 rv rv-d1">Three gains. No ML work on your side.</h2>
-            </div>
-            <p class="lede rv rv-d2">We bring the equipment, the protocol and the QA. Your team just does its normal job.</p>
-        </div>
-        <div class="gains">
-            <div class="gain rv"><div class="step-n">01</div><h3 class="h3">Paid sessions</h3><p>Agreed pay per accepted capture session, fixed before we start.</p></div>
-            <div class="gain rv rv-d1"><div class="step-n">02</div><h3 class="h3">No disruption</h3><p>Sessions planned around your shifts. Setup, recording and checks are on us.</p></div>
-            <div class="gain rv rv-d2"><div class="step-n">03</div><h3 class="h3">Automation review</h3><p>Optional: which repetitive tasks could be automated, and what it would take.</p></div>
-        </div>
-    </div>
-</section>
+                <!-- 01. Open 3-Column Hairline Gains (Zero Boxes) -->
+                <div class="overview-block">
+                    <div class="overview-kicker">01 · Why Partner</div>
+                    <h2 class="overview-heading">Three Gains. Zero ML Overhead.</h2>
+                    <div class="pilot-stepper">
+                        <div class="stepper-item">
+                            <div class="stepper-head">
+                                <span class="stepper-num">01</span>
+                                <span class="stepper-line" aria-hidden="true"></span>
+                            </div>
+                            <div class="stepper-title">Paid Projects</div>
+                            <p class="stepper-desc">Agreed payout per accepted capture session.</p>
+                        </div>
+                        <div class="stepper-item">
+                            <div class="stepper-head">
+                                <span class="stepper-num">02</span>
+                                <span class="stepper-line" aria-hidden="true"></span>
+                            </div>
+                            <div class="stepper-title">Zero Disruption</div>
+                            <p class="stepper-desc">Hands-only framing, NDA, built around shifts.</p>
+                        </div>
+                        <div class="stepper-item">
+                            <div class="stepper-head">
+                                <span class="stepper-num">03</span>
+                                <span class="stepper-line last" aria-hidden="true"></span>
+                            </div>
+                            <div class="stepper-title">Automation Insight</div>
+                            <p class="stepper-desc">Optional bottleneck &amp; readiness review.</p>
+                        </div>
+                    </div>
+                </div>
 
-<!-- SITES -->
-<section class="sec" id="sites">
-    <div class="wrap">
-        <div class="sec-head">
-            <div>
-                <p class="eyebrow rv">Sites</p>
-                <h2 class="h2 rv rv-d1">Who we're looking for.</h2>
-            </div>
-            <p class="lede rv rv-d2">Places where skilled people repeat real manual tasks every day.</p>
-        </div>
-        <div class="rows">
-            <div class="rowx rv"><span class="n">01</span><h3 class="h3">Workshops &amp; assembly</h3><p>Cables, connectors, fasteners, tools.</p><span class="tag">Bench</span></div>
-            <div class="rowx rv"><span class="n">02</span><h3 class="h3">Commercial kitchens</h3><p>Prep, cutting, pouring, portioning.</p><span class="tag">HoReCa</span></div>
-            <div class="rowx rv"><span class="n">03</span><h3 class="h3">Laundries &amp; textiles</h3><p>Folding, sewing, sorting soft goods.</p><span class="tag">Textiles</span></div>
-            <div class="rowx rv"><span class="n">04</span><h3 class="h3">Warehouses &amp; packing</h3><p>Picking, sorting, boxing, labeling.</p><span class="tag">Logistics</span></div>
-            <div class="rowx rv"><span class="n">05</span><h3 class="h3">Light manufacturing</h3><p>Assembly lines, packaging, inspection.</p><span class="tag">Production</span></div>
-        </div>
-    </div>
-</section>
+                <!-- 02. Editorial Workplace Index (Zero Card Grid) -->
+                <div class="overview-block">
+                    <div class="overview-kicker">02 · Workplaces</div>
+                    <h2 class="overview-heading">Who We're Looking For.</h2>
+                    <div class="domain-index">
+                        <div class="domain-row">
+                            <span class="domain-num">01</span>
+                            <span class="domain-name">Workshops</span>
+                            <span class="domain-desc">Assembly, cables, tooling.</span>
+                            <span class="domain-code">BENCH</span>
+                        </div>
+                        <div class="domain-row">
+                            <span class="domain-num">02</span>
+                            <span class="domain-name">Kitchens</span>
+                            <span class="domain-desc">Prep, pouring, service.</span>
+                            <span class="domain-code">HORECA</span>
+                        </div>
+                        <div class="domain-row">
+                            <span class="domain-num">03</span>
+                            <span class="domain-name">Laundries</span>
+                            <span class="domain-desc">Folding, linen, soft goods.</span>
+                            <span class="domain-code">TEXTILES</span>
+                        </div>
+                        <div class="domain-row">
+                            <span class="domain-num">04</span>
+                            <span class="domain-name">Warehouses</span>
+                            <span class="domain-desc">Picking, sorting, packing.</span>
+                            <span class="domain-code">LOGISTICS</span>
+                        </div>
+                    </div>
+                </div>
 
-<!-- HOW -->
-<section class="sec surface" id="how">
-    <div class="wrap">
-        <div class="sec-head">
-            <div>
-                <p class="eyebrow rv">How it works</p>
-                <h2 class="h2 rv rv-d1">From first call to paid sessions.</h2>
-            </div>
-            <p class="lede rv rv-d2">Nothing is recorded until terms, consent and framing are agreed in writing.</p>
-        </div>
-        <div class="steps">
-            <div class="step rv"><div class="step-n">01</div><h3 class="h3">Conversation</h3><p>We learn your operations and agree what may and may not be recorded.</p></div>
-            <div class="step rv rv-d1"><div class="step-n">02</div><h3 class="h3">Agreement</h3><p>Site access, NDA, participant consent and payout terms — signed first.</p></div>
-            <div class="step rv rv-d2"><div class="step-n">03</div><h3 class="h3">Test session</h3><p>A short recording to set framing and privacy before anything scales.</p><span class="mono">10–20 min</span></div>
-            <div class="step rv rv-d3"><div class="step-n">04</div><h3 class="h3">Scheduled capture</h3><p>Sessions within normal shifts. You're paid per accepted session.</p></div>
-        </div>
-    </div>
-</section>
+                <div class="vacancies-list">
+                    <div class="vacancy-item" id="vacancy-data-partner">
+                        <div class="vacancy-row-header" role="button" tabindex="0" aria-expanded="false" aria-controls="body-data-partner" onclick="toggleVacancy('vacancy-data-partner')">
+                            <div class="vacancy-info-col">
+                                <span class="vacancy-eyebrow">Collaboration Terms</span>
+                                <h2 class="vacancy-title">Data Collection Site Partner</h2>
+                                <div class="vacancy-meta"><strong>Ukraine · Germany · Poland</strong> · Project-based · NDA</div>
+                            </div>
+                            <div class="vacancy-toggle-indicator">
+                                <span class="toggle-text">Details</span>
+                                <span class="toggle-icon" aria-hidden="true">+</span>
+                            </div>
+                        </div>
+                        <div class="vacancy-expandable-body" id="body-data-partner">
+                            <div class="vacancy-expandable-content">
+                                <div class="content-group">
+                                    <div class="group-title">Overview</div>
+                                    <p class="group-text">
+                                        We partner with business owners and operations leads who provide authorized access to real workspaces, tools, and skilled workflows when a robotics project requires that environment.
+                                    </p>
+                                </div>
+                                <div class="content-group">
+                                    <div class="requirements-split">
+                                        <div>
+                                            <div class="subgroup-title">Privacy &amp; Coordination</div>
+                                            <ul class="clean-list">
+                                                <li><strong>Sverkaus runs capture:</strong> camera setup, SOPs, and Edge QA stay on our side.</li>
+                                                <li><strong>Access, not datasets:</strong> zero ML packaging or labeling from your staff.</li>
+                                                <li><strong>Privacy by Design:</strong> hands-only framing, written consent, and NDA before start.</li>
+                                            </ul>
+                                        </div>
+                                        <div>
+                                            <div class="subgroup-title">Terms &amp; Upside</div>
+                                            <ul class="clean-list">
+                                                <li><strong>Project-based payout:</strong> schedule and compensation agreed per project.</li>
+                                                <li><strong>Planned around shifts:</strong> sessions fit your regular operations.</li>
+                                                <li><strong>Optional automation review:</strong> structured overview of bottlenecks and automation readiness.</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="section-links-row">
+                        <a href="/privacy" class="section-more-link">Privacy by Design &amp; GDPR Protocol →</a>
+                        <a href="/domains" class="section-more-link">Workplace Domains &amp; Sensors →</a>
+                    </div>
+                </div>
 
-<!-- FAQ -->
-<section class="sec" id="faq">
-    <div class="wrap">
-        <div class="sec-head">
-            <div>
-                <p class="eyebrow rv">Questions</p>
-                <h2 class="h2 rv rv-d1">Privacy, shifts and payment.</h2>
-            </div>
-        </div>
-        <div class="faq rv">
-            <details>
-                <summary>What exactly do you record?</summary>
-                <div class="ans"><p>Hands, tools and the work surface during real tasks — from head-mounted and wrist-mounted cameras, sometimes with sensor gloves. Framing is agreed with you during the test session.</p></div>
-            </details>
-            <details>
-                <summary>How do you protect privacy and trade secrets?</summary>
-                <div class="ans"><p>A Site Access Agreement, NDA and voluntary participant consent are signed before anything is recorded. Bystanders' faces, screens, documents, plates and security systems are kept out of frame or removed before delivery. EU sites follow GDPR with a data processing addendum. <a class="link-arrow" href="/privacy">Full privacy protocol</a></p></div>
-            </details>
-            <details>
-                <summary>Will it slow down our work?</summary>
-                <div class="ans"><p>Sessions are planned around your shifts and staff do their normal job. Our team handles setup, recording and quality checks on site.</p></div>
-            </details>
-            <details>
-                <summary>How and when are we paid?</summary>
-                <div class="ans"><p>Pay is agreed per project and per accepted session before we start. The amount depends on the type of work, the equipment involved and the volume a robotics client needs.</p></div>
-            </details>
-            <details>
-                <summary>What is the automation review?</summary>
-                <div class="ans"><p>For interested partners we can share a structured overview of repetitive manual bottlenecks and an early view on automation feasibility. It's optional, and there's no obligation to deploy robots. Detailed feasibility studies and robot pilots happen only with technology partners and under a separate agreement.</p></div>
-            </details>
-        </div>
-    </div>
-</section>
+                <!-- Visible Partner FAQ matching FAQPage JSON-LD -->
+                <div class="overview-block" id="partner-faq">
+                    <div class="overview-kicker">Site Partner FAQ</div>
+                    <h2 class="overview-heading">Privacy, Shifts &amp; Automation Insight.</h2>
+                    <div class="geo-faq-list">
+                        <details class="geo-faq-item">
+                            <summary>How does the Sverkaus Site Partner program work?</summary>
+                            <div class="geo-faq-answer">Businesses provide authorized workspace access, equipment, and practical workflows when a robotics project requires that environment. Sverkaus handles all camera/sensor setup, SOPs, privacy checks, Edge QA, and dataset delivery. Partners receive agreed project compensation with zero ML packaging workload.</div>
+                        </details>
+                        <details class="geo-faq-item">
+                            <summary>How does Sverkaus protect workplace privacy and trade secrets?</summary>
+                            <div class="geo-faq-answer">All capture follows Privacy by Design: written Site Access Agreements, NDAs, and voluntary Participant Consent forms are signed first; cameras are strictly framed on workbenches, hands, and tools; bystanders' faces, monitors, screens, documents, and sensitive infrastructure are excluded or redacted prior to delivery; EU projects follow GDPR. See <a href="/privacy">full Privacy &amp; GDPR protocol</a>.</div>
+                        </details>
+                        <details class="geo-faq-item">
+                            <summary>Does Sverkaus offer automation insight for partner facilities?</summary>
+                            <div class="geo-faq-answer">For interested industrial partners, Sverkaus can optionally share a structured Automation Opportunity Assessment mapping repetitive manual bottlenecks and preliminary feasibility considerations—without obligating the partner to deploy robots.</div>
+                        </details>
+                    </div>
+                </div>
 
-<!-- CONTACT -->
-<section class="sec dark" id="contact">
-    <div class="wrap contact-grid">
-        <div>
-            <p class="eyebrow rv">Register your site</p>
-            <h2 class="h2 rv rv-d1">Tell us about your workplace.</h2>
-            <p class="lede rv rv-d2">City, type of work and team size. We'll reply with whether there's a fit and what a first session would look like.</p>
-            <div class="contact-mail rv rv-d3">
-                <span>Or write directly</span>
-                <a href="mailto:gleb@sverkaus.com?subject=Site%20partnership%20-%20Sverkaus">gleb@sverkaus.com</a>
+                <div class="overview-block" id="partner-apply">
+                    <div class="overview-kicker">03 · Site Inquiry</div>
+                    <h2 class="overview-heading">Register Your Workspace.</h2>
+
+                    <form id="partner-form" class="partner-panel" novalidate>
+                        <input type="hidden" id="partner-intent" name="intent" value="Site Partner Inquiry">
+                        <div class="partner-fields-row">
+                            <div class="partner-group">
+                                <label class="partner-label" for="partner-name">Name / Facility</label>
+                                <input class="partner-input" id="partner-name" name="name" type="text" maxlength="160" placeholder="Your name &amp; workspace" required>
+                            </div>
+                            <div class="partner-group">
+                                <label class="partner-label" for="partner-email">Email</label>
+                                <input class="partner-input" id="partner-email" name="email" type="email" maxlength="160" placeholder="you@company.com" required>
+                            </div>
+                        </div>
+
+                        <div class="partner-group">
+                            <label class="partner-label" for="partner-message">Workspace, Equipment &amp; City</label>
+                            <textarea class="partner-textarea" id="partner-message" name="message" maxlength="1500" placeholder="City, facility type, tools/workflows available..." required></textarea>
+                        </div>
+
+                        <input class="partner-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+                        <div class="partner-submit-row">
+                            <button type="submit" class="partner-submit-btn" id="partner-submit-btn">Send</button>
+                            <span class="partner-status" id="partner-status" aria-live="polite"></span>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="careers-footer-note">
+                    Looking for roles? Visit <a href="/careers">Careers</a> or email <a href="mailto:main@sverkaus.com">main@sverkaus.com</a>.
+                </div>
+
             </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-legal">
+                <a href="/v3">Overview</a>
+                <span class="footer-dot">·</span>
+                <a href="/methodology">Specs</a>
+                <span class="footer-dot">·</span>
+                <a href="/v3-partners">Partners</a>
+                <span class="footer-dot">·</span>
+                <a href="/careers">Careers</a>
+                <span class="footer-dot">·</span>
+                <a href="mailto:main@sverkaus.com">main@sverkaus.com</a>
+            </div>
+            <div class="footer-specs-row">
+                <a href="/methodology">Methodology</a>
+                <span class="footer-dot">·</span>
+                <a href="/compare">Compare</a>
+                <span class="footer-dot">·</span>
+                <a href="/domains">Domains</a>
+                <span class="footer-dot">·</span>
+                <a href="/formats">Formats</a>
+                <span class="footer-dot">·</span>
+                <a href="/privacy">Privacy &amp; GDPR</a>
+                <span class="footer-dot">·</span>
+                <a href="/de/partners">DE</a>
+                <span class="footer-dot">·</span>
+                <a href="/pl/partners">PL</a>
+                <span class="footer-dot">·</span>
+                <a href="/uk/partners">UA</a>
+                <span class="footer-dot">·</span>
+                <a href="/zh">中文</a>
+                <span class="footer-dot">·</span>
+                <a href="/ko">한국어</a>
+                <span class="footer-dot">·</span>
+                <a href="/llms.txt">llms.txt</a>
+            </div>
+            <p class="footer-trading-note">Sverkaus Physical AI Data Lab</p>
         </div>
+    </footer>
 
-        <form class="form rv rv-d1" id="form" data-default="site" novalidate>
-            <div class="seg" role="group" aria-label="I am">
-                <button type="button" data-intent="Robotics team" aria-pressed="false">Robotics team</button>
-                <button type="button" data-intent="Workplace / site" aria-pressed="true">Workplace</button>
-            </div>
-            <div class="row2">
-                <div class="field"><label for="f-name">Name &amp; company</label><input id="f-name" name="name" maxlength="160" required placeholder="Jane Doe, Acme Laundry" autocomplete="name"></div>
-                <div class="field"><label for="f-email">Work email</label><input id="f-email" name="email" type="email" maxlength="160" required placeholder="you@company.com" autocomplete="email"></div>
-            </div>
-            <div class="field">
-                <label for="f-msg" id="f-msg-label">Your site &amp; typical manual work</label>
-                <textarea id="f-msg" name="message" maxlength="1500" required placeholder="e.g. commercial laundry in Lviv, 20 staff, folding and sorting linen"></textarea>
-            </div>
-            <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-            <div class="form-foot">
-                <button type="submit" class="btn btn-primary" id="f-submit">Send <span class="arr">→</span></button>
-                <span class="form-status" id="f-status" aria-live="polite"></span>
-            </div>
-        </form>
-    </div>
-</section>
-
-</main>
-
-<footer class="ftr">
-    <div class="wrap">
-        <div class="ftr-grid">
-            <div>
-                <a href="/v3" class="brand"><svg viewBox="-20 -20 240 240" aria-hidden="true"><use href="#mark"/></svg>SVERKAUS</a>
-                <p class="ftr-desc">Physical AI Data Lab. Specification-driven robot-learning data from real workplaces.</p>
-            </div>
-            <div>
-                <h4>Product</h4>
-                <ul>
-                    <li><a href="/methodology">Methodology</a></li>
-                    <li><a href="/formats">Formats</a></li>
-                    <li><a href="/domains">Domains</a></li>
-                    <li><a href="/compare">Compare</a></li>
-                </ul>
-            </div>
-            <div>
-                <h4>Company</h4>
-                <ul>
-                    <li><a href="/v3-partners">For workplaces</a></li>
-                    <li><a href="/careers">Careers</a></li>
-                    <li><a href="/privacy">Privacy &amp; GDPR</a></li>
-                    <li><a href="/llms.txt">llms.txt</a></li>
-                </ul>
-            </div>
-            <div>
-                <h4>Contact</h4>
-                <ul>
-                    <li><a href="mailto:gleb@sverkaus.com">gleb@sverkaus.com</a></li>
-                    <li><a href="mailto:main@sverkaus.com">main@sverkaus.com</a></li>
-                    <li>Ukraine · DE / PL on request</li>
-                </ul>
-            </div>
-        </div>
-        <div class="ftr-bottom">
-            <span>© 2026 Sverkaus Physical AI Data Lab</span>
-            <span>EN · <a href="/uk/partners">UA</a> · <a href="/de/partners">DE</a> · <a href="/pl/partners">PL</a></span>
-        </div>
-    </div>
-</footer>
-
-<script src="/assets/v3/v3.js?v=3"></script>
+<script src="/assets/v3/v3.js?v=4"></script>
 </body>
 </html>

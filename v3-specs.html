@@ -24,16 +24,23 @@
         }
     </script>
     <link rel="stylesheet" href="/assets/css/site.css?v=20261128c">
-    <link rel="stylesheet" href="/assets/v3/v3.css?v=6">
+    <link rel="stylesheet" href="/assets/v3/v3.css?v=7">
 </head>
 <body>
 
 <!-- Liquid-glass refraction filter (Chromium); map is generated to the pill's size -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <filter id="lg-refract" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
-        <feGaussianBlur in="SourceGraphic" stdDeviation="1.4" result="soft"/>
+        <feGaussianBlur in="SourceGraphic" stdDeviation="0.35" result="soft"/>
         <feImage id="lg-map" x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="map"/>
-        <feDisplacementMap in="soft" in2="map" scale="60" xChannelSelector="R" yChannelSelector="G"/>
+        <feDisplacementMap in="soft" in2="map" scale="100" xChannelSelector="R" yChannelSelector="G" result="dR"/>
+        <feColorMatrix in="dR" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="cR"/>
+        <feDisplacementMap in="soft" in2="map" scale="97" xChannelSelector="R" yChannelSelector="G" result="dG"/>
+        <feColorMatrix in="dG" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="cG"/>
+        <feDisplacementMap in="soft" in2="map" scale="94" xChannelSelector="R" yChannelSelector="G" result="dB"/>
+        <feColorMatrix in="dB" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="cB"/>
+        <feBlend in="cR" in2="cG" mode="screen" result="rg"/>
+        <feBlend in="rg" in2="cB" mode="screen"/>
     </filter>
 </svg>
 
@@ -250,6 +257,6 @@
         <p class="footer-trading-note">Sverkaus Physical AI Data Lab</p>
     </div>
 </footer>
-<script src="/assets/v3/v3.js?v=6"></script>
+<script src="/assets/v3/v3.js?v=7"></script>
 </body>
 </html>

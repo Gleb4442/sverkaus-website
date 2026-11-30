@@ -475,8 +475,12 @@
        - rim refraction: a displacement map sized to the pill, regenerated
          whenever the pill changes size (Chromium only; others keep blur)
     ------------------------------------------------------------------ */
-    const LG_SCALE = 60; // must match feDisplacementMap scale
+    const LG_SCALE = 100; // must match the red-channel feDisplacementMap scale
 
+    /* Displacement map for a pill of W x H. Inside a rim band along the
+       edge, each pixel samples the backdrop from further inside, as if the
+       rim were a rounded lens: content is mirrored and squeezed into the
+       edge. The centre is left untouched, so the glass stays clear. */
     function buildGlassMap(W, H) {
         const c = document.createElement('canvas');
         c.width = W; c.height = H;
@@ -484,7 +488,10 @@
         const img = ctx.createImageData(W, H);
         const d = img.data;
         const r = H / 2;
-        const rim = Math.min(11, r * 0.4);          // refracting band width
+        const rim = Math.min(14, r * 0.5);           // refracting band width
+        // deepest sample stays in the near half of the pill (no flipped text)
+        const gEdge = Math.min(1.2, Math.max(0.3, (0.82 * r - rim) / rim));
+        const lim = LG_SCALE / 2 - 1;
         for (let y = 0; y < H; y++) {
             for (let x = 0; x < W; x++) {
                 const px = x + 0.5, py = y + 0.5;
@@ -495,9 +502,11 @@
                 let vx = 0, vy = 0;
                 if (depth < rim && dist > 0.001) {
                     const k = Math.max(0, depth);
-                    const t = 1 - k / rim;
-                    // reflect content across the inner rim line, eased in
-                    const off = 2 * (rim - k) * (0.55 + 0.45 * t);
+                    const u = 1 - k / rim;           // 1 at the edge, 0 at the inner rim line
+                    // sample depth = rim + (rim - k) * g : continuous at the rim
+                    // line, steepening toward the edge like a curved surface
+                    const g = gEdge * (0.6 + 0.4 * u * u);
+                    const off = Math.min(lim, (rim - k) * (1 + g));
                     vx = -dx / dist * off;
                     vy = -dy / dist * off;
                 }
@@ -544,22 +553,37 @@
         if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { measureDocked(); render(); });
         window.addEventListener('resize', () => requestAnimationFrame(() => { measureDocked(); render(); }));
 
-        /* Scroll-linked morph: progress follows the scroll position over
-           DOCK_RANGE px and is lightly smoothed, so a fast flick still
-           glides instead of snapping. */
-        const DOCK_RANGE = 220;
+        /* Scroll-linked morph. On the Overview the hero is a short pinned
+           scene (#hero-scene): scroll progress across it drives both the
+           pill morph and the star's flight, so they share one clock.
+           Progress is eased toward the scroll position with a frame-rate
+           independent filter, so wheel notches glide instead of stepping. */
+        const scene = document.getElementById('hero-scene');
+        let range = 240;
+        function measureScene() {
+            if (!scene) return;
+            const vh = window.innerHeight;
+            const len = reduceMotion ? 0 : Math.round(Math.min(520, Math.max(300, vh * 0.55)));
+            scene.style.setProperty('--scene', len + 'px');
+            range = Math.max(240, len);
+        }
+        measureScene();
+        const HDR_END = scene ? 0.72 : 1;            // pill is formed before the star lands
         const brandEl = bar.querySelector('.brand');
         const wordEl = bar.querySelector('.brand-word');
         const slotEl = bar.querySelector('.brand-slot');
         const glassEl = bar.querySelector('.glass');
+        const tagEl = scene ? scene.querySelector('.bottom-projects') : null;
         const smooth = t => t * t * (3 - 2 * t);
         const lerpN = (a, b, t) => a + (b - a) * t;
-        let target = 0, cur = 0, morphRaf = 0;
+        const clamp01 = v => Math.min(1, Math.max(0, v));
+        let target = 0, cur = 0, morphRaf = 0, lastT = 0;
         let docked = false, onDark = false;
         const darkSections = Array.from(document.querySelectorAll('.pilot-dark-band, .dark'));
+        window.__svkSceneP = () => cur;
 
         function render() {
-            const e = smooth(cur);
+            const e = smooth(clamp01(cur / HDR_END));
             const gutter = Math.min(30, Math.max(18, window.innerWidth * 0.03));
             const expW = hdr.clientWidth - 2 * gutter;
             const mobile = window.innerWidth <= 900;
@@ -572,33 +596,40 @@
             if (wordEl) {
                 const w = Math.max(0, 1 - e * 1.4);
                 wordEl.style.maxWidth = (140 * w).toFixed(1) + 'px';
-                wordEl.style.opacity = w.toFixed(3);
+                wordEl.style.opacity = Math.max(0, 1 - e * 2.6).toFixed(3);
             }
             if (brandEl) brandEl.style.gap = (10 * (1 - e)).toFixed(1) + 'px';
             if (slotEl) { const z = lerpN(38, 36, e).toFixed(1) + 'px'; slotEl.style.width = z; slotEl.style.height = z; }
+            if (tagEl) tagEl.style.opacity = clamp01(1 - cur * 2.2).toFixed(3);
 
-            const nowDocked = cur > 0.5;
+            const nowDocked = e > 0.5;
             if (nowDocked !== docked) { docked = nowDocked; hdr.classList.toggle('docked', docked); }
             const probe = 40;
             const dark = darkSections.some(sec => { const r = sec.getBoundingClientRect(); return r.top <= probe && r.bottom >= probe; });
             if (dark !== onDark) { onDark = dark; hdr.classList.toggle('on-dark', dark); }
             document.documentElement.classList.toggle('on-dark-star', dark && docked);
-            if (window.__svkDockKick) window.__svkDockKick();
+            if (window.__svkDockFrame) window.__svkDockFrame();
         }
 
-        function step() {
+        function step(now) {
+            const dt = lastT ? Math.min(64, now - lastT) : 16.7;
+            lastT = now;
             const d = target - cur;
-            cur = Math.abs(d) < 0.002 ? target : cur + d * 0.2;
+            const k = 1 - Math.exp(-dt / 95);        // ~95 ms time constant
+            cur = Math.abs(d) < 0.0008 ? target : cur + d * k;
             render();
-            morphRaf = cur !== target ? requestAnimationFrame(step) : 0;
+            if (cur !== target) morphRaf = requestAnimationFrame(step);
+            else { morphRaf = 0; lastT = 0; }
         }
+        const readTarget = () => clamp01(window.scrollY / range);
         function onScroll() {
-            target = Math.min(1, Math.max(0, window.scrollY / DOCK_RANGE));
+            target = readTarget();
             if (reduceMotion) { cur = target; render(); return; }
             if (!morphRaf) morphRaf = requestAnimationFrame(step);
         }
         window.addEventListener('scroll', onScroll, { passive: true });
-        target = cur = Math.min(1, Math.max(0, window.scrollY / DOCK_RANGE));
+        window.addEventListener('resize', () => { measureScene(); target = cur = readTarget(); render(); });
+        target = cur = readTarget();
         render();
 
         // refraction map follows the pill size (incl. during the morph)
@@ -650,32 +681,33 @@
         if (sessionStorage.getItem('sverkaus-intro-done')) carrier.classList.remove('animating');
         else if (heroSlot) setTimeout(() => sessionStorage.setItem('sverkaus-intro-done', 'true'), 2250);
 
-        let base = 130, heroX = 0, heroY = 0, progress = 0, liveUntil = 0, raf = 0;
+        let base = 130, progress = 0, liveUntil = 0, raf = 0;
 
         function measure() {
             base = window.innerWidth <= 768 ? 90 : 130;
             carrier.style.width = base + 'px';
             carrier.style.height = base + 'px';
-            if (heroSlot) {
-                const r = heroSlot.getBoundingClientRect();
-                heroX = r.left + r.width / 2;
-                heroY = r.top + window.scrollY + r.height / 2;
-            }
         }
 
+        const ease = t => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
         function frame() {
             const s = navSlot.getBoundingClientRect();
             const navX = s.left + s.width / 2, navY = s.top + s.height / 2;
             const target = (s.width || 36) / base;
             let cx = navX, cy = navY, scale = target, p = 1;
             if (heroSlot) {
-                const sy = Math.max(0, window.scrollY);
-                const range = Math.max(120, heroY - navY);
-                p = Math.min(1, sy / range);
-                const tX = 1 - Math.pow(1 - p, 2);
-                const tS = 1 - Math.pow(1 - p, 2.2);
-                cx = heroX + (navX - heroX) * tX;
-                cy = p < 1 ? heroY - sy : navY;               // 1:1 upward, then locked to the slot
+                // live hero-slot position (the hero is pinned during the scene)
+                const h = heroSlot.getBoundingClientRect();
+                const hx = h.left + h.width / 2, hy = h.top + h.height / 2;
+                p = window.__svkSceneP ? window.__svkSceneP() : Math.min(1, Math.max(0, window.scrollY / 300));
+                // rises first, then drifts left: a soft arc into the slot.
+                // Always between its hero slot and the header, so it never
+                // drops onto the headline.
+                const tY = 1 - Math.pow(1 - p, 1.8);
+                const tX = ease(p);
+                const tS = 1 - Math.pow(1 - p, 1.6);
+                cx = hx + (navX - hx) * tX;
+                cy = hy + (navY - hy) * tY;
                 scale = Math.pow(target, tS);
             }
             progress = p;
@@ -683,6 +715,7 @@
             carrier.style.transform = `translate3d(${(cx - half).toFixed(2)}px, ${(cy - half).toFixed(2)}px, 0) scale(${scale.toFixed(5)})`;
             carrier.style.opacity = '1';
         }
+        window.__svkDockFrame = frame;
 
         function loop() {
             frame();

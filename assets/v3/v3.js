@@ -404,6 +404,32 @@
         }
     };
 
+    TILES.umi = {
+        hands: [],
+        obj(g) {
+            // UMI-style handheld parallel gripper with wrist camera, closing on an object
+            const ox = 300, oy = 120;
+            const st = { fill: 'rgba(255,255,255,0.95)', stroke: INK, 'stroke-width': 1.8, 'stroke-linejoin': 'round' };
+            el('rect', Object.assign({ x: ox - 18, y: oy + 70, width: 36, height: 110, rx: 12 }, st), g);          // handle
+            el('rect', Object.assign({ x: ox - 70, y: oy + 40, width: 140, height: 34, rx: 8 }, st), g);          // body
+            el('rect', { x: ox - 16, y: oy + 8, width: 32, height: 24, rx: 5, fill: INK }, g);                       // wrist camera
+            el('circle', { cx: ox, cy: oy + 20, r: 6, fill: '#fff' }, g);
+            el('path', { d: `M${ox - 30} ${oy + 8} L ${ox - 120} ${oy - 70} M${ox + 30} ${oy + 8} L ${ox + 120} ${oy - 70}`, stroke: ACCENT, 'stroke-width': 1.2, 'stroke-dasharray': '3 4', fill: 'none' }, g);
+            el('rect', Object.assign({ x: ox - 26, y: oy - 78, width: 52, height: 44, rx: 8 }, DASH), g);          // object
+            const fl = el('g', {}, g), fr = el('g', {}, g);
+            el('rect', Object.assign({ x: ox - 66, y: oy - 60, width: 14, height: 102, rx: 5 }, st), fl);
+            el('rect', Object.assign({ x: ox + 52, y: oy - 60, width: 14, height: 102, rx: 5 }, st), fr);
+            el('circle', { cx: ox - 59, cy: oy - 52, r: 4.5, fill: ACCENT }, fl);
+            el('circle', { cx: ox + 59, cy: oy - 52, r: 4.5, fill: ACCENT }, fr);
+            this._fl = fl; this._fr = fr;
+        },
+        anim(u) {
+            const d = 26 * u;
+            if (this._fl) this._fl.setAttribute('transform', `translate(${d.toFixed(1)} 0)`);
+            if (this._fr) this._fr.setAttribute('transform', `translate(${(-d).toFixed(1)} 0)`);
+        }
+    };
+
     function initTiles() {
         document.querySelectorAll('svg[data-hand]').forEach(svg => {
             const cfg = TILES[svg.dataset.hand];
@@ -415,6 +441,7 @@
             function drawAt(u) {
                 const e = ease(u);
                 cfg.hands.forEach((h, i) => renderers[i].draw(project(mixPose(POSES.open, POSES[h.pose], e), h.view)));
+                if (cfg.anim) cfg.anim(e);
                 objLayer.setAttribute('opacity', (0.25 + 0.75 * e).toFixed(2));
             }
             if (reduceMotion) { drawAt(1); return; }
@@ -748,6 +775,122 @@
         });
     }
 
+    /* Specs: Edge QA gate — episodes flow in, get checked, split into lanes */
+    function initQaFlow() {
+        const svg = document.getElementById('qa-flow');
+        if (!svg) return;
+        const LANES = [
+            { key: 'RELEASE', y: 70, color: ACCENT, w: 0.78 },
+            { key: 'HOLD', y: 150, color: '#d97706', w: 0.1 },
+            { key: 'REJECT', y: 230, color: '#94a3b8', w: 0.12 }
+        ];
+        const gx0 = 330, gx1 = 470, gy = 150;
+        const mono = { 'font-family': 'JetBrains Mono, monospace', 'font-size': 11, 'font-weight': 800, 'letter-spacing': '0.08em' };
+        el('path', { d: `M30 ${gy} L ${gx0} ${gy}`, stroke: 'rgba(15,23,42,0.12)', 'stroke-width': 2, fill: 'none', 'stroke-dasharray': '2 6', 'stroke-linecap': 'round' }, svg);
+        const lanePaths = LANES.map(l => {
+            const d = `M${gx1} ${gy} C ${gx1 + 90} ${gy}, ${gx1 + 80} ${l.y}, ${gx1 + 170} ${l.y} L 700 ${l.y}`;
+            el('path', { d, stroke: l.color, 'stroke-opacity': 0.28, 'stroke-width': 2, fill: 'none', 'stroke-dasharray': '2 6', 'stroke-linecap': 'round' }, svg);
+            const t = el('text', Object.assign({ x: 712, y: l.y + 4, fill: l.color }, mono), svg); t.textContent = l.key;
+            return el('path', { d, fill: 'none', stroke: 'none' }, svg);
+        });
+        const inPath = el('path', { d: `M30 ${gy} L ${gx0 + 10} ${gy}`, fill: 'none', stroke: 'none' }, svg);
+        el('rect', { x: gx0, y: gy - 62, width: gx1 - gx0, height: 124, rx: 22, fill: '#0f172a' }, svg);
+        const lbl = el('text', Object.assign({ x: (gx0 + gx1) / 2, y: gy - 30, fill: '#93c5fd', 'text-anchor': 'middle' }, mono), svg); lbl.textContent = 'EDGE QA';
+        const scan = el('rect', { x: gx0 + 16, y: gy - 12, width: 3, height: 50, rx: 1.5, fill: '#60a5fa', opacity: 0.9 }, svg);
+        const ticks = ['sync', 'calib', 'view', 'reach', 'privacy'];
+        const tickEls = ticks.map((_, i) => el('circle', { cx: gx0 + 30 + i * 20, cy: gy + 46, r: 3.5, fill: 'rgba(255,255,255,0.25)' }, svg));
+        const layer = el('g', {}, svg);
+        const inLen = inPath.getTotalLength();
+        const laneLen = lanePaths.map(p => p.getTotalLength());
+        const parts = [];
+        let last = 0, spawnAcc = 0;
+        function pick() { const r = Math.random(); return r < LANES[0].w ? 0 : (r < LANES[0].w + LANES[1].w ? 1 : 2); }
+        function spawn() { parts.push({ phase: 0, t: 0, lane: pick(), c: el('circle', { r: 5.5, fill: '#0f172a' }, layer) }); }
+        function tick(now) {
+            const dt = Math.min(0.05, (now - (last || now)) / 1000); last = now;
+            spawnAcc += dt;
+            if (spawnAcc > 0.55) { spawnAcc = 0; spawn(); }
+            const sx = gx0 + 16 + ((now / 1000) % 1) * (gx1 - gx0 - 34);
+            scan.setAttribute('x', sx.toFixed(1));
+            const lit = Math.floor((now / 260) % ticks.length);
+            tickEls.forEach((t, i) => t.setAttribute('fill', i <= lit ? '#60a5fa' : 'rgba(255,255,255,0.25)'));
+            for (let i = parts.length - 1; i >= 0; i--) {
+                const p = parts[i];
+                p.t += dt;
+                let pt, op = 1;
+                if (p.phase === 0) {
+                    const u = Math.min(1, p.t / 1.6);
+                    pt = inPath.getPointAtLength(u * inLen);
+                    op = Math.min(1, u * 5);
+                    if (u >= 1) { p.phase = 1; p.t = 0; p.c.setAttribute('fill', LANES[p.lane].color); }
+                } else {
+                    const u = Math.min(1, p.t / 1.9);
+                    pt = lanePaths[p.lane].getPointAtLength(u * laneLen[p.lane]);
+                    op = u > 0.85 ? (1 - u) / 0.15 : 1;
+                    if (u >= 1) { p.c.remove(); parts.splice(i, 1); continue; }
+                }
+                p.c.setAttribute('cx', pt.x.toFixed(1)); p.c.setAttribute('cy', pt.y.toFixed(1)); p.c.setAttribute('opacity', op.toFixed(2));
+            }
+            raf = running ? requestAnimationFrame(tick) : 0;
+        }
+        let raf = 0, running = false;
+        if (reduceMotion) { for (let i = 0; i < 3; i++) spawn(); return; }
+        new IntersectionObserver(es => es.forEach(e => {
+            if (e.isIntersecting && !running) { running = true; last = 0; raf = requestAnimationFrame(tick); }
+            else if (!e.isIntersecting) running = false;
+        }), { threshold: 0.1 }).observe(svg);
+    }
+
+    /* Specs: data engine loop — a pulse orbits six stages */
+    function initEngine() {
+        const svg = document.getElementById('engine-loop');
+        if (!svg) return;
+        const C = 260, R = 170;
+        const names = ['Diagnose', 'Identify', 'Collect', 'Validate', 'Evaluate', 'Iterate'];
+        el('circle', { cx: C, cy: C, r: R, fill: 'none', stroke: 'rgba(15,23,42,0.1)', 'stroke-width': 2, 'stroke-dasharray': '2 7', 'stroke-linecap': 'round' }, svg);
+        const arc = el('circle', { cx: C, cy: C, r: R, fill: 'none', stroke: ACCENT, 'stroke-width': 3, 'stroke-linecap': 'round', transform: `rotate(-90 ${C} ${C})`, 'stroke-dasharray': `0 ${2 * Math.PI * R}` }, svg);
+        const nodes = names.map((n, i) => {
+            const a = -Math.PI / 2 + i * Math.PI / 3;
+            const x = C + R * Math.cos(a), y = C + R * Math.sin(a);
+            const g = el('g', {}, svg);
+            const dot = el('circle', { cx: x, cy: y, r: 9, fill: '#fff', stroke: INK, 'stroke-width': 2 }, g);
+            const lx = C + (R + 34) * Math.cos(a), ly = C + (R + 34) * Math.sin(a) + 5;
+            const t = el('text', { x: lx, y: ly, 'text-anchor': Math.abs(Math.cos(a)) < 0.2 ? 'middle' : (Math.cos(a) > 0 ? 'start' : 'end'), 'font-family': 'Outfit, sans-serif', 'font-size': 19, 'font-weight': 900, fill: INK }, g);
+            t.textContent = n;
+            const num = el('text', { x: lx, y: ly - 20, 'text-anchor': t.getAttribute('text-anchor'), 'font-family': 'JetBrains Mono, monospace', 'font-size': 10, 'font-weight': 800, fill: ACCENT, 'letter-spacing': '0.1em' }, g);
+            num.textContent = '0' + (i + 1);
+            return { a, dot, t };
+        });
+        const ct = el('text', { x: C, y: C - 4, 'text-anchor': 'middle', 'font-family': 'Outfit, sans-serif', 'font-size': 30, 'font-weight': 900, fill: INK }, svg);
+        ct.textContent = 'Data Engine';
+        const cs = el('text', { x: C, y: C + 22, 'text-anchor': 'middle', 'font-family': 'JetBrains Mono, monospace', 'font-size': 10.5, 'font-weight': 800, fill: '#64748b', 'letter-spacing': '0.12em' }, svg);
+        cs.textContent = 'BATCH AFTER BATCH';
+        const pulse = el('circle', { r: 6, fill: ACCENT, cx: C, cy: C - R }, svg);
+        const P = 9000, circ = 2 * Math.PI * R;
+        let running = false;
+        function frame(now) {
+            const u = (now % P) / P;
+            const a = -Math.PI / 2 + u * 2 * Math.PI;
+            pulse.setAttribute('cx', (C + R * Math.cos(a)).toFixed(1));
+            pulse.setAttribute('cy', (C + R * Math.sin(a)).toFixed(1));
+            arc.setAttribute('stroke-dasharray', `${(u * circ).toFixed(1)} ${circ.toFixed(1)}`);
+            nodes.forEach((n, i) => {
+                const passed = u * 6 >= i - 0.02;
+                const near = Math.abs(u * 6 - i) < 0.35 || (i === 0 && u > 0.97);
+                n.dot.setAttribute('fill', passed ? ACCENT : '#fff');
+                n.dot.setAttribute('stroke', passed ? ACCENT : INK);
+                n.dot.setAttribute('r', near ? 12 : 9);
+                n.t.setAttribute('fill', near ? ACCENT : INK);
+            });
+            if (running) requestAnimationFrame(frame);
+        }
+        if (reduceMotion) { frame(P * 0.99); return; }
+        new IntersectionObserver(es => es.forEach(e => {
+            if (e.isIntersecting && !running) { running = true; requestAnimationFrame(frame); }
+            else if (!e.isIntersecting) running = false;
+        }), { threshold: 0.1 }).observe(svg);
+    }
+
     window.__svkHand = { project, POSES, createHandRenderer, el };
 
     function boot() {
@@ -756,6 +899,8 @@
         initHero();
         initTiles();
         initShowcase();
+        initQaFlow();
+        initEngine();
         initForm();
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);

@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+    <meta name="description" content="Sverkaus 如何规划、采集并验证机器人学习数据：Track A/B/C 三类采集方案、现场 Edge QA、两道治理关卡、六阶段数据引擎，以 LeRobot、RLDS、MCAP 或 HDF5 交付。">
+    <link rel="canonical" href="https://sverkaus.com/zh/methodology">
+    <link rel="alternate" hreflang="en" href="https://sverkaus.com/methodology">
+    <link rel="alternate" hreflang="de" href="https://sverkaus.com/de/methodology">
+    <link rel="alternate" hreflang="pl" href="https://sverkaus.com/pl/methodology">
+    <link rel="alternate" hreflang="uk" href="https://sverkaus.com/uk/methodology">
+    <link rel="alternate" hreflang="zh" href="https://sverkaus.com/zh/methodology">
+    <link rel="alternate" hreflang="ko" href="https://sverkaus.com/ko/methodology">
+    <link rel="alternate" hreflang="x-default" href="https://sverkaus.com/methodology">
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="Sverkaus LLM Context">
+    <link rel="alternate" type="text/plain" href="/llms-full.txt" title="Sverkaus Full Technical Context">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://sverkaus.com/zh/methodology">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:title" content="采集方法、Edge QA 与策略迁移 — Sverkaus 物理 AI 数据实验室">
+    <meta property="og:description" content="源自真实作业、直供机器人训练的数据。腕部视角、3D 手部、真实失误恢复——经质检把关，按您的格式交付。">
+    <meta property="og:image" content="https://sverkaus.com/assets/og-sverkaus.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="采集方法与 Edge QA — Sverkaus 物理 AI 数据实验室">
+    <meta name="twitter:description" content="Sverkaus 如何规划、采集并验证机器人学习数据：Track A/B/C 三类采集方案、现场 Edge QA、两道治理关卡、六阶段数据引擎，以 LeRobot、RLDS、MCAP 或 HDF5 交付。">
+    <meta name="twitter:image" content="https://sverkaus.com/assets/og-sverkaus.png">
+    <title>采集方法与 Edge QA — Sverkaus 物理 AI 数据实验室</title>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://sverkaus.com/zh/methodology#webpage",
+      "url": "https://sverkaus.com/zh/methodology",
+      "name": "采集方法与 Edge QA — Sverkaus 物理 AI 数据实验室",
+      "description": "Sverkaus 如何规划、采集并验证机器人学习数据：Track A/B/C 三类采集方案、现场 Edge QA、两道治理关卡、六阶段数据引擎，以 LeRobot、RLDS、MCAP 或 HDF5 交付。",
+      "inLanguage": "zh",
+      "isPartOf": {
+        "@id": "https://sverkaus.com/#website"
+      },
+      "about": {
+        "@id": "https://sverkaus.com/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Sverkaus",
+          "item": "https://sverkaus.com/zh"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "采集方法与 Edge QA",
+          "item": "https://sverkaus.com/zh/methodology"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <script>
+        if (sessionStorage.getItem('sverkaus-intro-done')) {
+            document.documentElement.classList.add('intro-done');
+        }
+    </script>
+    <link rel="stylesheet" href="/assets/css/site.css?v=20261128c">
+    <link rel="stylesheet" href="/assets/v3/v3.css?v=7">
+</head>
+<body>
+
+<!-- Liquid-glass refraction filter (Chromium); map is generated to the pill's size -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="lg-refract" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="0.35" result="soft"/>
+        <feImage id="lg-map" x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="map"/>
+        <feDisplacementMap in="soft" in2="map" scale="100" xChannelSelector="R" yChannelSelector="G" result="dR"/>
+        <feColorMatrix in="dR" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="cR"/>
+        <feDisplacementMap in="soft" in2="map" scale="97" xChannelSelector="R" yChannelSelector="G" result="dG"/>
+        <feColorMatrix in="dG" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="cG"/>
+        <feDisplacementMap in="soft" in2="map" scale="94" xChannelSelector="R" yChannelSelector="G" result="dB"/>
+        <feColorMatrix in="dB" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="cB"/>
+        <feBlend in="cR" in2="cG" mode="screen" result="rg"/>
+        <feBlend in="rg" in2="cB" mode="screen"/>
+    </filter>
+</svg>
+
+<header class="hdr" id="hdr">
+    <div class="bar" id="bar">
+        <span class="glass" aria-hidden="true"></span>
+        <a href="/zh" class="brand" aria-label="Sverkaus 首页">
+            <span class="brand-slot" id="brand-slot" aria-hidden="true"></span>
+            <span class="brand-word">Sverkaus</span>
+        </a>
+        <nav class="nav" aria-label="主导航">
+            <a href="/zh">概览</a>
+            <a href="/zh/methodology" aria-current="page">技术规格</a>
+            <a href="/zh/partners">场地合作</a>
+            <a href="/careers">招聘</a>
+        </nav>
+        <div class="hdr-cta">
+            <a href="/zh#contact" class="pill-btn primary">规划试点</a>
+            <button class="menu-btn" id="menu-btn" aria-label="菜单" aria-expanded="false" aria-controls="mnav"><span></span></button>
+        </div>
+    </div>
+    <nav class="mnav" id="mnav" aria-label="移动端导航">
+        <a href="/zh">概览</a>
+        <a href="/zh/methodology">技术规格</a>
+        <a href="/zh/partners">场地合作</a>
+        <a href="/careers">招聘</a>
+    </nav>
+</header>
+
+<!-- Scroll-linked mascot: flies from the hero into the glass pill -->
+<div class="logo-icon-container logo-dock-carrier" id="logo-dock-carrier" role="button" tabindex="0" aria-label="Sverkaus——返回概览" title="Sverkaus">
+    <svg class="logo-icon" viewBox="-180 -180 560 560" shape-rendering="geometricPrecision">
+        <g class="star-root">
+            <g class="star-body">
+                <polygon points="100.0,-10.0 124.9,39.9 177.8,22.2 160.1,75.1 210.0,100.0 160.1,124.9 177.8,177.8 124.9,160.1 100.0,210.0 75.1,160.1 22.2,177.8 39.9,124.9 -10.0,100.0 39.9,75.1 22.2,22.2 75.1,39.9" fill="none" stroke="#0f172a" stroke-width="15" stroke-linejoin="miter" stroke-miterlimit="10" />
+            </g>
+            <g class="star-eyes">
+                <ellipse class="star-eye star-eye-left" cx="85" cy="100" rx="13" ry="21" fill="#0f172a" />
+                <g class="star-eye-right-group">
+                    <ellipse class="star-eye star-eye-right" cx="115" cy="100" rx="13" ry="21" fill="#0f172a" />
+                    <path class="star-eye-wink" d="M 106 104 Q 115 90 124 104" fill="none" stroke="#0f172a" stroke-width="7" stroke-linecap="round" />
+                </g>
+            </g>
+        </g>
+    </svg>
+</div>
+
+<main class="main-wrapper">
+    <section class="page-hero">
+        <p class="lab-name">技术规格 · 方法论</p>
+        <h1 class="hero-headline">按您的规格打造。</h1>
+        <p class="hero-sub">我们如何规划、采集并验证每一批数据。</p>
+        <div class="hero-cta-pills">
+            <a href="/zh#contact" class="pill-btn primary">规划试点</a>
+            <a href="#edge-qa" class="pill-btn ghost">查看 Edge QA</a>
+        </div>
+    </section>
+
+    <div class="overview-details inner">
+
+        <!-- 01. Capture tracks -->
+        <div class="overview-block" id="tracks">
+            <div class="overview-kicker">01 · 采集方案</div>
+            <h2 class="overview-heading">适配您的机器人。</h2>
+            <div class="v2-trio-grid">
+                <div class="v2-trio-card">
+                    <div class="v2-trio-photo art"><svg id="hero-hand" viewBox="0 0 560 350" preserveAspectRatio="xMidYMid meet" aria-label="插图：腕部相机追踪捏取动作"></svg></div>
+                    <div class="v2-trio-body">
+                        <div class="v2-trio-step">Track A</div>
+                        <div class="v2-trio-title">视觉与 Real2Sim</div>
+                        <p class="v2-trio-desc">头部 + 腕部视角，用于 VLA 预训练与 3D 场景构建。</p>
+                        <div class="track-chips"><span class="chip">双目第一视角</span><span class="chip">左/右腕部</span><span class="chip">IMU</span></div>
+                    </div>
+                </div>
+                <div class="v2-trio-card">
+                    <div class="v2-trio-photo art"><svg data-hand="workshop" viewBox="0 0 560 350" preserveAspectRatio="xMidYMid meet" aria-label="插图：对连接器进行精密捏取"></svg></div>
+                    <div class="v2-trio-body">
+                        <div class="v2-trio-step">Track B</div>
+                        <div class="v2-trio-title">力觉与触觉</div>
+                        <p class="v2-trio-desc">适用于柔软、易碎及接触密集型任务。</p>
+                        <div class="track-chips"><span class="chip">3D 手部</span><span class="chip">触觉手套</span><span class="chip">sEMG</span></div>
+                    </div>
+                </div>
+                <div class="v2-trio-card">
+                    <div class="v2-trio-photo art"><svg data-hand="umi" viewBox="0 0 560 350" preserveAspectRatio="xMidYMid meet" aria-label="插图：带腕部相机的手持式 UMI 夹爪"></svg></div>
+                    <div class="v2-trio-body">
+                        <div class="v2-trio-step">Track C</div>
+                        <div class="v2-trio-title">运动学与自带设备</div>
+                        <p class="v2-trio-desc">UMI 夹爪或您自己的采集装置，部署于真实现场。</p>
+                        <div class="track-chips"><span class="chip">UMI</span><span class="chip">外骨骼</span><span class="chip">您的装置</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 02. Edge QA -->
+        <div class="overview-block" id="edge-qa">
+            <div class="overview-kicker">02 · Edge QA</div>
+            <h2 class="overview-heading">现场质检，不留到事后。</h2>
+            <div class="viz-card">
+                <div class="art" style="aspect-ratio: 16 / 6;"><svg id="qa-flow" viewBox="0 0 800 300" preserveAspectRatio="xMidYMid meet" aria-label="动画：数据片段经过现场质检关卡，分流为 RELEASE、HOLD 与 REJECT"></svg></div>
+                <div class="viz-foot"><span class="chip blue">同步</span><span class="chip blue">标定</span><span class="chip blue">手部可见性</span><span class="chip blue">可达性</span><span class="chip blue">隐私</span></div>
+            </div>
+            <div class="section-links-row"><a href="/specs/edge-qa-report.sample.json" class="section-more-link" target="_blank" rel="noopener">质检报告样例（JSON）→</a><a href="/specs/provenance-manifest.sample.json" class="section-more-link" target="_blank" rel="noopener">溯源清单样例（JSON）→</a></div>
+        </div>
+
+        <!-- 03. Two gates -->
+        <div class="overview-block pilot-dark-band" id="gates">
+            <div class="overview-kicker">03 · 数据治理</div>
+            <h2 class="overview-heading">两道关卡。零意外。</h2>
+            <div class="gates">
+                <div class="gate-col">
+                    <span class="geo-kicker primary">录制前</span>
+                    <div class="gate-title">场地准入</div>
+                    <div class="chips dark-chips"><span class="chip green">GO</span><span class="chip amber">HOLD</span><span class="chip red">NO GO</span></div>
+                </div>
+                <div class="gate-col">
+                    <span class="geo-kicker primary">交付前</span>
+                    <div class="gate-title">批次放行</div>
+                    <div class="chips dark-chips"><span class="chip blue">RELEASE</span><span class="chip amber">HOLD</span><span class="chip red">REJECT</span></div>
+                </div>
+            </div>
+            <p class="subtle-note dark-note">被拒收的数据绝不计费。</p>
+        </div>
+
+        <!-- 04. Data engine -->
+        <div class="overview-block" id="engine">
+            <div class="overview-kicker">04 · 数据引擎</div>
+            <h2 class="overview-heading">诊断。采集。迭代。</h2>
+            <div class="engine"><svg id="engine-loop" viewBox="-90 0 700 520" aria-label="动画：六阶段闭环——诊断、识别、采集、验证、评估、迭代"></svg></div>
+        </div>
+
+        <!-- 05. Formats -->
+        <div class="overview-block" id="formats">
+            <div class="overview-kicker">05 · 交付</div>
+            <h2 class="overview-heading">您的格式，首日即用。</h2>
+            <div class="format-tiles">
+                <div class="format-tile"><b>LeRobot</b><span>Hugging Face</span></div>
+                <div class="format-tile"><b>RLDS</b><span>TFDS · Open X</span></div>
+                <div class="format-tile"><b>MCAP</b><span>Rerun · ROS</span></div>
+                <div class="format-tile"><b>HDF5</b><span>Zarr · NumPy</span></div>
+            </div>
+        </div>
+
+        <!-- 06. FAQ (detail stays collapsed) -->
+        <div class="overview-block" id="faq">
+            <div class="overview-kicker">06 · 技术问答</div>
+            <h2 class="overview-heading">工程师常见问题。</h2>
+            <div class="geo-faq-list">
+                <details class="geo-faq-item">
+                    <summary>为什么策略在实验台数据上会陷入平台期？</summary>
+                    <div class="geo-faq-answer">数据规模化研究（<a href="https://arxiv.org/abs/2410.18647" target="_blank" rel="noopener">arXiv:2410.18647</a>）表明：在单一“场景-物体”设置下，模仿学习策略在约 50 条演示后即进入平台期，而泛化能力随不同真实环境与物体的数量增加而提升。真实作业现场天然带来光照、杂乱程度、磨损与摩擦方面的多样性。</div>
+                </details>
+                <details class="geo-faq-item">
+                    <summary>为什么需要腕部相机、3D 手部和触觉传感器？</summary>
+                    <div class="geo-faq-answer">头戴视频会因自遮挡而丢失接触点，也无法还原力信息。迁移研究（<a href="https://arxiv.org/abs/2512.22414" target="_blank" rel="noopener">arXiv:2512.22414</a>）表明，腕部视角结合 3D 手部追踪可显著提升人到机器人的迁移效果；接触密集型任务则需要触觉、力觉或 sEMG 数据流（<a href="https://arxiv.org/abs/2506.01944" target="_blank" rel="noopener">arXiv:2506.01944</a>）。</div>
+                </details>
+                <details class="geo-faq-item">
+                    <summary>Edge QA 检查哪些内容？</summary>
+                    <div class="geo-faq-answer">丢帧、跨数据流同步漂移、相机标定、手部与工具可见性、模糊与光照、片段完整性、隐私取景，以及针对您机器人的可达性。每个片段在交付前都会被标记为 RELEASE、HOLD 或 REJECT；录制时长、提交时长与验收合格时长分别统计。</div>
+                </details>
+                <details class="geo-faq-item">
+                    <summary>为什么要保留失误与恢复？</summary>
+                    <div class="geo-faq-answer">只用完美示范训练的策略从未见过异常状态，一旦遇到卡滞、打滑或零件错位就无法恢复。我们保留自然发生的失误及人类的恢复动作（绝不刻意制造不安全的失误），并将其标注为事件，用于 RL 与恢复学习。</div>
+                </details>
+                <details class="geo-faq-item">
+                    <summary>你们会根据视频伪造机器人动作吗？</summary>
+                    <div class="geo-faq-answer">不会。人类观测流与实测传感器流分别存储在相互独立、类型明确的通道中，绝不会在不加说明的情况下将任何数据重定向为机器人关节指令。</div>
+                </details>
+            </div>
+        </div>
+
+        <!-- CTA -->
+        <div class="overview-block big-cta">
+            <h2 class="overview-heading">规划试点。</h2>
+            <div class="center-cta">
+                <a href="/zh#contact" class="pill-btn primary">规划试点</a>
+                <a href="/zh/partners" class="pill-btn ghost">场地合作伙伴</a>
+            </div>
+            <div class="section-links-row" style="justify-content:center"><a href="/compare" class="section-more-link">方案对比</a><a href="/domains" class="section-more-link">应用场景</a><a href="/formats" class="section-more-link">数据格式</a><a href="/privacy" class="section-more-link">隐私与 GDPR</a></div>
+        </div>
+
+    </div>
+</main>
+
+<footer class="site-footer">
+    <div class="footer-content">
+        <div class="footer-legal">
+            <a href="/zh">概览</a>
+            <span class="footer-dot">·</span>
+            <a href="/zh/methodology">技术规格</a>
+            <span class="footer-dot">·</span>
+            <a href="/zh/partners">场地合作</a>
+            <span class="footer-dot">·</span>
+            <a href="/careers">招聘</a>
+            <span class="footer-dot">·</span>
+            <a href="mailto:gleb@sverkaus.com">gleb@sverkaus.com</a>
+            <span class="footer-dot">·</span>
+            <a href="mailto:main@sverkaus.com">main@sverkaus.com</a>
+        </div>
+        <div class="footer-specs-row">
+            <a href="/compare">方案对比</a>
+            <span class="footer-dot">·</span>
+            <a href="/domains">应用场景</a>
+            <span class="footer-dot">·</span>
+            <a href="/formats">数据格式</a>
+            <span class="footer-dot">·</span>
+            <a href="/privacy">隐私与 GDPR</a>
+            <span class="footer-dot">·</span>
+            <a href="/methodology" hreflang="en" lang="en">EN</a>
+            <span class="footer-dot">·</span>
+            <a href="/de/methodology" hreflang="de" lang="de">DE</a>
+            <span class="footer-dot">·</span>
+            <a href="/pl/methodology" hreflang="pl" lang="pl">PL</a>
+            <span class="footer-dot">·</span>
+            <a href="/uk/methodology" hreflang="uk" lang="uk">UA</a>
+            <span class="footer-dot">·</span>
+            <a href="/ko/methodology" hreflang="ko" lang="ko">한국어</a>
+            <span class="footer-dot">·</span>
+            <a href="/llms.txt">llms.txt</a>
+        </div>
+        <p class="footer-trading-note">Sverkaus 物理 AI 数据实验室</p>
+    </div>
+</footer>
+<script>window.SVK_I18N = {"object": "物体", "wrist cam": "腕部相机", "Close": "收起", "Details": "详情", "Please fill in all fields.": "请填写所有字段。", "Please enter a valid email.": "请输入有效的邮箱地址。", "Sending…": "正在发送……", "Sent. We’ll get back to you shortly.": "已发送，我们会尽快回复您。", "Couldn’t send — please": "发送失败，请", "Network error — please": "网络错误，请", "email us": "发邮件联系我们", "Diagnose": "诊断", "Identify": "识别", "Collect": "采集", "Validate": "验证", "Evaluate": "评估", "Iterate": "迭代", "Data Engine": "数据引擎", "BATCH AFTER BATCH": "一批接一批"};</script>
+<script src="/assets/v3/v3.js?v=7"></script>
+</body>
+</html>

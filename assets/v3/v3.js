@@ -7,6 +7,7 @@
     const I18N = window.SVK_I18N || {};
     const tr = s => I18N[s] || s;
     const PAGE_LANG = (document.documentElement.lang || 'en').slice(0, 2);
+    const SEP = PAGE_LANG === 'zh' ? '' : ' ', END = PAGE_LANG === 'zh' ? '。' : '.';
     const SVGNS = 'http://www.w3.org/2000/svg';
     const ACCENT = '#2563eb';
     const INK = '#0f172a';
@@ -806,8 +807,8 @@
                     body: JSON.stringify({ name: n, email: em, message: intent ? `[${intent}] ${m}` : m, website: fd.get('website') || '', lang: PAGE_LANG })
                 });
                 if (res.ok) { form.reset(); if (intentInput) intentInput.value = intent; set('success', tr('Sent. We’ll get back to you shortly.')); }
-                else set('error', tr('Couldn’t send — please') + ' ' + mail + '.');
-            } catch { set('error', tr('Network error — please') + ' ' + mail + '.'); }
+                else set('error', tr('Couldn’t send — please') + SEP + mail + END);
+            } catch { set('error', tr('Network error — please') + SEP + mail + END); }
             finally { if (submit) submit.disabled = false; }
         });
     }

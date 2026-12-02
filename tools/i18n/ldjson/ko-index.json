@@ -1,0 +1,70 @@
+[
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://sverkaus.com/ko#webpage",
+        "url": "https://sverkaus.com/ko",
+        "name": "Sverkaus — Physical AI 데이터 랩",
+        "inLanguage": "ko",
+        "datePublished": "2026-11-28",
+        "dateModified": "2026-11-28",
+        "isPartOf": {
+          "@id": "https://sverkaus.com/#website"
+        },
+        "about": {
+          "@id": "https://sverkaus.com/#organization"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://sverkaus.com/ko#breadcrumbs",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Sverkaus",
+            "item": "https://sverkaus.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "한국어 개요",
+            "item": "https://sverkaus.com/ko"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://sverkaus.com/ko#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Sverkaus는 일반 크라우드소싱 POV 영상 업체나 연구실 텔레오퍼레이션과 어떻게 다릅니까?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "저가 크라우드소싱 POV 영상은 손목 동기화 시점, 카메라 캘리브레이션, 접촉력 센서가 부재하며, 연구실 텔레오퍼레이션은 실제 상업 주방·세탁 시설·작업장에 대량 배치하기 어렵습니다. Sverkaus는 우크라이나 및 유럽(독일·폴란드 등) 실제 현장에 고객 사양 맞춤형으로 들어가 손목 카메라+3D 손 추적+UMI/촉각/sEMG/선택형 LWIR 및 고객 BYO 리그를 운영하고, 현장 Edge QA(RELEASE/HOLD/REJECT)와 실제 오류·복구 궤적 보존을 제공합니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "어떤 ML 데이터셋 포맷과 품질 검증 지표를 제공합니까?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "LeRobot(Parquet + MP4), RLDS, MCAP / Rerun, HDF5 / Zarr 및 맞춤형 Parquet + MP4 포맷을 지원합니다. 모든 배치는 SHA-256 체크섬, 카메라 내외부 캘리브레이션, 멀티스트림 동기화 드리프트(p95 Δt), 녹화·제출·승인 시간 분리 집계, 그리고 가짜 로봇 액션 명령을 절대 합성하지 않는 정직한 스트림 분리 원칙을 따릅니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "한국 및 글로벌 로보틱스 팀은 Sverkaus 파일럿을 어떻게 시작할 수 있습니까?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "3단계로 진행합니다: (1) 목표 조작 병목·로봇 형태·센서 트랙(Track A/B/C 또는 BYO 하드웨어)·승인 기준 확정; (2) 현장 보안 승인(GO) 및 10~20분 캘리브레이션 셰이크다운으로 구도·동기화·도달 가능성·포맷 임포트 검증; (3) 다중 실제 현장 배치 납품 및 모델 평가 피드백 기반 반복(Eval Loop) 확장."
+            }
+          }
+        ]
+      }
+    ]
+  }
+]

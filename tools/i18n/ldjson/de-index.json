@@ -1,0 +1,75 @@
+[
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://sverkaus.com/de#webpage",
+        "url": "https://sverkaus.com/de",
+        "name": "Sverkaus — Physical AI Datenlabor (Deutsch)",
+        "inLanguage": "de",
+        "isPartOf": {
+          "@id": "https://sverkaus.com/#website"
+        },
+        "about": {
+          "@id": "https://sverkaus.com/#organization"
+        }
+      },
+      {
+        "@type": "Service",
+        "@id": "https://sverkaus.com/de#service",
+        "name": "Spezifikationsgetriebene Physical-AI-Datenerfassung",
+        "provider": {
+          "@id": "https://sverkaus.com/#organization"
+        },
+        "inLanguage": "de",
+        "areaServed": [
+          {
+            "@type": "Country",
+            "name": "Germany"
+          },
+          {
+            "@type": "Country",
+            "name": "Poland"
+          },
+          {
+            "@type": "Country",
+            "name": "Ukraine"
+          }
+        ],
+        "description": "Operative Integration multimodaler Robotik-Datenerfassung in reale Betriebe (Wäschereien, Werkstätten, Großküchen, Lager): synchrone Wrist-+Base-Kameras, 3D-Hand-Tracking, UMI-Greifer, MoCap-Handschuhe, optionales LWIR-Thermal, Edge QA und Export nach LeRobot, RLDS, MCAP/Rerun, HDF5/Zarr."
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://sverkaus.com/de#faq",
+        "inLanguage": "de",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Was macht Sverkaus Physical AI Data Lab für Robotik-Teams und Industrie-F&E?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sverkaus ist ein operativer und technischer Integrator für die Produktion von Robotik-Trainingsdaten. Statt generischer Crowdsourcing-Videos betten wir kalibrierte Multi-Sensor-Erfassung (Wrist-Kameras, 3D-Handkinematik, UMI, MoCap-Handschuhe, optionales LWIR-Thermal) direkt in laufende Schichten realer Betriebe ein—inklusive Edge QA, Erreichbarkeitsprüfung und realen Fehler-/Recovery-Trajektorien."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Warum liefern reale Arbeitsplätze besseren Policy-Transfer als Labor-Wiederholungen?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Imitation-Learning-Policies stagnieren häufig nach etwa ~50 Wiederholungen in einer einzelnen Labor-Szene. Starke Generalisierung skaliert über Vielfalt an realen Standorten (z. B. 30+ Betriebe), synchrone Handgelenks- und 3D-Handdaten (~2× besserer Transfer) sowie erhaltene Fehler- und Korrekturverläufe für Reinforcement Learning."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Wie werden DSGVO, Betriebsgeheimnisse und Mitarbeiterzustimmung in Deutschland umgesetzt?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Vor Beginn werden schriftliche Standortvereinbarungen, NDAs und freiwillige Einwilligungen der Teilnehmenden unterzeichnet. Das Kamera-Framing (Scoped FOV) beschränkt sich streng auf Werkbank, Hände und Werkzeuge; Gesichter Unbeteiligter, Monitore, Dokumente und sensible Bereiche werden ausgeschlossen oder vor Auslieferung geschwärzt. Projekte in Deutschland und Polen folgen DSGVO-Grundsätzen."
+            }
+          }
+        ]
+      }
+    ]
+  }
+]

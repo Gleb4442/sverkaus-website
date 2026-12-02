@@ -1,0 +1,2136 @@
+[
+ {
+  "id": "s001",
+  "en": "Sverkaus — Physical AI Data Lab",
+  "kind": "head",
+  "where": [
+   "index:head:title",
+   "index:head:og:title"
+  ]
+ },
+ {
+  "id": "s002",
+  "en": "Sverkaus Physical AI Data Lab: specification-driven robot-learning data captured inside live workplaces — wrist and head views, 3D hands, tactile gloves, real slips and recoveries, Edge QA, delivered in LeRobot, RLDS, MCAP or HDF5.",
+  "kind": "head",
+  "where": [
+   "index:head:description"
+  ]
+ },
+ {
+  "id": "s003",
+  "en": "Robot-ready data from real work. Wrist views, 3D hands, real recoveries — QA-gated, in your format.",
+  "kind": "head",
+  "where": [
+   "index:head:og:description",
+   "methodology:head:og:description",
+   "partners:head:og:description"
+  ]
+ },
+ {
+  "id": "s004",
+  "en": "Sverkaus home",
+  "kind": "attr",
+  "where": [
+   "index:body",
+   "methodology:body",
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s005",
+  "en": "Sverkaus",
+  "kind": "html",
+  "where": [
+   "index:body",
+   "index:body",
+   "methodology:body",
+   "methodology:body",
+   "partners:body",
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s006",
+  "en": "Main",
+  "kind": "attr",
+  "where": [
+   "index:body",
+   "methodology:body",
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s007",
+  "en": "<a href=\"/\" aria-current=\"page\">Overview</a>\n            <a href=\"/methodology\">Specs</a>\n            <a href=\"/partners\">Partners</a>\n            <a href=\"/careers\">Careers</a>",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s008",
+  "en": "Scope a Pilot",
+  "kind": "html",
+  "where": [
+   "index:body",
+   "index:body",
+   "methodology:body"
+  ]
+ },
+ {
+  "id": "s009",
+  "en": "Menu",
+  "kind": "attr",
+  "where": [
+   "index:body",
+   "methodology:body",
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s010",
+  "en": "Mobile",
+  "kind": "attr",
+  "where": [
+   "index:body",
+   "methodology:body",
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s011",
+  "en": "<a href=\"/\">Overview</a>\n        <a href=\"/methodology\">Specs</a>\n        <a href=\"/partners\">Partners</a>\n        <a href=\"/careers\">Careers</a>",
+  "kind": "html",
+  "where": [
+   "index:body",
+   "methodology:body",
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s012",
+  "en": "Sverkaus mascot — click to replay or return to top",
+  "kind": "attr",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s013",
+  "en": "Physical AI Data Lab",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s014",
+  "en": "Real Work. Robot-Ready Data.",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s015",
+  "en": "Specification-driven capture inside live workplaces.",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s016",
+  "en": "<a href=\"#contact\" class=\"pill-btn primary\">Scope a Pilot</a>\n                    <a href=\"#capture-stack\" class=\"pill-btn ghost\">What You Get</a>",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s017",
+  "en": "Wrist views · 3D hands · real recoveries",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s018",
+  "en": "01 · Why Sverkaus",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s019",
+  "en": "Generic Video Stalls. Live Shifts Transfer.",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s020",
+  "en": "<span class=\"v2-compare-label\">Typical POV &amp; Studio Vendors</span>\n                            <span class=\"v2-compare-badge\">Low Transfer</span>",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s021",
+  "en": "<span class=\"v2-ico bad\">✕</span><span>Head-camera only. No wrist view, no 3D hands.</span>",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s022",
+  "en": "<span class=\"v2-ico bad\">✕</span><span>Endless repeats on one sterile bench.</span>",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s023",
+  "en": "<span class=\"v2-ico bad\">✕</span><span>Scripted perfect takes. No recoveries.</span>",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s024",
+  "en": "<span class=\"v2-ico bad\">✕</span><span>Unchecked data. Problems found after delivery.</span>",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s025",
+  "en": "<span class=\"v2-compare-label\">Sverkaus</span>\n                            <span class=\"v2-compare-badge\">Live Integrator</span>",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s026",
+  "en": "<span class=\"v2-ico good\">✓</span><span><strong>Wrist + 3D hands</strong> — the views policies learn from.</span>",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s027",
+  "en": "<span class=\"v2-ico good\">✓</span><span><strong>Real workplaces</strong> — diversity, zero staging.</span>",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s028",
+  "en": "<span class=\"v2-ico good\">✓</span><span><strong>Slips &amp; recoveries kept</strong> — built for RL.</span>",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s029",
+  "en": "<span class=\"v2-ico good\">✓</span><span><strong>Edge QA on site</strong> — checked before it ships.</span>",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s030",
+  "en": "02 · What You Get",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s031",
+  "en": "Configured Around Your Robot.",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s032",
+  "en": "Illustration: hand pinch-grasping an object, tracked by a wrist camera",
+  "kind": "attr",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s033",
+  "en": "01 · Portable Capture",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s034",
+  "en": "Wrist &amp; Head Cams",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s035",
+  "en": "Synced views from real shifts — or UMI grippers matched to your robot.",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s036",
+  "en": "Illustration: two tracked hands smoothing fabric",
+  "kind": "attr",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s037",
+  "en": "02 · Hands &amp; Rigs",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s038",
+  "en": "3D Hands, Gloves &amp; BYO",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s039",
+  "en": "Finger tracking, tactile gloves, or your own rig on site.",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s040",
+  "en": "03 · Ready to Train",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s041",
+  "en": "Edge QA → Your Format",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s042",
+  "en": "<span>✓</span><em style=\"font-style:normal;\">Synced head + wrist + hand pose</em>",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s043",
+  "en": "<span>✓</span><em style=\"font-style:normal;\">Slips &amp; recoveries labeled</em>",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s044",
+  "en": "<span>✓</span><em style=\"font-style:normal;\">Occlusion &amp; reachability checked</em>",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s045",
+  "en": "<span>✓</span><em style=\"font-style:normal;\">Written consent &amp; provenance</em>",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s046",
+  "en": "<span class=\"v2-deliv-fmt-kicker\">Export Schemas</span>\n                            <span class=\"v2-deliv-fmt-list\">LeRobot · RLDS · MCAP / Rerun · HDF5</span>",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s047",
+  "en": "03 · Live Workplaces",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s048",
+  "en": "Real Work. Zero Staging.",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s049",
+  "en": "Workplaces",
+  "kind": "attr",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s050",
+  "en": "LIVE SHIFT · DEFORMABLES · BIMANUAL",
+  "kind": "attr",
+  "where": [
+   "index:body",
+   "index:body"
+  ]
+ },
+ {
+  "id": "s051",
+  "en": "<span class=\"showcase-num\">01</span>\n                            <span class=\"showcase-text\"><span class=\"showcase-title\">Laundries &amp; Soft Goods</span><span class=\"showcase-desc\">Garments, linen, flexible packs.</span></span>",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s052",
+  "en": "LIVE SHIFT · ASSEMBLY · PRECISION PINCH",
+  "kind": "attr",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s053",
+  "en": "<span class=\"showcase-num\">02</span>\n                            <span class=\"showcase-text\"><span class=\"showcase-title\">Workshops &amp; Tooling</span><span class=\"showcase-desc\">Connectors, cables, benches.</span></span>",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s054",
+  "en": "LIVE SHIFT · COMMERCIAL KITCHEN · WRAP GRASP",
+  "kind": "attr",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s055",
+  "en": "<span class=\"showcase-num\">03</span>\n                            <span class=\"showcase-text\"><span class=\"showcase-title\">Commercial Kitchens</span><span class=\"showcase-desc\">Pouring, prep, portioning.</span></span>",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s056",
+  "en": "LIVE SHIFT · PICK &amp; PACK · REACH",
+  "kind": "attr",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s057",
+  "en": "<span class=\"showcase-num\">04</span>\n                            <span class=\"showcase-text\"><span class=\"showcase-title\">Warehouses &amp; Packing</span><span class=\"showcase-desc\">Picking, sorting, boxing.</span></span>",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s058",
+  "en": "04 · Pilot",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s059",
+  "en": "Spec to Batch. Three Steps.",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s060",
+  "en": "Task &amp; Rig",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s061",
+  "en": "Bottleneck, sensors, QA gates.",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s062",
+  "en": "Calibration Test",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s063",
+  "en": "Framing, sync, export.",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s064",
+  "en": "Live-Site Batch",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s065",
+  "en": "Edge QA, provenance, your format.",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s066",
+  "en": "Operating Base",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s067",
+  "en": "Ukraine",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s068",
+  "en": "Engineering, Edge QA &amp; pilots.",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s069",
+  "en": "Project-Specific",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s070",
+  "en": "Germany · Poland · On Request",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s071",
+  "en": "Scoped per site permissions &amp; rig.",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s072",
+  "en": "Written site consent · Scoped privacy · Pay per accepted hour.",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s073",
+  "en": "05 · Contact",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s074",
+  "en": "Scope a Pilot.",
+  "kind": "html",
+  "where": [
+   "index:body",
+   "methodology:body"
+  ]
+ },
+ {
+  "id": "s075",
+  "en": "<a href=\"mailto:gleb@sverkaus.com?subject=Pilot%20Requirements%20-%20Sverkaus\" class=\"bold-link\">gleb@sverkaus.com</a>\n                        <a href=\"mailto:main@sverkaus.com?subject=Sverkaus%20Data%20Production%20Inquiry\" class=\"bold-link\">main@sverkaus.com</a>\n                        <span class=\"subtle-note\"><a href=\"/partners\" class=\"bold-link\">Site Partnerships</a> · <a href=\"/careers\" class=\"bold-link\">Careers</a></span>",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s076",
+  "en": "Inquiry topic",
+  "kind": "attr",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s077",
+  "en": "Wrist + 3D Hand",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s078",
+  "en": "UMI / MoCap Rig",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s079",
+  "en": "Name &amp; Team",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s080",
+  "en": "Your name &amp; robotics team",
+  "kind": "attr",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s081",
+  "en": "Work Email",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s082",
+  "en": "you@company.com",
+  "kind": "attr",
+  "where": [
+   "index:body",
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s083",
+  "en": "Bottleneck, Sensors &amp; Format",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s084",
+  "en": "Target task, robot morphology, required views/sensors, and delivery format...",
+  "kind": "attr",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s085",
+  "en": "Send",
+  "kind": "html",
+  "where": [
+   "index:body",
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s086",
+  "en": "<a href=\"/\">Overview</a>\n            <span class=\"footer-dot\">·</span>\n            <a href=\"/methodology\">Specs</a>\n            <span class=\"footer-dot\">·</span>\n            <a href=\"/partners\">Partners</a>\n            <span class=\"footer-dot\">·</span>\n            <a href=\"/careers\">Careers</a>\n            <span class=\"footer-dot\">·</span>\n            <a href=\"mailto:gleb@sverkaus.com\">gleb@sverkaus.com</a>\n            <span class=\"footer-dot\">·</span>\n            <a href=\"mailto:main@sverkaus.com\">main@sverkaus.com</a>",
+  "kind": "html",
+  "where": [
+   "index:body",
+   "methodology:body",
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s087",
+  "en": "<a href=\"/compare\">Compare</a>\n            <span class=\"footer-dot\">·</span>\n            <a href=\"/domains\">Domains</a>\n            <span class=\"footer-dot\">·</span>\n            <a href=\"/formats\">Formats</a>\n            <span class=\"footer-dot\">·</span>\n            <a href=\"/privacy\">Privacy &amp; GDPR</a>\n            <span class=\"footer-dot\">·</span>\n            <a href=\"/de\">DE</a>\n            <span class=\"footer-dot\">·</span>\n            <a href=\"/pl\">PL</a>\n            <span class=\"footer-dot\">·</span>\n            <a href=\"/uk\">UA</a>\n            <span class=\"footer-dot\">·</span>\n            <a href=\"/zh\">中文</a>\n            <span class=\"footer-dot\">·</span>\n            <a href=\"/ko\">한국어</a>\n            <span class=\"footer-dot\">·</span>\n            <a href=\"/llms.txt\">llms.txt</a>",
+  "kind": "html",
+  "where": [
+   "index:body",
+   "methodology:body",
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s088",
+  "en": "Sverkaus Physical AI Data Lab",
+  "kind": "html",
+  "where": [
+   "index:body",
+   "methodology:body",
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s089",
+  "en": "Capture Methodology &amp; Edge QA — Sverkaus Physical AI Data Lab",
+  "kind": "head",
+  "where": [
+   "methodology:head:title"
+  ]
+ },
+ {
+  "id": "s090",
+  "en": "How Sverkaus scopes, captures and verifies robot-learning data: capture tracks A/B/C, on-site Edge QA, two governance gates, a six-stage data engine and delivery in LeRobot, RLDS, MCAP or HDF5.",
+  "kind": "head",
+  "where": [
+   "methodology:head:description"
+  ]
+ },
+ {
+  "id": "s091",
+  "en": "Capture Methodology, Edge QA & Policy Transfer — Sverkaus Physical AI Data Lab",
+  "kind": "head",
+  "where": [
+   "methodology:head:og:title"
+  ]
+ },
+ {
+  "id": "s092",
+  "en": "<a href=\"/\">Overview</a>\n            <a href=\"/methodology\" aria-current=\"page\">Specs</a>\n            <a href=\"/partners\">Partners</a>\n            <a href=\"/careers\">Careers</a>",
+  "kind": "html",
+  "where": [
+   "methodology:body"
+  ]
+ },
+ {
+  "id": "s093",
+  "en": "Sverkaus — back to overview",
+  "kind": "attr",
+  "where": [
+   "methodology:body",
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s094",
+  "en": "Specs · Methodology",
+  "kind": "html",
+  "where": [
+   "methodology:body"
+  ]
+ },
+ {
+  "id": "s095",
+  "en": "Built to Your Spec.",
+  "kind": "html",
+  "where": [
+   "methodology:body"
+  ]
+ },
+ {
+  "id": "s096",
+  "en": "How we scope, capture and verify every batch.",
+  "kind": "html",
+  "where": [
+   "methodology:body"
+  ]
+ },
+ {
+  "id": "s097",
+  "en": "<a href=\"/#contact\" class=\"pill-btn primary\">Scope a Pilot</a>\n            <a href=\"#edge-qa\" class=\"pill-btn ghost\">See Edge QA</a>",
+  "kind": "html",
+  "where": [
+   "methodology:body"
+  ]
+ },
+ {
+  "id": "s098",
+  "en": "01 · Capture Tracks",
+  "kind": "html",
+  "where": [
+   "methodology:body"
+  ]
+ },
+ {
+  "id": "s099",
+  "en": "Matched to Your Robot.",
+  "kind": "html",
+  "where": [
+   "methodology:body"
+  ]
+ },
+ {
+  "id": "s100",
+  "en": "Illustration: wrist camera tracking a pinch grasp",
+  "kind": "attr",
+  "where": [
+   "methodology:body"
+  ]
+ },
+ {
+  "id": "s101",
+  "en": "Track A",
+  "kind": "html",
+  "where": [
+   "methodology:body"
+  ]
+ },
+ {
+  "id": "s102",
+  "en": "Visual &amp; Real2Sim",
+  "kind": "html",
+  "where": [
+   "methodology:body"
+  ]
+ },
+ {
+  "id": "s103",
+  "en": "Head + wrist views for VLA pre-training and 3D scenes.",
+  "kind": "html",
+  "where": [
+   "methodology:body"
+  ]
+ },
+ {
+  "id": "s104",
+  "en": "<span class=\"chip\">Stereo ego</span><span class=\"chip\">Wrist L/R</span><span class=\"chip\">IMU</span>",
+  "kind": "html",
+  "where": [
+   "methodology:body"
+  ]
+ },
+ {
+  "id": "s105",
+  "en": "Illustration: precision pinch on a connector",
+  "kind": "attr",
+  "where": [
+   "methodology:body"
+  ]
+ },
+ {
+  "id": "s106",
+  "en": "Track B",
+  "kind": "html",
+  "where": [
+   "methodology:body"
+  ]
+ },
+ {
+  "id": "s107",
+  "en": "Force &amp; Tactile",
+  "kind": "html",
+  "where": [
+   "methodology:body"
+  ]
+ },
+ {
+  "id": "s108",
+  "en": "For soft, fragile and contact-rich tasks.",
+  "kind": "html",
+  "where": [
+   "methodology:body"
+  ]
+ },
+ {
+  "id": "s109",
+  "en": "<span class=\"chip\">3D hands</span><span class=\"chip\">Tactile gloves</span><span class=\"chip\">sEMG</span>",
+  "kind": "html",
+  "where": [
+   "methodology:body"
+  ]
+ },
+ {
+  "id": "s110",
+  "en": "Illustration: handheld UMI gripper with wrist camera",
+  "kind": "attr",
+  "where": [
+   "methodology:body"
+  ]
+ },
+ {
+  "id": "s111",
+  "en": "Track C",
+  "kind": "html",
+  "where": [
+   "methodology:body"
+  ]
+ },
+ {
+  "id": "s112",
+  "en": "Kinematic &amp; BYO",
+  "kind": "html",
+  "where": [
+   "methodology:body"
+  ]
+ },
+ {
+  "id": "s113",
+  "en": "UMI grippers or your own rig, on live sites.",
+  "kind": "html",
+  "where": [
+   "methodology:body"
+  ]
+ },
+ {
+  "id": "s114",
+  "en": "<span class=\"chip\">UMI</span><span class=\"chip\">Exoskeleton</span><span class=\"chip\">Your rig</span>",
+  "kind": "html",
+  "where": [
+   "methodology:body"
+  ]
+ },
+ {
+  "id": "s115",
+  "en": "02 · Edge QA",
+  "kind": "html",
+  "where": [
+   "methodology:body"
+  ]
+ },
+ {
+  "id": "s116",
+  "en": "Checked on Site. Not After.",
+  "kind": "html",
+  "where": [
+   "methodology:body"
+  ]
+ },
+ {
+  "id": "s117",
+  "en": "Animation: episodes pass an on-site QA gate and split into release, hold and reject",
+  "kind": "attr",
+  "where": [
+   "methodology:body"
+  ]
+ },
+ {
+  "id": "s118",
+  "en": "<span class=\"chip blue\">Sync</span><span class=\"chip blue\">Calibration</span><span class=\"chip blue\">Hand visibility</span><span class=\"chip blue\">Reachability</span><span class=\"chip blue\">Privacy</span>",
+  "kind": "html",
+  "where": [
+   "methodology:body"
+  ]
+ },
+ {
+  "id": "s119",
+  "en": "<a href=\"/specs/edge-qa-report.sample.json\" class=\"section-more-link\" target=\"_blank\" rel=\"noopener\">Sample QA report (JSON) →</a><a href=\"/specs/provenance-manifest.sample.json\" class=\"section-more-link\" target=\"_blank\" rel=\"noopener\">Sample manifest (JSON) →</a>",
+  "kind": "html",
+  "where": [
+   "methodology:body"
+  ]
+ },
+ {
+  "id": "s120",
+  "en": "03 · Governance",
+  "kind": "html",
+  "where": [
+   "methodology:body"
+  ]
+ },
+ {
+  "id": "s121",
+  "en": "Two Gates. Zero Surprises.",
+  "kind": "html",
+  "where": [
+   "methodology:body"
+  ]
+ },
+ {
+  "id": "s122",
+  "en": "Before recording",
+  "kind": "html",
+  "where": [
+   "methodology:body"
+  ]
+ },
+ {
+  "id": "s123",
+  "en": "Site Clearance",
+  "kind": "html",
+  "where": [
+   "methodology:body"
+  ]
+ },
+ {
+  "id": "s124",
+  "en": "<span class=\"chip green\">GO</span><span class=\"chip amber\">HOLD</span><span class=\"chip red\">NO GO</span>",
+  "kind": "html",
+  "where": [
+   "methodology:body"
+  ]
+ },
+ {
+  "id": "s125",
+  "en": "Before delivery",
+  "kind": "html",
+  "where": [
+   "methodology:body"
+  ]
+ },
+ {
+  "id": "s126",
+  "en": "Batch Release",
+  "kind": "html",
+  "where": [
+   "methodology:body"
+  ]
+ },
+ {
+  "id": "s127",
+  "en": "<span class=\"chip blue\">RELEASE</span><span class=\"chip amber\">HOLD</span><span class=\"chip red\">REJECT</span>",
+  "kind": "html",
+  "where": [
+   "methodology:body"
+  ]
+ },
+ {
+  "id": "s128",
+  "en": "Rejected data is never billed.",
+  "kind": "html",
+  "where": [
+   "methodology:body"
+  ]
+ },
+ {
+  "id": "s129",
+  "en": "04 · Data Engine",
+  "kind": "html",
+  "where": [
+   "methodology:body"
+  ]
+ },
+ {
+  "id": "s130",
+  "en": "Diagnose. Collect. Iterate.",
+  "kind": "html",
+  "where": [
+   "methodology:body"
+  ]
+ },
+ {
+  "id": "s131",
+  "en": "Animation: six-stage loop — diagnose, identify, collect, validate, evaluate, iterate",
+  "kind": "attr",
+  "where": [
+   "methodology:body"
+  ]
+ },
+ {
+  "id": "s132",
+  "en": "05 · Delivery",
+  "kind": "html",
+  "where": [
+   "methodology:body"
+  ]
+ },
+ {
+  "id": "s133",
+  "en": "Your Format. Day One.",
+  "kind": "html",
+  "where": [
+   "methodology:body"
+  ]
+ },
+ {
+  "id": "s134",
+  "en": "<b>LeRobot</b><span>Hugging Face</span>",
+  "kind": "html",
+  "where": [
+   "methodology:body"
+  ]
+ },
+ {
+  "id": "s135",
+  "en": "<b>RLDS</b><span>TFDS · Open X</span>",
+  "kind": "html",
+  "where": [
+   "methodology:body"
+  ]
+ },
+ {
+  "id": "s136",
+  "en": "<b>MCAP</b><span>Rerun · ROS</span>",
+  "kind": "html",
+  "where": [
+   "methodology:body"
+  ]
+ },
+ {
+  "id": "s137",
+  "en": "<b>HDF5</b><span>Zarr · NumPy</span>",
+  "kind": "html",
+  "where": [
+   "methodology:body"
+  ]
+ },
+ {
+  "id": "s138",
+  "en": "06 · Technical FAQ",
+  "kind": "html",
+  "where": [
+   "methodology:body"
+  ]
+ },
+ {
+  "id": "s139",
+  "en": "Engineering Questions.",
+  "kind": "html",
+  "where": [
+   "methodology:body"
+  ]
+ },
+ {
+  "id": "s140",
+  "en": "Why do policies plateau on lab-bench data?",
+  "kind": "html",
+  "where": [
+   "methodology:body"
+  ]
+ },
+ {
+  "id": "s141",
+  "en": "Scaling studies (<a href=\"https://arxiv.org/abs/2410.18647\" target=\"_blank\" rel=\"noopener\">arXiv:2410.18647</a>) show imitation policies plateau after roughly 50 demonstrations in one scene-object setup, while generalization grows with the number of distinct real environments and objects. Live workplaces add lighting, clutter, wear and friction variety naturally.",
+  "kind": "html",
+  "where": [
+   "methodology:body"
+  ]
+ },
+ {
+  "id": "s142",
+  "en": "Why wrist cameras, 3D hands and tactile sensors?",
+  "kind": "html",
+  "where": [
+   "methodology:body"
+  ]
+ },
+ {
+  "id": "s143",
+  "en": "Head-mounted video loses the contact point to self-occlusion and can't recover force. Transfer research (<a href=\"https://arxiv.org/abs/2512.22414\" target=\"_blank\" rel=\"noopener\">arXiv:2512.22414</a>) shows wrist views plus 3D hand tracking markedly improve human-to-robot transfer; contact-rich tasks need tactile, force or sEMG streams (<a href=\"https://arxiv.org/abs/2506.01944\" target=\"_blank\" rel=\"noopener\">arXiv:2506.01944</a>).",
+  "kind": "html",
+  "where": [
+   "methodology:body"
+  ]
+ },
+ {
+  "id": "s144",
+  "en": "What does Edge QA check?",
+  "kind": "html",
+  "where": [
+   "methodology:body"
+  ]
+ },
+ {
+  "id": "s145",
+  "en": "Frame drops, cross-stream sync drift, camera calibration, hand and tool visibility, blur and lighting, episode completeness, privacy framing and reachability for your robot. Every episode is marked RELEASE, HOLD or REJECT before delivery; recorded, submitted and accepted hours are tracked separately.",
+  "kind": "html",
+  "where": [
+   "methodology:body"
+  ]
+ },
+ {
+  "id": "s146",
+  "en": "Why keep slips and recoveries?",
+  "kind": "html",
+  "where": [
+   "methodology:body"
+  ]
+ },
+ {
+  "id": "s147",
+  "en": "Policies trained only on perfect demos have never seen a bad state, so they can't recover from a snag, slip or misaligned part. We keep natural errors and human recoveries (never staged unsafe ones) and label them as events for RL and recovery learning.",
+  "kind": "html",
+  "where": [
+   "methodology:body"
+  ]
+ },
+ {
+  "id": "s148",
+  "en": "Do you fabricate robot actions from video?",
+  "kind": "html",
+  "where": [
+   "methodology:body"
+  ]
+ },
+ {
+  "id": "s149",
+  "en": "No. Human observation streams and measured sensor streams are stored in separate, typed channels. Nothing is silently retargeted into robot joint commands.",
+  "kind": "html",
+  "where": [
+   "methodology:body"
+  ]
+ },
+ {
+  "id": "s150",
+  "en": "<a href=\"/#contact\" class=\"pill-btn primary\">Scope a Pilot</a>\n                <a href=\"/partners\" class=\"pill-btn ghost\">Site Partners</a>",
+  "kind": "html",
+  "where": [
+   "methodology:body"
+  ]
+ },
+ {
+  "id": "s151",
+  "en": "<a href=\"/compare\" class=\"section-more-link\">Compare</a><a href=\"/domains\" class=\"section-more-link\">Domains</a><a href=\"/formats\" class=\"section-more-link\">Formats</a><a href=\"/privacy\" class=\"section-more-link\">Privacy &amp; GDPR</a>",
+  "kind": "html",
+  "where": [
+   "methodology:body"
+  ]
+ },
+ {
+  "id": "s152",
+  "en": "Partners — Sverkaus Physical AI Data Lab",
+  "kind": "head",
+  "where": [
+   "partners:head:title"
+  ]
+ },
+ {
+  "id": "s153",
+  "en": "Sverkaus Site Partners: paid, privacy-first capture of skilled manual work during normal shifts, with an optional review of what could be automated.",
+  "kind": "head",
+  "where": [
+   "partners:head:description"
+  ]
+ },
+ {
+  "id": "s154",
+  "en": "Site Partners — Sverkaus Physical AI Data Lab",
+  "kind": "head",
+  "where": [
+   "partners:head:og:title"
+  ]
+ },
+ {
+  "id": "s155",
+  "en": "<a href=\"/\">Overview</a>\n            <a href=\"/methodology\">Specs</a>\n            <a href=\"/partners\" aria-current=\"page\">Partners</a>\n            <a href=\"/careers\">Careers</a>",
+  "kind": "html",
+  "where": [
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s156",
+  "en": "Register Site",
+  "kind": "html",
+  "where": [
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s157",
+  "en": "Site Partners",
+  "kind": "html",
+  "where": [
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s158",
+  "en": "Paid Capture. Zero Disruption. Path to Automation.",
+  "kind": "html",
+  "where": [
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s159",
+  "en": "Project-based capture inside active workplaces — under NDA, without stopping shifts.",
+  "kind": "html",
+  "where": [
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s160",
+  "en": "<a href=\"#partner-apply\" class=\"pill-btn primary\">Register Your Site</a>\n            <a href=\"#how\" class=\"pill-btn ghost\">How It Works</a>",
+  "kind": "html",
+  "where": [
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s161",
+  "en": "01 · Why Partner",
+  "kind": "html",
+  "where": [
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s162",
+  "en": "Three Gains. Zero ML Overhead.",
+  "kind": "html",
+  "where": [
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s163",
+  "en": "Paid Projects",
+  "kind": "html",
+  "where": [
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s164",
+  "en": "Agreed payout per accepted session.",
+  "kind": "html",
+  "where": [
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s165",
+  "en": "Zero Disruption",
+  "kind": "html",
+  "where": [
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s166",
+  "en": "Built around your shifts. We run the gear.",
+  "kind": "html",
+  "where": [
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s167",
+  "en": "Automation Insight",
+  "kind": "html",
+  "where": [
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s168",
+  "en": "Optional review of what could be automated.",
+  "kind": "html",
+  "where": [
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s169",
+  "en": "02 · Privacy by Design",
+  "kind": "html",
+  "where": [
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s170",
+  "en": "Hands. Tools. Nothing Else.",
+  "kind": "html",
+  "where": [
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s171",
+  "en": "Camera frame",
+  "kind": "html",
+  "where": [
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s172",
+  "en": "Illustration: only hands and the work surface inside the camera frame",
+  "kind": "attr",
+  "where": [
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s173",
+  "en": "In frame",
+  "kind": "html",
+  "where": [
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s174",
+  "en": "Hands &amp; forearms",
+  "kind": "html",
+  "where": [
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s175",
+  "en": "Tools &amp; materials",
+  "kind": "html",
+  "where": [
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s176",
+  "en": "The work surface",
+  "kind": "html",
+  "where": [
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s177",
+  "en": "Never in frame",
+  "kind": "html",
+  "where": [
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s178",
+  "en": "Bystanders' faces",
+  "kind": "html",
+  "where": [
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s179",
+  "en": "Screens &amp; documents",
+  "kind": "html",
+  "where": [
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s180",
+  "en": "Plates &amp; security systems",
+  "kind": "html",
+  "where": [
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s181",
+  "en": "03 · How It Works",
+  "kind": "html",
+  "where": [
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s182",
+  "en": "First Call to Paid Sessions.",
+  "kind": "html",
+  "where": [
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s183",
+  "en": "Conversation",
+  "kind": "html",
+  "where": [
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s184",
+  "en": "What may and may not be filmed.",
+  "kind": "html",
+  "where": [
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s185",
+  "en": "Agreement",
+  "kind": "html",
+  "where": [
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s186",
+  "en": "Access, NDA, consent, payout.",
+  "kind": "html",
+  "where": [
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s187",
+  "en": "Test Session",
+  "kind": "html",
+  "where": [
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s188",
+  "en": "10–20 min to set framing.",
+  "kind": "html",
+  "where": [
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s189",
+  "en": "Paid Sessions",
+  "kind": "html",
+  "where": [
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s190",
+  "en": "During normal shifts.",
+  "kind": "html",
+  "where": [
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s191",
+  "en": "Nothing is recorded before terms, consent and framing are signed.",
+  "kind": "html",
+  "where": [
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s192",
+  "en": "04 · Workplaces",
+  "kind": "html",
+  "where": [
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s193",
+  "en": "Who We're Looking For.",
+  "kind": "html",
+  "where": [
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s194",
+  "en": "<span class=\"domain-num\">01</span><span class=\"domain-name\">Workshops</span><span class=\"domain-desc\">Assembly, cables, tooling.</span><span class=\"domain-code\">BENCH</span>",
+  "kind": "html",
+  "where": [
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s195",
+  "en": "<span class=\"domain-num\">02</span><span class=\"domain-name\">Kitchens</span><span class=\"domain-desc\">Prep, pouring, service.</span><span class=\"domain-code\">HORECA</span>",
+  "kind": "html",
+  "where": [
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s196",
+  "en": "<span class=\"domain-num\">03</span><span class=\"domain-name\">Laundries &amp; Textiles</span><span class=\"domain-desc\">Folding, sewing, soft goods.</span><span class=\"domain-code\">TEXTILES</span>",
+  "kind": "html",
+  "where": [
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s197",
+  "en": "<span class=\"domain-num\">04</span><span class=\"domain-name\">Warehouses</span><span class=\"domain-desc\">Picking, sorting, packing.</span><span class=\"domain-code\">LOGISTICS</span>",
+  "kind": "html",
+  "where": [
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s198",
+  "en": "<span class=\"domain-num\">05</span><span class=\"domain-name\">Light Manufacturing</span><span class=\"domain-desc\">Assembly lines, packaging.</span><span class=\"domain-code\">PRODUCTION</span>",
+  "kind": "html",
+  "where": [
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s199",
+  "en": "05 · Path to Automation",
+  "kind": "html",
+  "where": [
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s200",
+  "en": "Data Today. Automation Tomorrow.",
+  "kind": "html",
+  "where": [
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s201",
+  "en": "Paid Capture",
+  "kind": "html",
+  "where": [
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s202",
+  "en": "Revenue from work you already do.",
+  "kind": "html",
+  "where": [
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s203",
+  "en": "Process Map",
+  "kind": "html",
+  "where": [
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s204",
+  "en": "Where manual time goes.",
+  "kind": "html",
+  "where": [
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s205",
+  "en": "Automation Review",
+  "kind": "html",
+  "where": [
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s206",
+  "en": "What's worth automating.",
+  "kind": "html",
+  "where": [
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s207",
+  "en": "Robot Pilot",
+  "kind": "html",
+  "where": [
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s208",
+  "en": "With tech partners, if it pays off.",
+  "kind": "html",
+  "where": [
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s209",
+  "en": "Optional at every step. No obligation to deploy robots.",
+  "kind": "html",
+  "where": [
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s210",
+  "en": "Collaboration Terms",
+  "kind": "html",
+  "where": [
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s211",
+  "en": "Data Collection Site Partner",
+  "kind": "html",
+  "where": [
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s212",
+  "en": "<strong>Ukraine · Germany · Poland</strong> · Project-based · NDA",
+  "kind": "html",
+  "where": [
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s213",
+  "en": "<span class=\"toggle-text\">Details</span>\n                                <span class=\"toggle-icon\" aria-hidden=\"true\">+</span>",
+  "kind": "html",
+  "where": [
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s214",
+  "en": "Overview",
+  "kind": "html",
+  "where": [
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s215",
+  "en": "We partner with business owners and operations leads who provide authorized access to real workspaces, tools, and skilled workflows when a robotics project requires that environment.",
+  "kind": "html",
+  "where": [
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s216",
+  "en": "Privacy &amp; Coordination",
+  "kind": "html",
+  "where": [
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s217",
+  "en": "<strong>Sverkaus runs capture:</strong> camera setup, SOPs, and Edge QA stay on our side.",
+  "kind": "html",
+  "where": [
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s218",
+  "en": "<strong>Access, not datasets:</strong> zero ML packaging or labeling from your staff.",
+  "kind": "html",
+  "where": [
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s219",
+  "en": "<strong>Privacy by Design:</strong> hands-only framing, written consent, and NDA before start.",
+  "kind": "html",
+  "where": [
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s220",
+  "en": "Terms &amp; Upside",
+  "kind": "html",
+  "where": [
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s221",
+  "en": "<strong>Project-based payout:</strong> schedule and compensation agreed per project.",
+  "kind": "html",
+  "where": [
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s222",
+  "en": "<strong>Planned around shifts:</strong> sessions fit your regular operations.",
+  "kind": "html",
+  "where": [
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s223",
+  "en": "<strong>Optional automation review:</strong> structured overview of bottlenecks and automation readiness.",
+  "kind": "html",
+  "where": [
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s224",
+  "en": "06 · FAQ",
+  "kind": "html",
+  "where": [
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s225",
+  "en": "Privacy, Shifts &amp; Pay.",
+  "kind": "html",
+  "where": [
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s226",
+  "en": "How does the Site Partner program work?",
+  "kind": "html",
+  "where": [
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s227",
+  "en": "You provide authorized access to real workspaces and skilled workflows when a robotics project needs that environment. Sverkaus handles camera and sensor setup, SOPs, privacy checks, Edge QA and delivery. You receive agreed project compensation with no ML work on your side.",
+  "kind": "html",
+  "where": [
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s228",
+  "en": "How do you protect privacy and trade secrets?",
+  "kind": "html",
+  "where": [
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s229",
+  "en": "A Site Access Agreement, NDA and voluntary participant consent are signed first. Cameras are framed on hands, tools and work surfaces; bystanders' faces, screens, documents and sensitive infrastructure are excluded or redacted before delivery. EU sites follow GDPR. <a href=\"/privacy\">Full privacy protocol</a>.",
+  "kind": "html",
+  "where": [
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s230",
+  "en": "Will it slow down our work?",
+  "kind": "html",
+  "where": [
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s231",
+  "en": "No. Sessions are planned around your shifts and staff do their normal job. Our team runs setup, recording and quality checks on site.",
+  "kind": "html",
+  "where": [
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s232",
+  "en": "How are we paid?",
+  "kind": "html",
+  "where": [
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s233",
+  "en": "Pay is agreed per project and per accepted session before anything starts. It depends on the type of work, the equipment involved and the volume a robotics client needs.",
+  "kind": "html",
+  "where": [
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s234",
+  "en": "What is the automation review?",
+  "kind": "html",
+  "where": [
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s235",
+  "en": "For interested partners we can share a structured overview of repetitive manual bottlenecks and an early view on feasibility — with no obligation to deploy robots. Detailed studies and robot pilots happen only with technology partners and under a separate agreement.",
+  "kind": "html",
+  "where": [
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s236",
+  "en": "07 · Site Inquiry",
+  "kind": "html",
+  "where": [
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s237",
+  "en": "Register Your Workspace.",
+  "kind": "html",
+  "where": [
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s238",
+  "en": "Name / Facility",
+  "kind": "html",
+  "where": [
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s239",
+  "en": "Your name &amp; workspace",
+  "kind": "attr",
+  "where": [
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s240",
+  "en": "Email",
+  "kind": "html",
+  "where": [
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s241",
+  "en": "Workspace, Equipment &amp; City",
+  "kind": "html",
+  "where": [
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s242",
+  "en": "City, facility type, tools/workflows available...",
+  "kind": "attr",
+  "where": [
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s243",
+  "en": "Looking for roles? Visit <a href=\"/careers\">Careers</a> or email <a href=\"mailto:main@sverkaus.com\">main@sverkaus.com</a>.",
+  "kind": "html",
+  "where": [
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s244",
+  "en": "object",
+  "kind": "js",
+  "where": [
+   "js"
+  ],
+  "note": "tiny lowercase label on a diagram next to an object the hand grasps"
+ },
+ {
+  "id": "s245",
+  "en": "wrist cam",
+  "kind": "js",
+  "where": [
+   "js"
+  ],
+  "note": "tiny lowercase label on a diagram next to the wrist camera"
+ },
+ {
+  "id": "s246",
+  "en": "Close",
+  "kind": "js",
+  "where": [
+   "js"
+  ]
+ },
+ {
+  "id": "s247",
+  "en": "Details",
+  "kind": "js",
+  "where": [
+   "js"
+  ]
+ },
+ {
+  "id": "s248",
+  "en": "Please fill in all fields.",
+  "kind": "js",
+  "where": [
+   "js"
+  ]
+ },
+ {
+  "id": "s249",
+  "en": "Please enter a valid email.",
+  "kind": "js",
+  "where": [
+   "js"
+  ]
+ },
+ {
+  "id": "s250",
+  "en": "Sending…",
+  "kind": "js",
+  "where": [
+   "js"
+  ]
+ },
+ {
+  "id": "s251",
+  "en": "Sent. We’ll get back to you shortly.",
+  "kind": "js",
+  "where": [
+   "js"
+  ]
+ },
+ {
+  "id": "s252",
+  "en": "Couldn’t send — please",
+  "kind": "js",
+  "where": [
+   "js"
+  ],
+  "note": "followed by a link \"email us\" and a period"
+ },
+ {
+  "id": "s253",
+  "en": "Network error — please",
+  "kind": "js",
+  "where": [
+   "js"
+  ],
+  "note": "followed by a link \"email us\" and a period"
+ },
+ {
+  "id": "s254",
+  "en": "email us",
+  "kind": "js",
+  "where": [
+   "js"
+  ],
+  "note": "link text inside the two error messages above"
+ },
+ {
+  "id": "s255",
+  "en": "Diagnose",
+  "kind": "js",
+  "where": [
+   "js"
+  ],
+  "note": "one of six stage names on a circular \"Data Engine\" diagram (short, one word if possible)"
+ },
+ {
+  "id": "s256",
+  "en": "Identify",
+  "kind": "js",
+  "where": [
+   "js"
+  ]
+ },
+ {
+  "id": "s257",
+  "en": "Collect",
+  "kind": "js",
+  "where": [
+   "js"
+  ]
+ },
+ {
+  "id": "s258",
+  "en": "Validate",
+  "kind": "js",
+  "where": [
+   "js"
+  ]
+ },
+ {
+  "id": "s259",
+  "en": "Evaluate",
+  "kind": "js",
+  "where": [
+   "js"
+  ]
+ },
+ {
+  "id": "s260",
+  "en": "Iterate",
+  "kind": "js",
+  "where": [
+   "js"
+  ]
+ },
+ {
+  "id": "s261",
+  "en": "Data Engine",
+  "kind": "js",
+  "where": [
+   "js"
+  ]
+ },
+ {
+  "id": "s262",
+  "en": "BATCH AFTER BATCH",
+  "kind": "js",
+  "where": [
+   "js"
+  ],
+  "note": "small uppercase caption under \"Data Engine\""
+ }
+]

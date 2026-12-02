@@ -281,3 +281,6 @@ html[lang="uk"] h1, html[lang="uk"] h2, html[lang="uk"] h3 { overflow-wrap: brea
 html[lang]:not([lang="en"]) :is(.pill-btn, .pilot-step-title, .vacancy-title, .partner-submit-btn) { font-family: var(--font-display); }
 html[lang]:not([lang="en"]) :is(.vacancy-eyebrow, .toggle-icon, .intent-pill) { font-family: var(--font-mono); }
 html[lang]:not([lang="en"]) :is(.hero-headline, .overview-heading, .page-hero h1) { text-wrap: balance; }
+/* longer translated labels: compare-card header wraps instead of overflowing */
+.v2-compare-head { flex-wrap: wrap; row-gap: 8px; }
+.v2-compare-card { min-width: 0; }

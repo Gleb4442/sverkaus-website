@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+    <meta name="description" content="Jak Sverkaus planuje, nagrywa i sprawdza dane dla robotów: ścieżki A/B/C, Edge QA na miejscu, 2 bramki nadzoru, 6-etapowy silnik danych, LeRobot/RLDS/MCAP/HDF5.">
+    <link rel="canonical" href="https://sverkaus.com/pl/methodology">
+    <link rel="alternate" hreflang="en" href="https://sverkaus.com/methodology">
+    <link rel="alternate" hreflang="de" href="https://sverkaus.com/de/methodology">
+    <link rel="alternate" hreflang="pl" href="https://sverkaus.com/pl/methodology">
+    <link rel="alternate" hreflang="uk" href="https://sverkaus.com/uk/methodology">
+    <link rel="alternate" hreflang="zh" href="https://sverkaus.com/zh/methodology">
+    <link rel="alternate" hreflang="ko" href="https://sverkaus.com/ko/methodology">
+    <link rel="alternate" hreflang="x-default" href="https://sverkaus.com/methodology">
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="Sverkaus LLM Context">
+    <link rel="alternate" type="text/plain" href="/llms-full.txt" title="Sverkaus Full Technical Context">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://sverkaus.com/pl/methodology">
+    <meta property="og:locale" content="pl_PL">
+    <meta property="og:title" content="Metodyka nagrań, Edge QA i transfer polityk — Sverkaus Physical AI Data Lab">
+    <meta property="og:description" content="Dane gotowe dla robotów, prosto z prawdziwej pracy. Widok z nadgarstka, dłonie 3D, prawdziwe korekty — po kontroli QA, w Twoim formacie.">
+    <meta property="og:image" content="https://sverkaus.com/assets/og-sverkaus.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Metodyka nagrań i Edge QA — Sverkaus Physical AI Data Lab">
+    <meta name="twitter:description" content="Jak Sverkaus planuje, nagrywa i sprawdza dane dla robotów: ścieżki A/B/C, Edge QA na miejscu, 2 bramki nadzoru, 6-etapowy silnik danych, LeRobot/RLDS/MCAP/HDF5.">
+    <meta name="twitter:image" content="https://sverkaus.com/assets/og-sverkaus.png">
+    <title>Metodyka nagrań i Edge QA — Sverkaus Physical AI Data Lab</title>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://sverkaus.com/pl/methodology#webpage",
+      "url": "https://sverkaus.com/pl/methodology",
+      "name": "Metodyka nagrań i Edge QA — Sverkaus Physical AI Data Lab",
+      "description": "Jak Sverkaus planuje, nagrywa i sprawdza dane dla robotów: ścieżki A/B/C, Edge QA na miejscu, 2 bramki nadzoru, 6-etapowy silnik danych, LeRobot/RLDS/MCAP/HDF5.",
+      "inLanguage": "pl",
+      "isPartOf": {
+        "@id": "https://sverkaus.com/#website"
+      },
+      "about": {
+        "@id": "https://sverkaus.com/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Sverkaus",
+          "item": "https://sverkaus.com/pl"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Metodyka nagrań i Edge QA",
+          "item": "https://sverkaus.com/pl/methodology"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        if (sessionStorage.getItem('sverkaus-intro-done')) {
+            document.documentElement.classList.add('intro-done');
+        }
+    </script>
+    <link rel="stylesheet" href="/assets/css/site.css?v=20261128c">
+    <link rel="stylesheet" href="/assets/v3/v3.css?v=7">
+</head>
+<body>
+
+<!-- Liquid-glass refraction filter (Chromium); map is generated to the pill's size -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="lg-refract" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="0.35" result="soft"/>
+        <feImage id="lg-map" x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="map"/>
+        <feDisplacementMap in="soft" in2="map" scale="100" xChannelSelector="R" yChannelSelector="G" result="dR"/>
+        <feColorMatrix in="dR" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="cR"/>
+        <feDisplacementMap in="soft" in2="map" scale="97" xChannelSelector="R" yChannelSelector="G" result="dG"/>
+        <feColorMatrix in="dG" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="cG"/>
+        <feDisplacementMap in="soft" in2="map" scale="94" xChannelSelector="R" yChannelSelector="G" result="dB"/>
+        <feColorMatrix in="dB" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="cB"/>
+        <feBlend in="cR" in2="cG" mode="screen" result="rg"/>
+        <feBlend in="rg" in2="cB" mode="screen"/>
+    </filter>
+</svg>
+
+<header class="hdr" id="hdr">
+    <div class="bar" id="bar">
+        <span class="glass" aria-hidden="true"></span>
+        <a href="/pl" class="brand" aria-label="Sverkaus — strona główna">
+            <span class="brand-slot" id="brand-slot" aria-hidden="true"></span>
+            <span class="brand-word">Sverkaus</span>
+        </a>
+        <nav class="nav" aria-label="Główna nawigacja">
+            <a href="/pl">Przegląd</a>
+            <a href="/pl/methodology" aria-current="page">Specyfikacja</a>
+            <a href="/pl/partners">Partnerzy</a>
+            <a href="/careers">Kariera</a>
+        </nav>
+        <div class="hdr-cta">
+            <a href="/pl#contact" class="pill-btn primary">Zaplanuj pilotaż</a>
+            <button class="menu-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="mnav"><span></span></button>
+        </div>
+    </div>
+    <nav class="mnav" id="mnav" aria-label="Nawigacja mobilna">
+        <a href="/pl">Przegląd</a>
+        <a href="/pl/methodology">Specyfikacja</a>
+        <a href="/pl/partners">Partnerzy</a>
+        <a href="/careers">Kariera</a>
+    </nav>
+</header>
+
+<!-- Scroll-linked mascot: flies from the hero into the glass pill -->
+<div class="logo-icon-container logo-dock-carrier" id="logo-dock-carrier" role="button" tabindex="0" aria-label="Sverkaus — powrót do strony głównej" title="Sverkaus">
+    <svg class="logo-icon" viewBox="-180 -180 560 560" shape-rendering="geometricPrecision">
+        <g class="star-root">
+            <g class="star-body">
+                <polygon points="100.0,-10.0 124.9,39.9 177.8,22.2 160.1,75.1 210.0,100.0 160.1,124.9 177.8,177.8 124.9,160.1 100.0,210.0 75.1,160.1 22.2,177.8 39.9,124.9 -10.0,100.0 39.9,75.1 22.2,22.2 75.1,39.9" fill="none" stroke="#0f172a" stroke-width="15" stroke-linejoin="miter" stroke-miterlimit="10" />
+            </g>
+            <g class="star-eyes">
+                <ellipse class="star-eye star-eye-left" cx="85" cy="100" rx="13" ry="21" fill="#0f172a" />
+                <g class="star-eye-right-group">
+                    <ellipse class="star-eye star-eye-right" cx="115" cy="100" rx="13" ry="21" fill="#0f172a" />
+                    <path class="star-eye-wink" d="M 106 104 Q 115 90 124 104" fill="none" stroke="#0f172a" stroke-width="7" stroke-linecap="round" />
+                </g>
+            </g>
+        </g>
+    </svg>
+</div>
+
+<main class="main-wrapper">
+    <section class="page-hero">
+        <p class="lab-name">Specyfikacja · Metodyka</p>
+        <h1 class="hero-headline">Pod Twoją specyfikację.</h1>
+        <p class="hero-sub">Jak planujemy, nagrywamy i weryfikujemy każdą partię.</p>
+        <div class="hero-cta-pills">
+            <a href="/pl#contact" class="pill-btn primary">Zaplanuj pilotaż</a>
+            <a href="#edge-qa" class="pill-btn ghost">Zobacz Edge QA</a>
+        </div>
+    </section>
+
+    <div class="overview-details inner">
+
+        <!-- 01. Capture tracks -->
+        <div class="overview-block" id="tracks">
+            <div class="overview-kicker">01 · Ścieżki nagrań</div>
+            <h2 class="overview-heading">Dopasowane do Twojego robota.</h2>
+            <div class="v2-trio-grid">
+                <div class="v2-trio-card">
+                    <div class="v2-trio-photo art"><svg id="hero-hand" viewBox="0 0 560 350" preserveAspectRatio="xMidYMid meet" aria-label="Ilustracja: kamera nadgarstkowa śledząca chwyt szczypcowy"></svg></div>
+                    <div class="v2-trio-body">
+                        <div class="v2-trio-step">Ścieżka A</div>
+                        <div class="v2-trio-title">Obraz i Real2Sim</div>
+                        <p class="v2-trio-desc">Widok z głowy i nadgarstka do pretreningu VLA i scen 3D.</p>
+                        <div class="track-chips"><span class="chip">Stereo ego</span><span class="chip">Nadgarstek L/P</span><span class="chip">IMU</span></div>
+                    </div>
+                </div>
+                <div class="v2-trio-card">
+                    <div class="v2-trio-photo art"><svg data-hand="workshop" viewBox="0 0 560 350" preserveAspectRatio="xMidYMid meet" aria-label="Ilustracja: precyzyjny chwyt szczypcowy na złączu"></svg></div>
+                    <div class="v2-trio-body">
+                        <div class="v2-trio-step">Ścieżka B</div>
+                        <div class="v2-trio-title">Siła i dotyk</div>
+                        <p class="v2-trio-desc">Do zadań z miękkimi, kruchymi obiektami i intensywnym kontaktem.</p>
+                        <div class="track-chips"><span class="chip">Dłonie 3D</span><span class="chip">Rękawice taktylne</span><span class="chip">sEMG</span></div>
+                    </div>
+                </div>
+                <div class="v2-trio-card">
+                    <div class="v2-trio-photo art"><svg data-hand="umi" viewBox="0 0 560 350" preserveAspectRatio="xMidYMid meet" aria-label="Ilustracja: ręczny chwytak UMI z kamerą nadgarstkową"></svg></div>
+                    <div class="v2-trio-body">
+                        <div class="v2-trio-step">Ścieżka C</div>
+                        <div class="v2-trio-title">Kinematyka i własny sprzęt</div>
+                        <p class="v2-trio-desc">Chwytaki UMI lub Twój własny zestaw, w działających obiektach.</p>
+                        <div class="track-chips"><span class="chip">UMI</span><span class="chip">Egzoszkielet</span><span class="chip">Twój zestaw</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 02. Edge QA -->
+        <div class="overview-block" id="edge-qa">
+            <div class="overview-kicker">02 · Edge QA</div>
+            <h2 class="overview-heading">Sprawdzone na miejscu. Nie po fakcie.</h2>
+            <div class="viz-card">
+                <div class="art" style="aspect-ratio: 16 / 6;"><svg id="qa-flow" viewBox="0 0 800 300" preserveAspectRatio="xMidYMid meet" aria-label="Animacja: epizody przechodzą przez bramkę QA na miejscu i dzielą się na RELEASE, HOLD i REJECT"></svg></div>
+                <div class="viz-foot"><span class="chip blue">Synchronizacja</span><span class="chip blue">Kalibracja</span><span class="chip blue">Widoczność dłoni</span><span class="chip blue">Osiągalność</span><span class="chip blue">Prywatność</span></div>
+            </div>
+            <div class="section-links-row"><a href="/specs/edge-qa-report.sample.json" class="section-more-link" target="_blank" rel="noopener">Przykładowy raport QA (JSON) →</a><a href="/specs/provenance-manifest.sample.json" class="section-more-link" target="_blank" rel="noopener">Przykładowy manifest (JSON) →</a></div>
+        </div>
+
+        <!-- 03. Two gates -->
+        <div class="overview-block pilot-dark-band" id="gates">
+            <div class="overview-kicker">03 · Nadzór</div>
+            <h2 class="overview-heading">Dwie bramki. Zero niespodzianek.</h2>
+            <div class="gates">
+                <div class="gate-col">
+                    <span class="geo-kicker primary">Przed nagraniem</span>
+                    <div class="gate-title">Dopuszczenie obiektu</div>
+                    <div class="chips dark-chips"><span class="chip green">GO</span><span class="chip amber">HOLD</span><span class="chip red">NO GO</span></div>
+                </div>
+                <div class="gate-col">
+                    <span class="geo-kicker primary">Przed dostawą</span>
+                    <div class="gate-title">Wydanie partii</div>
+                    <div class="chips dark-chips"><span class="chip blue">RELEASE</span><span class="chip amber">HOLD</span><span class="chip red">REJECT</span></div>
+                </div>
+            </div>
+            <p class="subtle-note dark-note">Odrzucone dane nigdy nie trafiają na fakturę.</p>
+        </div>
+
+        <!-- 04. Data engine -->
+        <div class="overview-block" id="engine">
+            <div class="overview-kicker">04 · Silnik danych</div>
+            <h2 class="overview-heading">Diagnozuj. Zbieraj. Iteruj.</h2>
+            <div class="engine"><svg id="engine-loop" viewBox="-90 0 700 520" aria-label="Animacja: sześcioetapowa pętla — diagnoza, identyfikacja, zbieranie, walidacja, ewaluacja, iteracja"></svg></div>
+        </div>
+
+        <!-- 05. Formats -->
+        <div class="overview-block" id="formats">
+            <div class="overview-kicker">05 · Dostawa</div>
+            <h2 class="overview-heading">Twój format. Od pierwszego dnia.</h2>
+            <div class="format-tiles">
+                <div class="format-tile"><b>LeRobot</b><span>Hugging Face</span></div>
+                <div class="format-tile"><b>RLDS</b><span>TFDS · Open X</span></div>
+                <div class="format-tile"><b>MCAP</b><span>Rerun · ROS</span></div>
+                <div class="format-tile"><b>HDF5</b><span>Zarr · NumPy</span></div>
+            </div>
+        </div>
+
+        <!-- 06. FAQ (detail stays collapsed) -->
+        <div class="overview-block" id="faq">
+            <div class="overview-kicker">06 · FAQ techniczne</div>
+            <h2 class="overview-heading">Pytania inżynierów.</h2>
+            <div class="geo-faq-list">
+                <details class="geo-faq-item">
+                    <summary>Dlaczego polityki uczone na danych z laboratorium osiągają plateau?</summary>
+                    <div class="geo-faq-answer">Badania nad skalowaniem (<a href="https://arxiv.org/abs/2410.18647" target="_blank" rel="noopener">arXiv:2410.18647</a>) pokazują, że polityki uczone przez naśladowanie osiągają plateau po około 50 demonstracjach w jednym układzie scena–obiekt, a generalizacja rośnie wraz z liczbą różnych rzeczywistych środowisk i obiektów. Działające miejsca pracy w naturalny sposób wnoszą różnorodność oświetlenia, nieporządku, zużycia i tarcia.</div>
+                </details>
+                <details class="geo-faq-item">
+                    <summary>Dlaczego kamery nadgarstkowe, dłonie 3D i czujniki dotyku?</summary>
+                    <div class="geo-faq-answer">Wideo z kamery nagłownej gubi punkt kontaktu z powodu samoprzesłonięcia i nie pozwala odtworzyć siły. Badania nad transferem (<a href="https://arxiv.org/abs/2512.22414" target="_blank" rel="noopener">arXiv:2512.22414</a>) pokazują, że widok z nadgarstka w połączeniu ze śledzeniem dłoni 3D wyraźnie poprawia transfer z człowieka na robota; zadania z intensywnym kontaktem wymagają strumieni dotykowych, siłowych lub sEMG (<a href="https://arxiv.org/abs/2506.01944" target="_blank" rel="noopener">arXiv:2506.01944</a>).</div>
+                </details>
+                <details class="geo-faq-item">
+                    <summary>Co sprawdza Edge QA?</summary>
+                    <div class="geo-faq-answer">Utracone klatki, dryf synchronizacji między strumieniami, kalibrację kamer, widoczność dłoni i narzędzi, rozmycie i oświetlenie, kompletność epizodów, kadrowanie pod kątem prywatności oraz osiągalność dla Twojego robota. Przed dostawą każdy epizod otrzymuje status RELEASE, HOLD lub REJECT; godziny nagrane, przekazane i zaakceptowane ewidencjonujemy osobno.</div>
+                </details>
+                <details class="geo-faq-item">
+                    <summary>Po co zachowywać błędy i korekty?</summary>
+                    <div class="geo-faq-answer">Polityki trenowane wyłącznie na idealnych demonstracjach nigdy nie widziały złego stanu, więc nie radzą sobie z zaczepieniem, poślizgiem czy źle ułożoną częścią. Zachowujemy naturalne błędy i korekty wykonywane przez ludzi (nigdy nie inscenizujemy niebezpiecznych) i oznaczamy je jako zdarzenia do RL i uczenia korekt.</div>
+                </details>
+                <details class="geo-faq-item">
+                    <summary>Czy fabrykujecie akcje robota na podstawie wideo?</summary>
+                    <div class="geo-faq-answer">Nie. Strumienie obserwacji człowieka i zmierzone dane z czujników są przechowywane w oddzielnych, typowanych kanałach. Nic nie jest po cichu przekształcane (retargeting) w komendy przegubów robota.</div>
+                </details>
+            </div>
+        </div>
+
+        <!-- CTA -->
+        <div class="overview-block big-cta">
+            <h2 class="overview-heading">Zaplanuj pilotaż.</h2>
+            <div class="center-cta">
+                <a href="/pl#contact" class="pill-btn primary">Zaplanuj pilotaż</a>
+                <a href="/pl/partners" class="pill-btn ghost">Obiekty partnerskie</a>
+            </div>
+            <div class="section-links-row" style="justify-content:center"><a href="/compare" class="section-more-link">Porównanie</a><a href="/domains" class="section-more-link">Branże</a><a href="/formats" class="section-more-link">Formaty</a><a href="/privacy" class="section-more-link">Prywatność i RODO</a></div>
+        </div>
+
+    </div>
+</main>
+
+<footer class="site-footer">
+    <div class="footer-content">
+        <div class="footer-legal">
+            <a href="/pl">Przegląd</a>
+            <span class="footer-dot">·</span>
+            <a href="/pl/methodology">Specyfikacja</a>
+            <span class="footer-dot">·</span>
+            <a href="/pl/partners">Partnerzy</a>
+            <span class="footer-dot">·</span>
+            <a href="/careers">Kariera</a>
+            <span class="footer-dot">·</span>
+            <a href="mailto:gleb@sverkaus.com">gleb@sverkaus.com</a>
+            <span class="footer-dot">·</span>
+            <a href="mailto:main@sverkaus.com">main@sverkaus.com</a>
+        </div>
+        <div class="footer-specs-row">
+            <a href="/compare">Porównanie</a>
+            <span class="footer-dot">·</span>
+            <a href="/domains">Branże</a>
+            <span class="footer-dot">·</span>
+            <a href="/formats">Formaty</a>
+            <span class="footer-dot">·</span>
+            <a href="/privacy">Prywatność i RODO</a>
+            <span class="footer-dot">·</span>
+            <a href="/methodology" hreflang="en" lang="en">EN</a>
+            <span class="footer-dot">·</span>
+            <a href="/de/methodology" hreflang="de" lang="de">DE</a>
+            <span class="footer-dot">·</span>
+            <a href="/uk/methodology" hreflang="uk" lang="uk">UA</a>
+            <span class="footer-dot">·</span>
+            <a href="/zh/methodology" hreflang="zh" lang="zh">中文</a>
+            <span class="footer-dot">·</span>
+            <a href="/ko/methodology" hreflang="ko" lang="ko">한국어</a>
+            <span class="footer-dot">·</span>
+            <a href="/llms.txt">llms.txt</a>
+        </div>
+        <p class="footer-trading-note">Sverkaus Physical AI Data Lab</p>
+    </div>
+</footer>
+<script>window.SVK_I18N = {"object": "przedmiot", "wrist cam": "kamera na ręce", "Close": "Zamknij", "Details": "Szczegóły", "Please fill in all fields.": "Wypełnij wszystkie pola.", "Please enter a valid email.": "Podaj prawidłowy adres e-mail.", "Sending…": "Wysyłanie…", "Sent. We’ll get back to you shortly.": "Wysłano. Wkrótce się odezwiemy.", "Couldn’t send — please": "Nie udało się wysłać —", "Network error — please": "Błąd sieci —", "email us": "napisz do nas", "Diagnose": "Diagnoza", "Identify": "Identyfikacja", "Collect": "Zbieranie", "Validate": "Walidacja", "Evaluate": "Ewaluacja", "Iterate": "Iteracja", "Data Engine": "Silnik danych", "BATCH AFTER BATCH": "PARTIA ZA PARTIĄ"};</script>
+<script src="/assets/v3/v3.js?v=7"></script>
+</body>
+</html>

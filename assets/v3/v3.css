@@ -251,3 +251,36 @@ html.on-dark-star .logo-dock-carrier .star-eye-wink { stroke: #fff; }
 
 .center-cta { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
 .big-cta { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px; padding: 24px 0 8px; }
+
+/* =========================================================
+   Localized pages: script-specific fallbacks behind the brand fonts.
+   Latin glyphs keep Outfit / Plus Jakarta / JetBrains Mono.
+   ========================================================= */
+html[lang="uk"] {
+    --font-display: 'Outfit', 'Montserrat', sans-serif;
+    --font-body: 'Plus Jakarta Sans', 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+html[lang="zh"] {
+    --font-display: 'Outfit', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    --font-body: 'Plus Jakarta Sans', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    --font-mono: 'JetBrains Mono', 'Noto Sans SC', monospace;
+}
+html[lang="ko"] {
+    --font-display: 'Outfit', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+    --font-body: 'Plus Jakarta Sans', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+    --font-mono: 'JetBrains Mono', 'Noto Sans KR', monospace;
+}
+/* CJK headlines break at punctuation/spaces, not mid-word; break anywhere only if it would overflow */
+html[lang="ko"] :is(h1, h2, h3), html[lang="zh"] :is(h1, h2, h3) { word-break: keep-all; overflow-wrap: anywhere; }
+html[lang="zh"] .hero-headline, html[lang="ko"] .hero-headline,
+html[lang="zh"] .overview-heading, html[lang="ko"] .overview-heading { letter-spacing: -0.01em; }
+html[lang="de"] h1, html[lang="de"] h2, html[lang="de"] h3,
+html[lang="pl"] h1, html[lang="pl"] h2, html[lang="pl"] h3,
+html[lang="uk"] h1, html[lang="uk"] h2, html[lang="uk"] h3 { overflow-wrap: break-word; hyphens: manual; }
+/* site.css hard-codes the brand fonts on a few components: route them through the variables */
+html[lang]:not([lang="en"]) :is(.pill-btn, .pilot-step-title, .vacancy-title, .partner-submit-btn) { font-family: var(--font-display); }
+html[lang]:not([lang="en"]) :is(.vacancy-eyebrow, .toggle-icon, .intent-pill) { font-family: var(--font-mono); }
+html[lang]:not([lang="en"]) :is(.hero-headline, .overview-heading, .page-hero h1) { text-wrap: balance; }
+/* longer translated labels: compare-card header wraps instead of overflowing */
+.v2-compare-head { flex-wrap: wrap; row-gap: 8px; }
+.v2-compare-card { min-width: 0; }

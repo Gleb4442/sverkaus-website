@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="uk" data-static-lang="uk">
+<html lang="uk">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
-    <meta name="description" content="Sverkaus Physical AI Дата-лабораторія: операційний інтегратор збору фізичних даних для робототехніки на живих змінах в Україні, Німеччині та Польщі — накистьові камери, 3D-кінематика кистей, UMI, MoCap-рукавиці та Edge QA.">
+    <meta name="description" content="Дані для навчання роботів із реальних робочих змін: камери на зап’ясті й голові, 3D-трекінг рук, тактильні рукавиці, промахи, Edge QA, LeRobot/RLDS/MCAP/HDF5.">
     <link rel="canonical" href="https://sverkaus.com/uk">
     <link rel="alternate" hreflang="en" href="https://sverkaus.com/">
     <link rel="alternate" hreflang="de" href="https://sverkaus.com/de">
@@ -18,266 +18,424 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://sverkaus.com/uk">
     <meta property="og:locale" content="uk_UA">
-    <meta property="og:title" content="Sverkaus — Physical AI Дата-лабораторія (Українська)">
-    <meta property="og:description" content="Бойові фізичні дані з реальних робочих змін: накистьові камери, 3D кисті, UMI, MoCap-рукавиці, реальні збої/відновлення та Edge QA.">
+    <meta property="og:title" content="Sverkaus — лабораторія даних для Physical AI">
+    <meta property="og:description" content="Дані з реальної роботи, готові для роботів. Ракурс із зап’ястя, 3D-трекінг рук, реальні виправлення помилок — перевірено QA, у вашому форматі.">
     <meta property="og:image" content="https://sverkaus.com/assets/og-sverkaus.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
-    <title>Sverkaus — Physical AI Дата-лабораторія (Українська)</title>
+    <meta name="twitter:title" content="Sverkaus — лабораторія даних для Physical AI">
+    <meta name="twitter:description" content="Дані для навчання роботів із реальних робочих змін: камери на зап’ясті й голові, 3D-трекінг рук, тактильні рукавиці, промахи, Edge QA, LeRobot/RLDS/MCAP/HDF5.">
+    <meta name="twitter:image" content="https://sverkaus.com/assets/og-sverkaus.png">
+    <title>Sverkaus — лабораторія даних для Physical AI</title>
     <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      "@context": "https://schema.org",
-      "@graph": [
+      "@type": "WebPage",
+      "@id": "https://sverkaus.com/uk#webpage",
+      "url": "https://sverkaus.com/uk",
+      "name": "Sverkaus — Physical AI Дата-лабораторія (Українська)",
+      "inLanguage": "uk",
+      "isPartOf": {
+        "@id": "https://sverkaus.com/#website"
+      },
+      "about": {
+        "@id": "https://sverkaus.com/#organization"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://sverkaus.com/uk#service",
+      "name": "Збір Physical AI даних за специфікацією",
+      "provider": {
+        "@id": "https://sverkaus.com/#organization"
+      },
+      "inLanguage": "uk",
+      "areaServed": [
         {
-          "@type": "WebPage",
-          "@id": "https://sverkaus.com/uk#webpage",
-          "url": "https://sverkaus.com/uk",
-          "name": "Sverkaus — Physical AI Дата-лабораторія (Українська)",
-          "inLanguage": "uk",
-          "isPartOf": { "@id": "https://sverkaus.com/#website" },
-          "about": { "@id": "https://sverkaus.com/#organization" }
+          "@type": "Country",
+          "name": "Ukraine"
         },
         {
-          "@type": "Service",
-          "@id": "https://sverkaus.com/uk#service",
-          "name": "Збір Physical AI даних за специфікацією",
-          "provider": { "@id": "https://sverkaus.com/#organization" },
-          "inLanguage": "uk",
-          "areaServed": [
-            { "@type": "Country", "name": "Ukraine" },
-            { "@type": "Country", "name": "Germany" },
-            { "@type": "Country", "name": "Poland" }
-          ],
-          "description": "Операційна інтеграція мультисенсорного збору даних для робототехніки на активних робочих місцях (пральні, майстерні, комерційні кухні, склади): синхронні накистьові камери, 3D-трекінг кистей, UMI-ріги, MoCap-рукавиці, опційний LWIR-термошар, Edge QA та експорт у LeRobot, RLDS, MCAP/Rerun, HDF5/Zarr."
+          "@type": "Country",
+          "name": "Germany"
         },
         {
-          "@type": "FAQPage",
-          "@id": "https://sverkaus.com/uk#faq",
-          "inLanguage": "uk",
-          "mainEntity": [
-            {
-              "@type": "Question",
-              "name": "Чим займається Sverkaus Physical AI Data Lab?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Sverkaus — операційний та інженерний інтегратор виробництва даних для робототехніки. Замість продажу звичайного краудсорсингового POV-відео ми вбудовуємо відкалібрований збір (накистьові + базові камери, 3D-кінематика кистей, UMI, MoCap-рукавиці, опційний LWIR) у живі робочі зміни реальних підприємств з контролем Edge QA та збереженням реальних помилок і відновлень."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Де базується Sverkaus і як організований збір в Україні та ЄС?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Основна інженерія, система Edge QA та швидкі локальні пілоти працюють в Україні. Проєктний збір у Німеччині, Польщі та інших регіонах організовується під конкретні дозволи майданчиків, NDA та локальні вимоги приватності (включно з GDPR)."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Які формати датасетів підтримує Sverkaus?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Ми експортуємо готові до навчання партії у форматах LeRobot, RLDS, MCAP / Rerun, HDF5 / Zarr та кастомних Parquet + MP4 схемах, суворо відокремлюючи відеоспостереження від виміряної кінематики та додаючи маніфест походження і калібрування."
-              }
-            }
-          ]
+          "@type": "Country",
+          "name": "Poland"
+        }
+      ],
+      "description": "Операційна інтеграція мультисенсорного збору даних для робототехніки на активних робочих місцях (пральні, майстерні, комерційні кухні, склади): синхронні накистьові камери, 3D-трекінг кистей, UMI-ріги, MoCap-рукавиці, опційний LWIR-термошар, Edge QA та експорт у LeRobot, RLDS, MCAP/Rerun, HDF5/Zarr."
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sverkaus.com/uk#faq",
+      "inLanguage": "uk",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Чим займається Sverkaus Physical AI Data Lab?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sverkaus — операційний та інженерний інтегратор виробництва даних для робототехніки. Замість продажу звичайного краудсорсингового POV-відео ми вбудовуємо відкалібрований збір (накистьові + базові камери, 3D-кінематика кистей, UMI, MoCap-рукавиці, опційний LWIR) у живі робочі зміни реальних підприємств з контролем Edge QA та збереженням реальних помилок і відновлень."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Де базується Sverkaus і як організований збір в Україні та ЄС?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Основна інженерія, система Edge QA та швидкі локальні пілоти працюють в Україні. Проєктний збір у Німеччині, Польщі та інших регіонах організовується під конкретні дозволи майданчиків, NDA та локальні вимоги приватності (включно з GDPR)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Які формати датасетів підтримує Sverkaus?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ми експортуємо готові до навчання партії у форматах LeRobot, RLDS, MCAP / Rerun, HDF5 / Zarr та кастомних Parquet + MP4 схемах, суворо відокремлюючи відеоспостереження від виміряної кінематики та додаючи маніфест походження і калібрування."
+          }
         }
       ]
     }
+  ]
+}
     </script>
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <script>document.documentElement.classList.add('intro-done');</script>
-    <link rel="stylesheet" href="/assets/css/site.css?v=20261128b">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        if (sessionStorage.getItem('sverkaus-intro-done')) {
+            document.documentElement.classList.add('intro-done');
+        }
+    </script>
+    <link rel="stylesheet" href="/assets/css/site.css?v=20261128c">
+    <link rel="stylesheet" href="/assets/v3/v3.css?v=7">
 </head>
 <body>
 
-    <header class="site-header">
-        <div class="header-left">
-            <a href="/uk" class="brand-link" id="brand-link"><span class="brand-text" id="brand-text">SVERKAUS</span></a>
-            <span class="header-star-slot" id="header-logo-slot" aria-hidden="true"></span>
-        </div>
+<!-- Liquid-glass refraction filter (Chromium); map is generated to the pill's size -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="lg-refract" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="0.35" result="soft"/>
+        <feImage id="lg-map" x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="map"/>
+        <feDisplacementMap in="soft" in2="map" scale="100" xChannelSelector="R" yChannelSelector="G" result="dR"/>
+        <feColorMatrix in="dR" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="cR"/>
+        <feDisplacementMap in="soft" in2="map" scale="97" xChannelSelector="R" yChannelSelector="G" result="dG"/>
+        <feColorMatrix in="dG" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="cG"/>
+        <feDisplacementMap in="soft" in2="map" scale="94" xChannelSelector="R" yChannelSelector="G" result="dB"/>
+        <feColorMatrix in="dB" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="cB"/>
+        <feBlend in="cR" in2="cG" mode="screen" result="rg"/>
+        <feBlend in="rg" in2="cB" mode="screen"/>
+    </filter>
+</svg>
 
-        <nav class="nav-tabs" aria-label="Головна навігація">
-            <a href="/uk" class="nav-tab active" data-tab="overview" id="tab-overview"><span class="tab-label">Огляд</span></a>
-            <a href="/methodology" class="nav-tab" data-tab="specs" id="tab-specs"><span class="tab-label">Спеки</span></a>
-            <a href="/uk/partners" class="nav-tab" data-tab="partners" id="tab-partners"><span class="tab-label">Партнери</span></a>
-            <a href="/careers" class="nav-tab" data-tab="careers" id="tab-careers"><span class="tab-label">Кар'єра</span></a>
-            <span class="nav-tab-indicator" id="nav-tab-indicator" aria-hidden="true"></span>
+<header class="hdr" id="hdr">
+    <div class="bar" id="bar">
+        <span class="glass" aria-hidden="true"></span>
+        <a href="/uk" class="brand" aria-label="Sverkaus — на головну">
+            <span class="brand-slot" id="brand-slot" aria-hidden="true"></span>
+            <span class="brand-word">Sverkaus</span>
+        </a>
+        <nav class="nav" aria-label="Головна навігація">
+            <a href="/uk" aria-current="page">Огляд</a>
+            <a href="/uk/methodology">Специфікації</a>
+            <a href="/uk/partners">Партнери</a>
+            <a href="/careers">Кар’єра</a>
         </nav>
-
-        <div class="header-right">
-            <div class="custom-select" id="custom-lang-select">
-                <button class="select-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Вибрати мову" id="lang-select-trigger">
-                    <span class="selected-text" id="lang-selected-text">UA</span>
-                </button>
-                <ul class="select-options" role="listbox" aria-label="Опції мови" id="lang-select-options">
-                    <li class="select-option" data-value="en" data-short="EN" role="option" tabindex="0">English</li>
-                    <li class="select-option selected" data-value="uk" data-short="UA" role="option" tabindex="0" aria-selected="true">Українська</li>
-                    <li class="select-option" data-value="zh" data-short="中文" role="option" tabindex="0">中文</li>
-                    <li class="select-option" data-value="hi" data-short="हिन्दी" role="option" tabindex="0">हिन्दी</li>
-                    <li class="select-option" data-value="ko" data-short="한국어" role="option" tabindex="0">한국어</li>
-                    <li class="select-option" data-value="de" data-short="DE" role="option" tabindex="0">Deutsch</li>
-                    <li class="select-option" data-value="pl" data-short="PL" role="option" tabindex="0">Polski</li>
-                </ul>
-            </div>
+        <div class="hdr-cta">
+            <a href="#contact" class="pill-btn primary">Обговорити пілот</a>
+            <button class="menu-btn" id="menu-btn" aria-label="Меню" aria-expanded="false" aria-controls="mnav"><span></span></button>
         </div>
-    </header>
+    </div>
+    <nav class="mnav" id="mnav" aria-label="Мобільна навігація">
+        <a href="/uk">Огляд</a>
+        <a href="/uk/methodology">Специфікації</a>
+        <a href="/uk/partners">Партнери</a>
+        <a href="/careers">Кар’єра</a>
+    </nav>
+</header>
 
-    <div class="logo-icon-container logo-dock-carrier" id="logo-dock-carrier" role="button" tabindex="0" aria-label="На головну Sverkaus" title="Sverkaus">
-        <svg class="logo-icon" id="star-svg" viewBox="-180 -180 560 560" shape-rendering="geometricPrecision">
-            <g class="star-root">
-                <g class="star-body">
-                    <polygon points="100.0,-10.0 124.9,39.9 177.8,22.2 160.1,75.1 210.0,100.0 160.1,124.9 177.8,177.8 124.9,160.1 100.0,210.0 75.1,160.1 22.2,177.8 39.9,124.9 -10.0,100.0 39.9,75.1 22.2,22.2 75.1,39.9" fill="none" stroke="#0f172a" stroke-width="15" stroke-linejoin="miter" stroke-miterlimit="10" />
-                </g>
-                <g class="star-eyes">
-                    <ellipse class="star-eye star-eye-left" cx="85" cy="100" rx="13" ry="21" fill="#0f172a" />
-                    <g class="star-eye-right-group">
-                        <ellipse class="star-eye star-eye-right" cx="115" cy="100" rx="13" ry="21" fill="#0f172a" />
-                        <path class="star-eye-wink" d="M 106 104 Q 115 90 124 104" fill="none" stroke="#0f172a" stroke-width="7" stroke-linecap="round" />
-                    </g>
+<!-- Scroll-linked mascot: flies from the hero into the glass pill -->
+<div class="logo-icon-container logo-dock-carrier animating" id="logo-dock-carrier" role="button" tabindex="0" aria-label="Маскот Sverkaus — натисніть, щоб повторити анімацію або повернутися нагору" title="Sverkaus">
+    <svg class="logo-icon" viewBox="-180 -180 560 560" shape-rendering="geometricPrecision">
+        <g class="star-root">
+            <g class="star-body">
+                <polygon points="100.0,-10.0 124.9,39.9 177.8,22.2 160.1,75.1 210.0,100.0 160.1,124.9 177.8,177.8 124.9,160.1 100.0,210.0 75.1,160.1 22.2,177.8 39.9,124.9 -10.0,100.0 39.9,75.1 22.2,22.2 75.1,39.9" fill="none" stroke="#0f172a" stroke-width="15" stroke-linejoin="miter" stroke-miterlimit="10" />
+            </g>
+            <g class="star-eyes">
+                <ellipse class="star-eye star-eye-left" cx="85" cy="100" rx="13" ry="21" fill="#0f172a" />
+                <g class="star-eye-right-group">
+                    <ellipse class="star-eye star-eye-right" cx="115" cy="100" rx="13" ry="21" fill="#0f172a" />
+                    <path class="star-eye-wink" d="M 106 104 Q 115 90 124 104" fill="none" stroke="#0f172a" stroke-width="7" stroke-linecap="round" />
                 </g>
             </g>
-        </svg>
-    </div>
+        </g>
+    </svg>
+</div>
 
-    <main class="main-wrapper">
-        <article class="spec-section">
-            <div class="spec-inner">
-                <header class="spec-header">
-                    <div class="overview-kicker">Sverkaus · Physical AI Дата-лабораторія · Українська</div>
-                    <h1 class="spec-h1">Бойові дані для робототехніки. Живі виробництва.</h1>
-                    <p class="spec-lead">Sverkaus — операційний та інженерний інтегратор збору даних Physical AI за специфікацією. Ми вбудовуємо синхронні накистьові камери, 3D-трекінг кистей, портативні UMI-ріги, MoCap-рукавиці та Edge QA у реальні робочі зміни пралень, майстерень, комерційних кухонь і складів.</p>
-                    <div class="hero-cta-pills">
-                        <a href="#contact" class="pill-btn primary">Обговорити пілот</a>
-                        <a href="/uk/partners" class="pill-btn ghost">Для бізнесу (Партнерам)</a>
-                    </div>
-                </header>
+<main class="main-wrapper">
+    <section class="hero-section">
+        <div class="hero-scene" id="hero-scene">
+        <div class="hero-fold">
+            <div class="center-content">
+                <div class="logo-hero-slot" id="logo-hero-slot" aria-hidden="true"></div>
+                <p class="lab-name">Лабораторія даних для Physical AI</p>
+                <h1 class="hero-headline">Реальна робота. Дані, готові для роботів.</h1>
+                <p class="hero-sub">Збір даних за специфікацією на реальних робочих місцях.</p>
+                <div class="hero-cta-pills">
+                    <a href="#contact" class="pill-btn primary">Обговорити пілот</a>
+                    <a href="#capture-stack" class="pill-btn ghost">Що ви отримуєте</a>
+                </div>
+            </div>
+            <div class="bottom-projects">
+                <div class="tagline">Ракурс із зап’ястя · 3D-трекінг рук · реальні виправлення помилок</div>
+            </div>
+        </div>
+        </div>
 
-                <aside class="answer-box" aria-label="Коротке резюме">
-                    <span class="answer-box-label">Коротке резюме</span>
-                    <p><strong>Операційна база в Україні:</strong> інженерія, Edge QA та швидкі пілоти виконуються з України, а проєктний збір у <strong>Німеччині, Польщі</strong> та інших країнах організовується за запитом з дотриманням NDA та GDPR. Готові партії експортуються у <code>LeRobot</code>, <code>RLDS</code>, <code>MCAP / Rerun</code> та <code>HDF5 / Zarr</code>.</p>
-                </aside>
+        <div class="overview-details">
 
-                <section class="overview-block">
-                    <div class="overview-kicker">01 · Перевага інтегратора</div>
-                    <h2 class="overview-heading">Стенди виходять на плато. Живі зміни переносяться.</h2>
-                    <div class="metric-sheet">
-                        <div class="metric-cell">
-                            <div class="metric-stat">~2× Перенос</div>
-                            <div class="metric-title">Накистьові + 3D кисті</div>
-                            <p class="metric-body">Синхронні wrist-камери й 3D-кінематика пальців замість звичайного POV.</p>
+            <!-- 01. Why Sverkaus -->
+            <div class="overview-block" id="edge">
+                <div class="overview-kicker">01 · Чому Sverkaus</div>
+                <h2 class="overview-heading">Звичайне відео впирається в стелю. Робочі зміни вчать роботів.</h2>
+                <div class="v2-compare-grid">
+                    <div class="v2-compare-card muted">
+                        <div class="v2-compare-head">
+                            <span class="v2-compare-label">Типові постачальники POV- і студійних даних</span>
+                            <span class="v2-compare-badge">Слабке перенесення</span>
                         </div>
-                        <div class="metric-cell">
-                            <div class="metric-stat">30+ Майданчиків</div>
-                            <div class="metric-title">Широта локацій</div>
-                            <p class="metric-body">Реальні робочі місця долають плато ~50 повторів на одному стенді.</p>
-                        </div>
-                        <div class="metric-cell">
-                            <div class="metric-stat">&gt;3× Телеоп</div>
-                            <div class="metric-title">UMI + Edge QA</div>
-                            <p class="metric-body">Портативний збір без робота з перевіркою кінематичної досяжності.</p>
-                        </div>
-                        <div class="metric-cell">
-                            <div class="metric-stat">2× Менше збоїв</div>
-                            <div class="metric-title">Помилки збережено</div>
-                            <p class="metric-body">Реальні зриви, корекції оператора та subgoal-кадри для RL і world models.</p>
-                        </div>
+                        <ul class="v2-compare-list">
+                            <li><span class="v2-ico bad">✕</span><span>Лише камера на голові. Без ракурсу із зап’ястя, без 3D-трекінгу рук.</span></li>
+                            <li><span class="v2-ico bad">✕</span><span>Нескінченні повтори на одному стерильному стенді.</span></li>
+                            <li><span class="v2-ico bad">✕</span><span>Постановочні ідеальні дублі. Жодних виправлень помилок.</span></li>
+                            <li><span class="v2-ico bad">✕</span><span>Неперевірені дані. Проблеми спливають уже після передачі.</span></li>
+                        </ul>
                     </div>
-                    <div class="section-links-row">
-                        <a href="/methodology" class="section-more-link">Методологія та Edge QA (EN) →</a>
-                        <a href="/compare" class="section-more-link">Порівняння підходів →</a>
-                        <a href="/formats" class="section-more-link">Формати LeRobot / RLDS / MCAP →</a>
+                    <div class="v2-compare-card winner">
+                        <div class="v2-compare-head">
+                            <span class="v2-compare-label">Sverkaus</span>
+                            <span class="v2-compare-badge">Вбудовані в реальну роботу</span>
+                        </div>
+                        <ul class="v2-compare-list">
+                            <li><span class="v2-ico good">✓</span><span><strong>Зап’ястя + 3D-трекінг рук</strong> — ракурси, на яких навчаються політики.</span></li>
+                            <li><span class="v2-ico good">✓</span><span><strong>Реальні робочі місця</strong> — різноманіття без жодних постановок.</span></li>
+                            <li><span class="v2-ico good">✓</span><span><strong>Промахи й виправлення зберігаємо</strong> — те, що потрібно для RL.</span></li>
+                            <li><span class="v2-ico good">✓</span><span><strong>Edge QA на місці</strong> — перевірено ще до передачі.</span></li>
+                        </ul>
                     </div>
-                </section>
+                </div>
+            </div>
 
-                <section class="overview-block" id="faq">
-                    <div class="overview-kicker">02 · Часті питання</div>
-                    <h2 class="overview-heading">Відповіді для ML-команд та інженерів.</h2>
-                    <div class="geo-faq-list">
-                        <details class="geo-faq-item" open>
-                            <summary>Чим займається Sverkaus Physical AI Data Lab?</summary>
-                            <div class="geo-faq-answer">Sverkaus — операційний та інженерний інтегратор виробництва даних для робототехніки. Замість продажу звичайного краудсорсингового POV-відео ми вбудовуємо відкалібрований збір (накистьові + базові камери, 3D-кінематика кистей, UMI, MoCap-рукавиці, опційний LWIR) у живі робочі зміни реальних підприємств з контролем Edge QA та збереженням реальних помилок і відновлень.</div>
-                        </details>
-                        <details class="geo-faq-item">
-                            <summary>Де базується Sverkaus і як організований збір в Україні та ЄС?</summary>
-                            <div class="geo-faq-answer">Основна інженерія, система Edge QA та швидкі локальні пілоти працюють в Україні. Проєктний збір у Німеччині, Польщі та інших регіонах організовується під конкретні дозволи майданчиків, NDA та локальні вимоги приватності (включно з GDPR).</div>
-                        </details>
-                        <details class="geo-faq-item">
-                            <summary>Які формати датасетів підтримує Sverkaus?</summary>
-                            <div class="geo-faq-answer">Ми експортуємо готові до навчання партії у форматах <strong>LeRobot</strong>, <strong>RLDS</strong>, <strong>MCAP / Rerun</strong>, <strong>HDF5 / Zarr</strong> та кастомних Parquet + MP4 схемах, суворо відокремлюючи відеоспостереження від виміряної кінематики та додаючи маніфест походження і калібрування. Деталі на <a href="/formats">Formats &amp; Provenance</a>.</div>
-                        </details>
+            <!-- 02. What You Get -->
+            <div class="overview-block" id="capture-stack">
+                <div class="overview-kicker">02 · Що ви отримуєте</div>
+                <h2 class="overview-heading">Налаштовано під вашого робота.</h2>
+                <div class="v2-trio-grid">
+                    <div class="v2-trio-card">
+                        <div class="v2-trio-photo art">
+                            <svg id="hero-hand" viewBox="0 0 560 350" preserveAspectRatio="xMidYMid meet" aria-label="Ілюстрація: рука щипковим хватом бере предмет, камера на зап’ясті відстежує рух"></svg>
+                        </div>
+                        <div class="v2-trio-body">
+                            <div class="v2-trio-step">01 · Портативний збір</div>
+                            <div class="v2-trio-title">Камери на зап’ясті й голові</div>
+                            <p class="v2-trio-desc">Синхронні ракурси з реальних робочих змін — або UMI-грипери під вашого робота.</p>
+                        </div>
                     </div>
-                </section>
+                    <div class="v2-trio-card">
+                        <div class="v2-trio-photo art">
+                            <svg data-hand="laundry" viewBox="0 0 560 350" preserveAspectRatio="xMidYMid meet" aria-label="Ілюстрація: дві відстежувані руки розгладжують тканину"></svg>
+                        </div>
+                        <div class="v2-trio-body">
+                            <div class="v2-trio-step">02 · Руки й обладнання</div>
+                            <div class="v2-trio-title">3D-трекінг рук, рукавиці та ваше обладнання</div>
+                            <p class="v2-trio-desc">Трекінг пальців, тактильні рукавиці або ваше власне обладнання на місці.</p>
+                        </div>
+                    </div>
+                    <div class="v2-trio-card deliverable">
+                        <div>
+                            <div class="v2-trio-step">03 · Готово до навчання</div>
+                            <div class="v2-trio-title">Edge QA → ваш формат</div>
+                            <ul class="v2-deliv-checks">
+                                <li><span>✓</span><em style="font-style:normal;">Синхронно: голова, зап’ястя, поза рук</em></li>
+                                <li><span>✓</span><em style="font-style:normal;">Промахи й виправлення розмічено</em></li>
+                                <li><span>✓</span><em style="font-style:normal;">Оклюзії та досяжність перевірено</em></li>
+                                <li><span>✓</span><em style="font-style:normal;">Письмова згода й походження даних</em></li>
+                            </ul>
+                        </div>
+                        <div class="v2-deliv-formats">
+                            <span class="v2-deliv-fmt-kicker">Схеми експорту</span>
+                            <span class="v2-deliv-fmt-list">LeRobot · RLDS · MCAP / Rerun · HDF5</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
-                <section class="overview-block" id="contact">
-                    <div class="overview-kicker">03 · Контакт</div>
-                    <h2 class="overview-heading">Обговорити пілот.</h2>
-                    <form id="partner-form" class="partner-panel" novalidate>
-                        <input type="hidden" id="partner-intent" name="intent" value="Scope a Pilot (UK)">
-                        <div class="partner-fields-row">
-                            <div class="partner-group">
-                                <label class="partner-label" for="partner-name">Ім'я та команда</label>
-                                <input class="partner-input" id="partner-name" name="name" type="text" maxlength="160" placeholder="Ваше ім'я та команда робототехніки" required>
-                            </div>
-                            <div class="partner-group">
-                                <label class="partner-label" for="partner-email">Робочий Email</label>
-                                <input class="partner-input" id="partner-email" name="email" type="email" maxlength="160" placeholder="you@company.com" required>
-                            </div>
+            <!-- 03. Live Workplaces -->
+            <div class="overview-block" id="domains">
+                <div class="overview-kicker">03 · Реальні робочі місця</div>
+                <h2 class="overview-heading">Реальна робота. Жодних постановок.</h2>
+                <div class="workplace-showcase" id="workplace-showcase">
+                    <div class="showcase-list" role="tablist" aria-label="Робочі місця">
+                        <button type="button" class="showcase-item active" role="tab" aria-selected="true" data-art="laundry" data-tag="РОБОЧА ЗМІНА · ДЕФОРМІВНІ ОБ’ЄКТИ · ДВОРУЧНА РОБОТА">
+                            <span class="showcase-num">01</span>
+                            <span class="showcase-text"><span class="showcase-title">Пральні й текстиль</span><span class="showcase-desc">Одяг, білизна, гнучке пакування.</span></span>
+                        </button>
+                        <button type="button" class="showcase-item" role="tab" aria-selected="false" data-art="workshop" data-tag="РОБОЧА ЗМІНА · СКЛАДАННЯ · ТОЧНИЙ ЩИПКОВИЙ ХВАТ">
+                            <span class="showcase-num">02</span>
+                            <span class="showcase-text"><span class="showcase-title">Майстерні й інструмент</span><span class="showcase-desc">Роз’єми, кабелі, верстаки.</span></span>
+                        </button>
+                        <button type="button" class="showcase-item" role="tab" aria-selected="false" data-art="kitchen" data-tag="РОБОЧА ЗМІНА · ПРОФЕСІЙНА КУХНЯ · ОХОПЛЮВАЛЬНИЙ ХВАТ">
+                            <span class="showcase-num">03</span>
+                            <span class="showcase-text"><span class="showcase-title">Професійні кухні</span><span class="showcase-desc">Наливання, заготовка, порціювання.</span></span>
+                        </button>
+                        <button type="button" class="showcase-item" role="tab" aria-selected="false" data-art="logistics" data-tag="РОБОЧА ЗМІНА · ВІДБІР І ПАКУВАННЯ · ДОСЯГАННЯ">
+                            <span class="showcase-num">04</span>
+                            <span class="showcase-text"><span class="showcase-title">Склади й пакування</span><span class="showcase-desc">Відбір, сортування, укладання в короби.</span></span>
+                        </button>
+                    </div>
+                    <div class="showcase-stage art">
+                        <div class="art-layer active" data-layer="laundry"><svg data-hand="laundry" viewBox="0 0 560 350" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg></div>
+                        <div class="art-layer" data-layer="workshop"><svg data-hand="workshop" viewBox="0 0 560 350" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg></div>
+                        <div class="art-layer" data-layer="kitchen"><svg data-hand="kitchen" viewBox="0 0 560 350" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg></div>
+                        <div class="art-layer" data-layer="logistics"><svg data-hand="logistics" viewBox="0 0 560 350" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg></div>
+                        <div class="showcase-meta-bar">
+                            <span class="console-dot"></span>
+                            <span id="showcase-tag">РОБОЧА ЗМІНА · ДЕФОРМІВНІ ОБ’ЄКТИ · ДВОРУЧНА РОБОТА</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 04. Pilot -->
+            <div class="overview-block pilot-dark-band" id="pilot">
+                <div class="overview-kicker">04 · Пілот</div>
+                <h2 class="overview-heading">Від специфікації до партії. Три кроки.</h2>
+                <div class="pilot-stepper dark">
+                    <div class="stepper-item">
+                        <div class="stepper-head"><span class="stepper-num">01</span><span class="stepper-line" aria-hidden="true"></span></div>
+                        <div class="stepper-title">Задача й обладнання</div>
+                        <p class="stepper-desc">Вузьке місце, сенсори, критерії QA.</p>
+                    </div>
+                    <div class="stepper-item">
+                        <div class="stepper-head"><span class="stepper-num">02</span><span class="stepper-line" aria-hidden="true"></span></div>
+                        <div class="stepper-title">Калібрувальний тест</div>
+                        <p class="stepper-desc">Кадрування, синхронізація, експорт.</p>
+                    </div>
+                    <div class="stepper-item">
+                        <div class="stepper-head"><span class="stepper-num">03</span><span class="stepper-line last" aria-hidden="true"></span></div>
+                        <div class="stepper-title">Партія з реального майданчика</div>
+                        <p class="stepper-desc">Edge QA, походження, ваш формат.</p>
+                    </div>
+                </div>
+                <div class="geo-ledger dark">
+                    <div class="geo-col">
+                        <span class="geo-kicker primary">Операційна база</span>
+                        <div class="geo-val">Україна</div>
+                        <div class="geo-sub">Інженерія, Edge QA та пілоти.</div>
+                    </div>
+                    <div class="geo-col">
+                        <span class="geo-kicker">Під проєкт</span>
+                        <div class="geo-val">Німеччина · Польща · за запитом</div>
+                        <div class="geo-sub">Залежно від дозволів майданчика та обладнання.</div>
+                    </div>
+                </div>
+                <p class="subtle-note dark-note">Письмова згода майданчика · Чіткі межі приватності · Оплата за прийняту годину.</p>
+            </div>
+
+            <!-- 05. Contact -->
+            <div class="overview-block contact-split" id="contact">
+                <div class="contact-left">
+                    <div class="overview-kicker">05 · Контакти</div>
+                    <h2 class="overview-heading">Обговорімо пілот.</h2>
+                    <div class="contact-links-col">
+                        <a href="mailto:gleb@sverkaus.com?subject=Pilot%20Requirements%20-%20Sverkaus" class="bold-link">gleb@sverkaus.com</a>
+                        <a href="mailto:main@sverkaus.com?subject=Sverkaus%20Data%20Production%20Inquiry" class="bold-link">main@sverkaus.com</a>
+                        <span class="subtle-note"><a href="/uk/partners" class="bold-link">Партнерство з майданчиками</a> · <a href="/careers" class="bold-link">Кар’єра</a></span>
+                    </div>
+                </div>
+
+                <form id="partner-form" class="partner-panel" novalidate>
+                    <div class="intent-pills" role="group" aria-label="Тема запиту">
+                        <button type="button" class="intent-pill active" data-intent="Scope a Pilot" aria-pressed="true">Обговорити пілот</button>
+                        <button type="button" class="intent-pill" data-intent="Wrist + 3D Hand Data" aria-pressed="false">Зап’ястя + 3D-трекінг рук</button>
+                        <button type="button" class="intent-pill" data-intent="UMI / MoCap / Custom Rig" aria-pressed="false">UMI / MoCap-обладнання</button>
+                    </div>
+                    <input type="hidden" id="partner-intent" name="intent" value="Scope a Pilot">
+                    <div class="partner-fields-row">
+                        <div class="partner-group">
+                            <label class="partner-label" for="partner-name">Ім’я та команда</label>
+                            <input class="partner-input" id="partner-name" name="name" type="text" maxlength="160" placeholder="Ваше ім’я та робототехнічна команда" required>
                         </div>
                         <div class="partner-group">
-                            <label class="partner-label" for="partner-message">Вузьке місце, сенсори та формат</label>
-                            <textarea class="partner-textarea" id="partner-message" name="message" maxlength="1500" placeholder="Цільова задача, морфологія робота, потрібні ракурси/сенсори та формат видачі..." required></textarea>
+                            <label class="partner-label" for="partner-email">Робочий email</label>
+                            <input class="partner-input" id="partner-email" name="email" type="email" maxlength="160" placeholder="you@company.com" required>
                         </div>
-                        <input class="partner-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-                        <div class="partner-submit-row">
-                            <button type="submit" class="partner-submit-btn" id="partner-submit-btn">Надіслати</button>
-                            <span class="partner-status" id="partner-status" aria-live="polite"></span>
-                        </div>
-                    </form>
-                </section>
+                    </div>
+                    <div class="partner-group">
+                        <label class="partner-label" for="partner-message">Вузьке місце, сенсори та формат</label>
+                        <textarea class="partner-textarea" id="partner-message" name="message" maxlength="1500" placeholder="Цільова задача, морфологія робота, потрібні ракурси/сенсори та формат передачі..." required></textarea>
+                    </div>
+                    <input class="partner-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+                    <div class="partner-submit-row">
+                        <button type="submit" class="partner-submit-btn" id="partner-submit-btn">Надіслати</button>
+                        <span class="partner-status" id="partner-status" aria-live="polite"></span>
+                    </div>
+                </form>
             </div>
-        </article>
-    </main>
 
-    <footer class="site-footer">
-        <div class="footer-content">
-            <div class="footer-legal">
-                <a href="/uk">Огляд</a>
-                <span class="footer-dot">·</span>
-                <a href="/methodology">Спеки</a>
-                <span class="footer-dot">·</span>
-                <a href="/uk/partners">Партнери</a>
-                <span class="footer-dot">·</span>
-                <a href="/careers">Кар'єра</a>
-                <span class="footer-dot">·</span>
-                <a href="mailto:gleb@sverkaus.com">gleb@sverkaus.com</a>
-            </div>
-            <div class="footer-specs-row">
-                <a href="/">EN</a>
-                <span class="footer-dot">·</span>
-                <a href="/de">DE</a>
-                <span class="footer-dot">·</span>
-                <a href="/pl">PL</a>
-                <span class="footer-dot">·</span>
-                <a href="/uk">UA</a>
-                <span class="footer-dot">·</span>
-                <a href="/privacy">Privacy &amp; GDPR</a>
-                <span class="footer-dot">·</span>
-                <a href="/zh">中文</a>
-                <span class="footer-dot">·</span>
-                <a href="/ko">한국어</a>
-                <span class="footer-dot">·</span>
-                <a href="/llms.txt">llms.txt</a>
-            </div>
-            <p class="footer-trading-note">Sverkaus Physical AI Data Lab</p>
         </div>
-    </footer>
+    </section>
+</main>
 
-    <script src="/assets/js/site.js?v=20261128a"></script>
+<footer class="site-footer">
+    <div class="footer-content">
+        <div class="footer-legal">
+            <a href="/uk">Огляд</a>
+            <span class="footer-dot">·</span>
+            <a href="/uk/methodology">Специфікації</a>
+            <span class="footer-dot">·</span>
+            <a href="/uk/partners">Партнери</a>
+            <span class="footer-dot">·</span>
+            <a href="/careers">Кар’єра</a>
+            <span class="footer-dot">·</span>
+            <a href="mailto:gleb@sverkaus.com">gleb@sverkaus.com</a>
+            <span class="footer-dot">·</span>
+            <a href="mailto:main@sverkaus.com">main@sverkaus.com</a>
+        </div>
+        <div class="footer-specs-row">
+            <a href="/compare">Порівняння</a>
+            <span class="footer-dot">·</span>
+            <a href="/domains">Галузі</a>
+            <span class="footer-dot">·</span>
+            <a href="/formats">Формати</a>
+            <span class="footer-dot">·</span>
+            <a href="/privacy">Приватність і GDPR</a>
+            <span class="footer-dot">·</span>
+            <a href="/" hreflang="en" lang="en">EN</a>
+            <span class="footer-dot">·</span>
+            <a href="/de" hreflang="de" lang="de">DE</a>
+            <span class="footer-dot">·</span>
+            <a href="/pl" hreflang="pl" lang="pl">PL</a>
+            <span class="footer-dot">·</span>
+            <a href="/zh" hreflang="zh" lang="zh">中文</a>
+            <span class="footer-dot">·</span>
+            <a href="/ko" hreflang="ko" lang="ko">한국어</a>
+            <span class="footer-dot">·</span>
+            <a href="/llms.txt">llms.txt</a>
+        </div>
+        <p class="footer-trading-note">Sverkaus Physical AI Data Lab</p>
+    </div>
+</footer>
+
+<script>window.SVK_I18N = {"object": "предмет", "wrist cam": "камера на зап’ясті", "Close": "Згорнути", "Details": "Детальніше", "Please fill in all fields.": "Будь ласка, заповніть усі поля.", "Please enter a valid email.": "Будь ласка, введіть коректний email.", "Sending…": "Надсилаємо…", "Sent. We’ll get back to you shortly.": "Надіслано. Ми скоро з вами зв’яжемося.", "Couldn’t send — please": "Не вдалося надіслати — будь ласка,", "Network error — please": "Помилка мережі — будь ласка,", "email us": "напишіть нам", "Diagnose": "Діагностика", "Identify": "Виявлення", "Collect": "Збір", "Validate": "Валідація", "Evaluate": "Оцінка", "Iterate": "Ітерація", "Data Engine": "Рушій даних", "BATCH AFTER BATCH": "ПАРТІЯ ЗА ПАРТІЄЮ"};</script>
+<script src="/assets/v3/v3.js?v=7"></script>
 </body>
 </html>

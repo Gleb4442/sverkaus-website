@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="zh" data-static-lang="zh">
+<html lang="zh">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
-    <meta name="description" content="Sverkaus Physical AI 数据实验室：面向机器人团队的按规格定制物理交互数据运营集成商。在真实欧洲及乌克兰商业作业现场部署腕部同步相机、3D 手部追踪、UMI、触觉/sEMG、可选 LWIR 热成像与边缘质检（Edge QA），支持 LeRobot、RLDS、MCAP 与 HDF5/Zarr 导出。">
+    <meta name="description" content="Sverkaus 物理 AI 数据实验室：按规格在真实作业现场采集机器人学习数据——腕部与头部视角、3D 手部、触觉手套、真实失误与恢复，经 Edge QA 质检，以 LeRobot、RLDS、MCAP 或 HDF5 交付。">
     <link rel="canonical" href="https://sverkaus.com/zh">
     <link rel="alternate" hreflang="en" href="https://sverkaus.com/">
     <link rel="alternate" hreflang="de" href="https://sverkaus.com/de">
@@ -17,270 +17,420 @@
     <link rel="alternate" type="text/plain" href="/llms-full.txt" title="Sverkaus Full Technical Context">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://sverkaus.com/zh">
-    <meta property="og:title" content="Sverkaus — Physical AI 数据实验室（真实作业现场机器人数据采集）">
-    <meta property="og:description" content="按技术规格在真实商业现场采集多模态操作数据：腕部相机、3D 手部运动学、UMI、触觉/sEMG、失误与恢复轨迹、边缘质检与 GDPR 合规。">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:title" content="Sverkaus — 物理 AI 数据实验室">
+    <meta property="og:description" content="源自真实作业、直供机器人训练的数据。腕部视角、3D 手部、真实失误恢复——经质检把关，按您的格式交付。">
     <meta property="og:image" content="https://sverkaus.com/assets/og-sverkaus.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Sverkaus — Physical AI 数据实验室">
-    <meta name="twitter:description" content="真实作业现场的多模态机器人训练数据采集、边缘质检（Edge QA）与 LeRobot/RLDS/MCAP 导出。">
+    <meta name="twitter:title" content="Sverkaus — 物理 AI 数据实验室">
+    <meta name="twitter:description" content="Sverkaus 物理 AI 数据实验室：按规格在真实作业现场采集机器人学习数据——腕部与头部视角、3D 手部、触觉手套、真实失误与恢复，经 Edge QA 质检，以 LeRobot、RLDS、MCAP 或 HDF5 交付。">
     <meta name="twitter:image" content="https://sverkaus.com/assets/og-sverkaus.png">
-    <title>Sverkaus — Physical AI 数据实验室（真实作业现场机器人操作数据）</title>
+    <title>Sverkaus — 物理 AI 数据实验室</title>
     <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      "@context": "https://schema.org",
-      "@graph": [
+      "@type": "WebPage",
+      "@id": "https://sverkaus.com/zh#webpage",
+      "url": "https://sverkaus.com/zh",
+      "name": "Sverkaus — Physical AI 数据实验室",
+      "inLanguage": "zh",
+      "datePublished": "2026-11-28",
+      "dateModified": "2026-11-28",
+      "isPartOf": {
+        "@id": "https://sverkaus.com/#website"
+      },
+      "about": {
+        "@id": "https://sverkaus.com/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://sverkaus.com/zh#breadcrumbs",
+      "itemListElement": [
         {
-          "@type": "WebPage",
-          "@id": "https://sverkaus.com/zh#webpage",
-          "url": "https://sverkaus.com/zh",
-          "name": "Sverkaus — Physical AI 数据实验室",
-          "inLanguage": "zh",
-          "datePublished": "2026-11-28",
-          "dateModified": "2026-11-28",
-          "isPartOf": { "@id": "https://sverkaus.com/#website" },
-          "about": { "@id": "https://sverkaus.com/#organization" }
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Sverkaus",
+          "item": "https://sverkaus.com/"
         },
         {
-          "@type": "BreadcrumbList",
-          "@id": "https://sverkaus.com/zh#breadcrumbs",
-          "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "Sverkaus", "item": "https://sverkaus.com/" },
-            { "@type": "ListItem", "position": 2, "name": "中文概览", "item": "https://sverkaus.com/zh" }
-          ]
+          "@type": "ListItem",
+          "position": 2,
+          "name": "中文概览",
+          "item": "https://sverkaus.com/zh"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sverkaus.com/zh#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Sverkaus 与普通众包第一视角（POV）视频平台或实验室遥操有何本质区别？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "普通众包视频缺乏同步腕部视角、相机标定与触觉力反馈；而实验室遥操难以部署到数十个真实商用后厨、洗衣房或车间。Sverkaus 按客户技术规格直接嵌入真实商业与工业班次，提供腕部同步+双目+3D手部追踪+UMI/触觉/sEMG/可选 LWIR 热成像（并支持客户自带 BYO 硬件），现场执行边缘质检（RELEASE/HOLD/REJECT），保留真实打滑与人工恢复轨迹，且绝不伪造机器人动作标签。"
+          }
         },
         {
-          "@type": "FAQPage",
-          "@id": "https://sverkaus.com/zh#faq",
-          "mainEntity": [
-            {
-              "@type": "Question",
-              "name": "Sverkaus 与普通众包第一视角（POV）视频平台或实验室遥操有何本质区别？",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "普通众包视频缺乏同步腕部视角、相机标定与触觉力反馈；而实验室遥操难以部署到数十个真实商用后厨、洗衣房或车间。Sverkaus 按客户技术规格直接嵌入真实商业与工业班次，提供腕部同步+双目+3D手部追踪+UMI/触觉/sEMG/可选 LWIR 热成像（并支持客户自带 BYO 硬件），现场执行边缘质检（RELEASE/HOLD/REJECT），保留真实打滑与人工恢复轨迹，且绝不伪造机器人动作标签。"
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Sverkaus 支持哪些机器人数据导出格式与质量验证标准？",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "支持 LeRobot（Parquet + MP4）、RLDS、MCAP / Rerun、HDF5 / Zarr 及客户定制 Parquet + MP4 架构。每个交付批次均附带 JSON 溯源清单、SHA-256 片段校验和、相机内外参标定、跨流时间同步漂移指标（p95 Δt），并将录制时长、提交时长与验收合格时长严格分开核算。"
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "中国或国际具身智能与人形机器人团队如何启动 Sverkaus 欧洲/乌克兰现场试点？",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "试点分三步推进：（1）技术规格对齐（锁定任务瓶颈、机器人构型、Track A/B/C 或 BYO 硬件、导出格式与验收门槛）；（2）场地安全审查（GO）与 10–20 分钟现场校准测试（验证手部可见性、同步漂移与格式导入）；（3）多场地真实班次批量交付并结合模型评测反馈进入迭代闭环。"
-              }
-            }
-          ]
+          "@type": "Question",
+          "name": "Sverkaus 支持哪些机器人数据导出格式与质量验证标准？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "支持 LeRobot（Parquet + MP4）、RLDS、MCAP / Rerun、HDF5 / Zarr 及客户定制 Parquet + MP4 架构。每个交付批次均附带 JSON 溯源清单、SHA-256 片段校验和、相机内外参标定、跨流时间同步漂移指标（p95 Δt），并将录制时长、提交时长与验收合格时长严格分开核算。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "中国或国际具身智能与人形机器人团队如何启动 Sverkaus 欧洲/乌克兰现场试点？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "试点分三步推进：（1）技术规格对齐（锁定任务瓶颈、机器人构型、Track A/B/C 或 BYO 硬件、导出格式与验收门槛）；（2）场地安全审查（GO）与 10–20 分钟现场校准测试（验证手部可见性、同步漂移与格式导入）；（3）多场地真实班次批量交付并结合模型评测反馈进入迭代闭环。"
+          }
         }
       ]
     }
+  ]
+}
     </script>
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <script>document.documentElement.classList.add('intro-done');</script>
-    <link rel="stylesheet" href="/assets/css/site.css?v=20261128b">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <script>
+        if (sessionStorage.getItem('sverkaus-intro-done')) {
+            document.documentElement.classList.add('intro-done');
+        }
+    </script>
+    <link rel="stylesheet" href="/assets/css/site.css?v=20261128c">
+    <link rel="stylesheet" href="/assets/v3/v3.css?v=7">
 </head>
 <body>
 
-    <header class="site-header">
-        <div class="header-left">
-            <a href="/zh" class="brand-link" id="brand-link"><span class="brand-text" id="brand-text">SVERKAUS</span></a>
-            <span class="header-star-slot" id="header-logo-slot" aria-hidden="true"></span>
-        </div>
+<!-- Liquid-glass refraction filter (Chromium); map is generated to the pill's size -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="lg-refract" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="0.35" result="soft"/>
+        <feImage id="lg-map" x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="map"/>
+        <feDisplacementMap in="soft" in2="map" scale="100" xChannelSelector="R" yChannelSelector="G" result="dR"/>
+        <feColorMatrix in="dR" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="cR"/>
+        <feDisplacementMap in="soft" in2="map" scale="97" xChannelSelector="R" yChannelSelector="G" result="dG"/>
+        <feColorMatrix in="dG" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="cG"/>
+        <feDisplacementMap in="soft" in2="map" scale="94" xChannelSelector="R" yChannelSelector="G" result="dB"/>
+        <feColorMatrix in="dB" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="cB"/>
+        <feBlend in="cR" in2="cG" mode="screen" result="rg"/>
+        <feBlend in="rg" in2="cB" mode="screen"/>
+    </filter>
+</svg>
 
-        <nav class="nav-tabs" aria-label="主导航">
-            <a href="/zh" class="nav-tab active" data-tab="overview" id="tab-overview"><span class="tab-label">概览</span></a>
-            <a href="/methodology" class="nav-tab" data-tab="specs" id="tab-specs"><span class="tab-label">技术规格</span></a>
-            <a href="/partners" class="nav-tab" data-tab="partners" id="tab-partners"><span class="tab-label">场地合作</span></a>
-            <a href="/careers" class="nav-tab" data-tab="careers" id="tab-careers"><span class="tab-label">招聘</span></a>
-            <span class="nav-tab-indicator" id="nav-tab-indicator" aria-hidden="true"></span>
+<header class="hdr" id="hdr">
+    <div class="bar" id="bar">
+        <span class="glass" aria-hidden="true"></span>
+        <a href="/zh" class="brand" aria-label="Sverkaus 首页">
+            <span class="brand-slot" id="brand-slot" aria-hidden="true"></span>
+            <span class="brand-word">Sverkaus</span>
+        </a>
+        <nav class="nav" aria-label="主导航">
+            <a href="/zh" aria-current="page">概览</a>
+            <a href="/zh/methodology">技术规格</a>
+            <a href="/zh/partners">场地合作</a>
+            <a href="/careers">招聘</a>
         </nav>
-
-        <div class="header-right">
-            <div class="custom-select" id="custom-lang-select">
-                <button class="select-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="选择语言" id="lang-select-trigger">
-                    <span class="selected-text" id="lang-selected-text">中文</span>
-                </button>
-                <ul class="select-options" role="listbox" aria-label="语言选项" id="lang-select-options">
-                    <li class="select-option" data-value="en" data-short="EN" role="option" tabindex="0">English</li>
-                    <li class="select-option" data-value="uk" data-short="UA" role="option" tabindex="0">Українська</li>
-                    <li class="select-option selected" data-value="zh" data-short="中文" role="option" aria-selected="true" tabindex="0">中文</li>
-                    <li class="select-option" data-value="hi" data-short="हिन्दी" role="option" tabindex="0">हिन्दी</li>
-                    <li class="select-option" data-value="ko" data-short="한국어" role="option" tabindex="0">한국어</li>
-                    <li class="select-option" data-value="de" data-short="DE" role="option" tabindex="0">Deutsch</li>
-                    <li class="select-option" data-value="pl" data-short="PL" role="option" tabindex="0">Polski</li>
-                </ul>
-            </div>
+        <div class="hdr-cta">
+            <a href="#contact" class="pill-btn primary">规划试点</a>
+            <button class="menu-btn" id="menu-btn" aria-label="菜单" aria-expanded="false" aria-controls="mnav"><span></span></button>
         </div>
-    </header>
+    </div>
+    <nav class="mnav" id="mnav" aria-label="移动端导航">
+        <a href="/zh">概览</a>
+        <a href="/zh/methodology">技术规格</a>
+        <a href="/zh/partners">场地合作</a>
+        <a href="/careers">招聘</a>
+    </nav>
+</header>
 
-    <div class="logo-icon-container logo-dock-carrier" id="logo-dock-carrier" role="button" tabindex="0" aria-label="返回 Sverkaus 概览" title="Sverkaus">
-        <svg class="logo-icon" id="star-svg" viewBox="-180 -180 560 560" shape-rendering="geometricPrecision">
-            <g class="star-root">
-                <g class="star-body">
-                    <polygon points="100.0,-10.0 124.9,39.9 177.8,22.2 160.1,75.1 210.0,100.0 160.1,124.9 177.8,177.8 124.9,160.1 100.0,210.0 75.1,160.1 22.2,177.8 39.9,124.9 -10.0,100.0 39.9,75.1 22.2,22.2 75.1,39.9" fill="none" stroke="#0f172a" stroke-width="15" stroke-linejoin="miter" stroke-miterlimit="10" />
-                </g>
-                <g class="star-eyes">
-                    <ellipse class="star-eye star-eye-left" cx="85" cy="100" rx="13" ry="21" fill="#0f172a" />
-                    <g class="star-eye-right-group">
-                        <ellipse class="star-eye star-eye-right" cx="115" cy="100" rx="13" ry="21" fill="#0f172a" />
-                        <path class="star-eye-wink" d="M 106 104 Q 115 90 124 104" fill="none" stroke="#0f172a" stroke-width="7" stroke-linecap="round" />
-                    </g>
+<!-- Scroll-linked mascot: flies from the hero into the glass pill -->
+<div class="logo-icon-container logo-dock-carrier animating" id="logo-dock-carrier" role="button" tabindex="0" aria-label="Sverkaus 吉祥物——点击重播动画或返回顶部" title="Sverkaus">
+    <svg class="logo-icon" viewBox="-180 -180 560 560" shape-rendering="geometricPrecision">
+        <g class="star-root">
+            <g class="star-body">
+                <polygon points="100.0,-10.0 124.9,39.9 177.8,22.2 160.1,75.1 210.0,100.0 160.1,124.9 177.8,177.8 124.9,160.1 100.0,210.0 75.1,160.1 22.2,177.8 39.9,124.9 -10.0,100.0 39.9,75.1 22.2,22.2 75.1,39.9" fill="none" stroke="#0f172a" stroke-width="15" stroke-linejoin="miter" stroke-miterlimit="10" />
+            </g>
+            <g class="star-eyes">
+                <ellipse class="star-eye star-eye-left" cx="85" cy="100" rx="13" ry="21" fill="#0f172a" />
+                <g class="star-eye-right-group">
+                    <ellipse class="star-eye star-eye-right" cx="115" cy="100" rx="13" ry="21" fill="#0f172a" />
+                    <path class="star-eye-wink" d="M 106 104 Q 115 90 124 104" fill="none" stroke="#0f172a" stroke-width="7" stroke-linecap="round" />
                 </g>
             </g>
-        </svg>
-    </div>
+        </g>
+    </svg>
+</div>
 
-    <main class="main-wrapper">
-        <article class="spec-section">
-            <div class="spec-inner">
-                <header class="spec-header">
-                    <div class="overview-kicker">Sverkaus Physical AI 数据实验室 · 中文概览</div>
-                    <h1 class="spec-h1">面向 VLA 与具身智能的真实作业现场操作数据生产</h1>
-                    <p class="spec-lead">Sverkaus 是一家按技术规格定制（Specification-Driven）的物理数据运营集成商。我们不售卖廉价通用视频库存，而是直接嵌入乌克兰、德国、波兰等真实商业与工业班次，为人形机器人、灵巧手与世界模型团队交付经过边缘质检（Edge QA）验证的多模态操作数据集。</p>
-                    <div class="spec-meta-row">
-                        <time datetime="2026-11-28" class="spec-updated">更新于 2026年11月28日</time>
-                        <span class="spec-meta-sep">·</span>
-                        <a href="/specs/provenance-manifest.sample.json" class="spec-meta-link">溯源清单 JSON 示例</a>
-                        <span class="spec-meta-sep">·</span>
-                        <a href="/specs/edge-qa-report.sample.json" class="spec-meta-link">边缘质检报告示例</a>
+<main class="main-wrapper">
+    <section class="hero-section">
+        <div class="hero-scene" id="hero-scene">
+        <div class="hero-fold">
+            <div class="center-content">
+                <div class="logo-hero-slot" id="logo-hero-slot" aria-hidden="true"></div>
+                <p class="lab-name">物理 AI 数据实验室</p>
+                <h1 class="hero-headline">源自真实作业。直供机器人训练。</h1>
+                <p class="hero-sub">按规格定制，深入真实作业现场采集。</p>
+                <div class="hero-cta-pills">
+                    <a href="#contact" class="pill-btn primary">规划试点</a>
+                    <a href="#capture-stack" class="pill-btn ghost">交付内容</a>
+                </div>
+            </div>
+            <div class="bottom-projects">
+                <div class="tagline">腕部视角 · 3D 手部 · 真实失误恢复</div>
+            </div>
+        </div>
+        </div>
+
+        <div class="overview-details">
+
+            <!-- 01. Why Sverkaus -->
+            <div class="overview-block" id="edge">
+                <div class="overview-kicker">01 · 为什么选择 Sverkaus</div>
+                <h2 class="overview-heading">通用视频止步不前。真实班次数据，迁移见效。</h2>
+                <div class="v2-compare-grid">
+                    <div class="v2-compare-card muted">
+                        <div class="v2-compare-head">
+                            <span class="v2-compare-label">常规 POV 与棚拍数据供应商</span>
+                            <span class="v2-compare-badge">迁移效果差</span>
+                        </div>
+                        <ul class="v2-compare-list">
+                            <li><span class="v2-ico bad">✕</span><span>仅有头戴相机。没有腕部视角，没有 3D 手部。</span></li>
+                            <li><span class="v2-ico bad">✕</span><span>同一张理想化工作台，无休止重复。</span></li>
+                            <li><span class="v2-ico bad">✕</span><span>按脚本摆拍完美示范。没有失误恢复。</span></li>
+                            <li><span class="v2-ico bad">✕</span><span>数据未经检查。交付后才发现问题。</span></li>
+                        </ul>
                     </div>
-                    <nav class="spec-nav-strip" aria-label="技术文档">
-                        <a href="/methodology" class="spec-nav-pill">采集方法与 Edge QA (EN)</a>
-                        <a href="/compare" class="spec-nav-pill">方案与供应商对比 (EN)</a>
-                        <a href="/domains" class="spec-nav-pill">作业场景与传感器 (EN)</a>
-                        <a href="/formats" class="spec-nav-pill">LeRobot / RLDS 格式 (EN)</a>
-                        <a href="/privacy" class="spec-nav-pill">GDPR 与隐私合规 (EN)</a>
-                    </nav>
-                </header>
+                    <div class="v2-compare-card winner">
+                        <div class="v2-compare-head">
+                            <span class="v2-compare-label">Sverkaus</span>
+                            <span class="v2-compare-badge">嵌入真实现场</span>
+                        </div>
+                        <ul class="v2-compare-list">
+                            <li><span class="v2-ico good">✓</span><span><strong>腕部 + 3D 手部</strong>——策略赖以学习的视角。</span></li>
+                            <li><span class="v2-ico good">✓</span><span><strong>真实作业现场</strong>——场景多样，零摆拍。</span></li>
+                            <li><span class="v2-ico good">✓</span><span><strong>保留失误与恢复</strong>——为 RL 而生。</span></li>
+                            <li><span class="v2-ico good">✓</span><span><strong>现场 Edge QA</strong>——交付前即完成检查。</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
 
-                <aside class="answer-box" aria-label="核心摘要">
-                    <span class="answer-box-label">核心定位</span>
-                    <p><strong>为什么选择 Sverkaus？</strong> 实验室单场景数据约在 ~50 条演示后进入平台期（arXiv:2410.18647），普通头戴 POV 视频缺乏手部接触与力反馈。Sverkaus 提供 <strong>Track A（视觉/双目/腕部同步）</strong>、<strong>Track B（3D 手部/动捕手套/触觉力传感/sEMG/可选 LWIR 热成像）</strong> 与 <strong>Track C（UMI/外骨骼/客户自带 BYO 硬件）</strong>，通过现场 <strong>10–20 分钟校准测试</strong> 与 <strong>Edge QA（RELEASE/HOLD/REJECT）</strong>，按“验收合格小时（Cost per Accepted Hour）”透明核算，并将真实失误与人工恢复轨迹完整保留。</p>
-                </aside>
-
-                <section class="overview-block">
-                    <div class="overview-kicker">01 · 核心采集栈与适用场景</div>
-                    <h2 class="overview-heading">专为高难度真实物理操作与策略迁移打造。</h2>
-                    <div class="spec-grid-2">
-                        <div class="spec-item">
-                            <span class="spec-item-kicker">多模态采集 · Track A/B/C</span>
-                            <h3 class="spec-item-title">腕部同步 + 3D 手部 + 触觉/sEMG + BYO 硬件</h3>
-                            <p class="spec-item-body">支持左右腕部同步相机、双目第一视角、3D 手指运动学、触觉/力传感、sEMG、可选 LWIR 热成像，以及直接部署客户自有 UMI 或采集硬件（零硬件锁定）。</p>
+            <!-- 02. What You Get -->
+            <div class="overview-block" id="capture-stack">
+                <div class="overview-kicker">02 · 交付内容</div>
+                <h2 class="overview-heading">按您的机器人量身配置。</h2>
+                <div class="v2-trio-grid">
+                    <div class="v2-trio-card">
+                        <div class="v2-trio-photo art">
+                            <svg id="hero-hand" viewBox="0 0 560 350" preserveAspectRatio="xMidYMid meet" aria-label="插图：手部捏取物体，由腕部相机全程追踪"></svg>
                         </div>
-                        <div class="spec-item">
-                            <span class="spec-item-kicker">高难真实场景</span>
-                            <h3 class="spec-item-title">柔性织物、线束维修、商用后厨、建筑工艺与 3PL 仓储</h3>
-                            <p class="spec-item-body">覆盖工业洗衣房织物折叠、电子线束与精密维修、商用后厨热源与液体倾倒、干墙批灰/水电安装等专业技能工种，以及多 SKU 仓储分拣包装。</p>
-                        </div>
-                        <div class="spec-item">
-                            <span class="spec-item-kicker">严格数据真实性</span>
-                            <h3 class="spec-item-title">零伪造机器人动作 + SHA-256 溯源清单</h3>
-                            <p class="spec-item-body">严格区分人类观测流与实测运动学/力传感流，绝不将纯视频伪造为机器人关节指令；交付 LeRobot、RLDS、MCAP/Rerun、HDF5/Zarr 格式与完整内外参标定。</p>
-                        </div>
-                        <div class="spec-item">
-                            <span class="spec-item-kicker">欧洲合规与场地通道</span>
-                            <h3 class="spec-item-title">6 份法律合规文件 + 离线隐私保护</h3>
-                            <p class="spec-item-body">核心工程与试点基地位于乌克兰，德国、波兰及更多地区按项目组织；严格遵循 GDPR / 欧盟 AI 法案溯源要求、限定视角（Scoped FOV）与离线采集（不接入工厂内网）。</p>
+                        <div class="v2-trio-body">
+                            <div class="v2-trio-step">01 · 便携采集</div>
+                            <div class="v2-trio-title">腕部与头部相机</div>
+                            <p class="v2-trio-desc">真实班次中的多视角同步画面——或采用与您机器人匹配的 UMI 夹爪。</p>
                         </div>
                     </div>
-                </section>
-
-                <section class="overview-block" id="faq">
-                    <div class="overview-kicker">02 · 常见问题</div>
-                    <h2 class="overview-heading">具身智能团队核心关注问题。</h2>
-                    <div class="geo-faq-list">
-                        <details class="geo-faq-item" open>
-                            <summary>Sverkaus 与普通众包第一视角（POV）视频平台或实验室遥操有何本质区别？</summary>
-                            <div class="geo-faq-answer">普通众包视频缺乏同步腕部视角、相机标定与触觉力反馈；而实验室遥操难以部署到数十个真实商用后厨、洗衣房或车间。Sverkaus 按客户技术规格直接嵌入真实商业与工业班次，提供腕部同步+双目+3D手部追踪+UMI/触觉/sEMG/可选 LWIR 热成像（并支持客户自带 BYO 硬件），现场执行边缘质检（RELEASE/HOLD/REJECT），保留真实打滑与人工恢复轨迹，且绝不伪造机器人动作标签。</div>
-                        </details>
-                        <details class="geo-faq-item">
-                            <summary>Sverkaus 支持哪些机器人数据导出格式与质量验证标准？</summary>
-                            <div class="geo-faq-answer">支持 LeRobot（Parquet + MP4）、RLDS、MCAP / Rerun、HDF5 / Zarr 及客户定制 Parquet + MP4 架构。每个交付批次均附带 JSON 溯源清单、SHA-256 片段校验和、相机内外参标定、跨流时间同步漂移指标（p95 Δt），并将录制时长、提交时长与验收合格时长严格分开核算。</div>
-                        </details>
-                        <details class="geo-faq-item">
-                            <summary>中国或国际具身智能与人形机器人团队如何启动 Sverkaus 欧洲/乌克兰现场试点？</summary>
-                            <div class="geo-faq-answer">试点分三步推进：（1）技术规格对齐（锁定任务瓶颈、机器人构型、Track A/B/C 或 BYO 硬件、导出格式与验收门槛）；（2）场地安全审查（GO）与 10–20 分钟现场校准测试（验证手部可见性、同步漂移与格式导入）；（3）多场地真实班次批量交付并结合模型评测反馈进入迭代闭环。</div>
-                        </details>
+                    <div class="v2-trio-card">
+                        <div class="v2-trio-photo art">
+                            <svg data-hand="laundry" viewBox="0 0 560 350" preserveAspectRatio="xMidYMid meet" aria-label="插图：双手抚平布料，手部全程追踪"></svg>
+                        </div>
+                        <div class="v2-trio-body">
+                            <div class="v2-trio-step">02 · 手部与采集装置</div>
+                            <div class="v2-trio-title">3D 手部、手套与自带设备</div>
+                            <p class="v2-trio-desc">手指追踪、触觉手套，或在现场使用您自己的采集装置。</p>
+                        </div>
                     </div>
-                </section>
+                    <div class="v2-trio-card deliverable">
+                        <div>
+                            <div class="v2-trio-step">03 · 直接用于训练</div>
+                            <div class="v2-trio-title">Edge QA → 您的格式</div>
+                            <ul class="v2-deliv-checks">
+                                <li><span>✓</span><em style="font-style:normal;">头部 + 腕部 + 手部位姿同步</em></li>
+                                <li><span>✓</span><em style="font-style:normal;">失误与恢复已标注</em></li>
+                                <li><span>✓</span><em style="font-style:normal;">遮挡与可达性已检查</em></li>
+                                <li><span>✓</span><em style="font-style:normal;">书面同意与数据溯源</em></li>
+                            </ul>
+                        </div>
+                        <div class="v2-deliv-formats">
+                            <span class="v2-deliv-fmt-kicker">导出格式</span>
+                            <span class="v2-deliv-fmt-list">LeRobot · RLDS · MCAP / Rerun · HDF5</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
-                <section class="overview-block" id="contact">
-                    <div class="overview-kicker">03 · 试点需求沟通</div>
-                    <h2 class="overview-heading">规划您的定制数据试点。</h2>
-                    <form id="partner-form" class="partner-panel" novalidate>
-                        <input type="hidden" id="partner-intent" name="intent" value="ZH Robotics Pilot Inquiry">
-                        <div class="partner-fields-row">
-                            <div class="partner-group">
-                                <label class="partner-label" for="partner-name">姓名与团队</label>
-                                <input class="partner-input" id="partner-name" name="name" type="text" maxlength="160" placeholder="您的姓名与机器人团队" required>
-                            </div>
-                            <div class="partner-group">
-                                <label class="partner-label" for="partner-email">工作邮箱</label>
-                                <input class="partner-input" id="partner-email" name="email" type="email" maxlength="160" placeholder="you@company.com" required>
-                            </div>
+            <!-- 03. Live Workplaces -->
+            <div class="overview-block" id="domains">
+                <div class="overview-kicker">03 · 真实作业现场</div>
+                <h2 class="overview-heading">真实作业。零摆拍。</h2>
+                <div class="workplace-showcase" id="workplace-showcase">
+                    <div class="showcase-list" role="tablist" aria-label="作业现场">
+                        <button type="button" class="showcase-item active" role="tab" aria-selected="true" data-art="laundry" data-tag="真实班次 · 柔性物体 · 双手协同">
+                            <span class="showcase-num">01</span>
+                            <span class="showcase-text"><span class="showcase-title">洗衣房与柔性物品</span><span class="showcase-desc">衣物、布草、软包装。</span></span>
+                        </button>
+                        <button type="button" class="showcase-item" role="tab" aria-selected="false" data-art="workshop" data-tag="真实班次 · 装配 · 精密捏取">
+                            <span class="showcase-num">02</span>
+                            <span class="showcase-text"><span class="showcase-title">车间与工具</span><span class="showcase-desc">连接器、线缆、工作台。</span></span>
+                        </button>
+                        <button type="button" class="showcase-item" role="tab" aria-selected="false" data-art="kitchen" data-tag="真实班次 · 商用厨房 · 包络抓取">
+                            <span class="showcase-num">03</span>
+                            <span class="showcase-text"><span class="showcase-title">商用厨房</span><span class="showcase-desc">倾倒、备料、分份。</span></span>
+                        </button>
+                        <button type="button" class="showcase-item" role="tab" aria-selected="false" data-art="logistics" data-tag="真实班次 · 拣选打包 · 伸手够取">
+                            <span class="showcase-num">04</span>
+                            <span class="showcase-text"><span class="showcase-title">仓储与包装</span><span class="showcase-desc">拣选、分拣、装箱。</span></span>
+                        </button>
+                    </div>
+                    <div class="showcase-stage art">
+                        <div class="art-layer active" data-layer="laundry"><svg data-hand="laundry" viewBox="0 0 560 350" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg></div>
+                        <div class="art-layer" data-layer="workshop"><svg data-hand="workshop" viewBox="0 0 560 350" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg></div>
+                        <div class="art-layer" data-layer="kitchen"><svg data-hand="kitchen" viewBox="0 0 560 350" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg></div>
+                        <div class="art-layer" data-layer="logistics"><svg data-hand="logistics" viewBox="0 0 560 350" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg></div>
+                        <div class="showcase-meta-bar">
+                            <span class="console-dot"></span>
+                            <span id="showcase-tag">真实班次 · 柔性物体 · 双手协同</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 04. Pilot -->
+            <div class="overview-block pilot-dark-band" id="pilot">
+                <div class="overview-kicker">04 · 试点</div>
+                <h2 class="overview-heading">从规格到批次，只需三步。</h2>
+                <div class="pilot-stepper dark">
+                    <div class="stepper-item">
+                        <div class="stepper-head"><span class="stepper-num">01</span><span class="stepper-line" aria-hidden="true"></span></div>
+                        <div class="stepper-title">任务与采集装置</div>
+                        <p class="stepper-desc">瓶颈、传感器、质检关卡。</p>
+                    </div>
+                    <div class="stepper-item">
+                        <div class="stepper-head"><span class="stepper-num">02</span><span class="stepper-line" aria-hidden="true"></span></div>
+                        <div class="stepper-title">标定测试</div>
+                        <p class="stepper-desc">取景、同步、导出。</p>
+                    </div>
+                    <div class="stepper-item">
+                        <div class="stepper-head"><span class="stepper-num">03</span><span class="stepper-line last" aria-hidden="true"></span></div>
+                        <div class="stepper-title">真实现场批量采集</div>
+                        <p class="stepper-desc">Edge QA、数据溯源、您的格式。</p>
+                    </div>
+                </div>
+                <div class="geo-ledger dark">
+                    <div class="geo-col">
+                        <span class="geo-kicker primary">运营基地</span>
+                        <div class="geo-val">乌克兰</div>
+                        <div class="geo-sub">工程研发、Edge QA 与试点。</div>
+                    </div>
+                    <div class="geo-col">
+                        <span class="geo-kicker">按项目开展</span>
+                        <div class="geo-val">德国 · 波兰 · 其他地区按需</div>
+                        <div class="geo-sub">视场地许可与采集装置而定。</div>
+                    </div>
+                </div>
+                <p class="subtle-note dark-note">场地方书面同意 · 隐私范围限定 · 按验收合格时长计费。</p>
+            </div>
+
+            <!-- 05. Contact -->
+            <div class="overview-block contact-split" id="contact">
+                <div class="contact-left">
+                    <div class="overview-kicker">05 · 联系我们</div>
+                    <h2 class="overview-heading">规划试点。</h2>
+                    <div class="contact-links-col">
+                        <a href="mailto:gleb@sverkaus.com?subject=Pilot%20Requirements%20-%20Sverkaus" class="bold-link">gleb@sverkaus.com</a>
+                        <a href="mailto:main@sverkaus.com?subject=Sverkaus%20Data%20Production%20Inquiry" class="bold-link">main@sverkaus.com</a>
+                        <span class="subtle-note"><a href="/zh/partners" class="bold-link">场地合作</a> · <a href="/careers" class="bold-link">招聘</a></span>
+                    </div>
+                </div>
+
+                <form id="partner-form" class="partner-panel" novalidate>
+                    <div class="intent-pills" role="group" aria-label="咨询主题">
+                        <button type="button" class="intent-pill active" data-intent="Scope a Pilot" aria-pressed="true">规划试点</button>
+                        <button type="button" class="intent-pill" data-intent="Wrist + 3D Hand Data" aria-pressed="false">腕部 + 3D 手部</button>
+                        <button type="button" class="intent-pill" data-intent="UMI / MoCap / Custom Rig" aria-pressed="false">UMI / MoCap 装置</button>
+                    </div>
+                    <input type="hidden" id="partner-intent" name="intent" value="Scope a Pilot">
+                    <div class="partner-fields-row">
+                        <div class="partner-group">
+                            <label class="partner-label" for="partner-name">姓名与团队</label>
+                            <input class="partner-input" id="partner-name" name="name" type="text" maxlength="160" placeholder="您的姓名与所在机器人团队" required>
                         </div>
                         <div class="partner-group">
-                            <label class="partner-label" for="partner-message">目标任务、传感器规格与导出格式</label>
-                            <textarea class="partner-textarea" id="partner-message" name="message" maxlength="1500" placeholder="请描述目标操作任务、机器人构型、所需视角/传感器（腕部、3D手部、UMI、触觉/BYO）与交付格式..." required></textarea>
+                            <label class="partner-label" for="partner-email">工作邮箱</label>
+                            <input class="partner-input" id="partner-email" name="email" type="email" maxlength="160" placeholder="you@company.com" required>
                         </div>
-                        <input class="partner-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-                        <div class="partner-submit-row">
-                            <button type="submit" class="partner-submit-btn" id="partner-submit-btn">发送需求</button>
-                            <span class="partner-status" id="partner-status" aria-live="polite"></span>
-                        </div>
-                    </form>
-                </section>
+                    </div>
+                    <div class="partner-group">
+                        <label class="partner-label" for="partner-message">瓶颈、传感器与格式</label>
+                        <textarea class="partner-textarea" id="partner-message" name="message" maxlength="1500" placeholder="目标任务、机器人构型、所需视角/传感器及交付格式……" required></textarea>
+                    </div>
+                    <input class="partner-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+                    <div class="partner-submit-row">
+                        <button type="submit" class="partner-submit-btn" id="partner-submit-btn">发送</button>
+                        <span class="partner-status" id="partner-status" aria-live="polite"></span>
+                    </div>
+                </form>
             </div>
-        </article>
-    </main>
 
-    <footer class="site-footer">
-        <div class="footer-content">
-            <div class="footer-legal">
-                <a href="/zh">概览</a>
-                <span class="footer-dot">·</span>
-                <a href="/methodology">技术规格</a>
-                <span class="footer-dot">·</span>
-                <a href="/partners">场地合作</a>
-                <span class="footer-dot">·</span>
-                <a href="/careers">招聘</a>
-                <span class="footer-dot">·</span>
-                <a href="mailto:gleb@sverkaus.com">gleb@sverkaus.com</a>
-            </div>
-            <div class="footer-specs-row">
-                <a href="/">EN</a>
-                <span class="footer-dot">·</span>
-                <a href="/de">DE</a>
-                <span class="footer-dot">·</span>
-                <a href="/pl">PL</a>
-                <span class="footer-dot">·</span>
-                <a href="/uk">UA</a>
-                <span class="footer-dot">·</span>
-                <a href="/ko">한국어</a>
-                <span class="footer-dot">·</span>
-                <a href="/methodology">Methodology</a>
-                <span class="footer-dot">·</span>
-                <a href="/formats">Formats</a>
-                <span class="footer-dot">·</span>
-                <a href="/llms.txt">llms.txt</a>
-            </div>
-            <p class="footer-trading-note">Sverkaus Physical AI Data Lab</p>
         </div>
-    </footer>
+    </section>
+</main>
 
-    <script src="/assets/js/site.js?v=20261128c"></script>
+<footer class="site-footer">
+    <div class="footer-content">
+        <div class="footer-legal">
+            <a href="/zh">概览</a>
+            <span class="footer-dot">·</span>
+            <a href="/zh/methodology">技术规格</a>
+            <span class="footer-dot">·</span>
+            <a href="/zh/partners">场地合作</a>
+            <span class="footer-dot">·</span>
+            <a href="/careers">招聘</a>
+            <span class="footer-dot">·</span>
+            <a href="mailto:gleb@sverkaus.com">gleb@sverkaus.com</a>
+            <span class="footer-dot">·</span>
+            <a href="mailto:main@sverkaus.com">main@sverkaus.com</a>
+        </div>
+        <div class="footer-specs-row">
+            <a href="/compare">方案对比</a>
+            <span class="footer-dot">·</span>
+            <a href="/domains">应用场景</a>
+            <span class="footer-dot">·</span>
+            <a href="/formats">数据格式</a>
+            <span class="footer-dot">·</span>
+            <a href="/privacy">隐私与 GDPR</a>
+            <span class="footer-dot">·</span>
+            <a href="/" hreflang="en" lang="en">EN</a>
+            <span class="footer-dot">·</span>
+            <a href="/de" hreflang="de" lang="de">DE</a>
+            <span class="footer-dot">·</span>
+            <a href="/pl" hreflang="pl" lang="pl">PL</a>
+            <span class="footer-dot">·</span>
+            <a href="/uk" hreflang="uk" lang="uk">UA</a>
+            <span class="footer-dot">·</span>
+            <a href="/ko" hreflang="ko" lang="ko">한국어</a>
+            <span class="footer-dot">·</span>
+            <a href="/llms.txt">llms.txt</a>
+        </div>
+        <p class="footer-trading-note">Sverkaus 物理 AI 数据实验室</p>
+    </div>
+</footer>
+
+<script>window.SVK_I18N = {"object": "物体", "wrist cam": "腕部相机", "Close": "收起", "Details": "详情", "Please fill in all fields.": "请填写所有字段。", "Please enter a valid email.": "请输入有效的邮箱地址。", "Sending…": "正在发送……", "Sent. We’ll get back to you shortly.": "已发送，我们会尽快回复您。", "Couldn’t send — please": "发送失败，请", "Network error — please": "网络错误，请", "email us": "发邮件联系我们", "Diagnose": "诊断", "Identify": "识别", "Collect": "采集", "Validate": "验证", "Evaluate": "评估", "Iterate": "迭代", "Data Engine": "数据引擎", "BATCH AFTER BATCH": "一批接一批"};</script>
+<script src="/assets/v3/v3.js?v=7"></script>
 </body>
 </html>

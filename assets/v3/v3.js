@@ -3,6 +3,11 @@
     'use strict';
 
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // UI strings: localized pages define window.SVK_I18N (English text -> translation)
+    const I18N = window.SVK_I18N || {};
+    const tr = s => I18N[s] || s;
+    const PAGE_LANG = (document.documentElement.lang || 'en').slice(0, 2);
+    const SEP = PAGE_LANG === 'zh' ? '' : ' ', END = PAGE_LANG === 'zh' ? '。' : '.';
     const SVGNS = 'http://www.w3.org/2000/svg';
     const ACCENT = '#2563eb';
     const INK = '#0f172a';
@@ -222,12 +227,12 @@
         const obj = el('g', {}, back);
         const objRect = el('rect', { width: 34, height: 34, rx: 8, fill: 'rgba(255,255,255,0.9)', stroke: INK, 'stroke-width': 1.4, 'stroke-dasharray': '4 3' }, obj);
         const objLbl = el('text', { 'font-family': 'JetBrains Mono, monospace', 'font-size': 10.5, fill: '#6b7180' }, obj);
-        objLbl.textContent = 'object';
+        objLbl.textContent = tr('object');
         const hand = createHandRenderer(svg, { bone: 2.4, joint: 3.6, tip: 5 });
         const cam = el('g', {}, svg);
         const camBody = el('rect', { width: 18, height: 12, rx: 2.5, fill: INK }, cam);
         const camLbl = el('text', { 'font-family': 'JetBrains Mono, monospace', 'font-size': 10.5, fill: '#6b7180' }, cam);
-        camLbl.textContent = 'wrist cam';
+        camLbl.textContent = tr('wrist cam');
 
         const ro = document.getElementById('ro-t');
         const roEv = document.getElementById('ro-ev');
@@ -734,7 +739,7 @@
         if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { measure(); kick(900); });
 
         const activate = () => {
-            if (!heroSlot) { window.location.href = '/'; return; }
+            if (!heroSlot) { const home = document.querySelector('.hdr .brand'); window.location.href = (home && home.getAttribute('href')) || '/'; return; }
             if (progress > 0.35) { window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
             carrier.classList.remove('animating'); void carrier.offsetWidth; carrier.classList.add('animating');
         };
@@ -768,7 +773,7 @@
         const header = item.querySelector('.vacancy-row-header');
         const txt = item.querySelector('.toggle-text');
         if (header) header.setAttribute('aria-expanded', String(open));
-        if (txt) txt.textContent = open ? 'Close' : 'Details';
+        if (txt) txt.textContent = open ? tr('Close') : tr('Details');
     };
     document.querySelectorAll('.vacancy-row-header').forEach(h => h.addEventListener('keydown', e => {
         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); h.click(); }
@@ -790,20 +795,20 @@
             e.preventDefault();
             const fd = new FormData(form);
             const n = String(fd.get('name') || '').trim(), em = String(fd.get('email') || '').trim(), m = String(fd.get('message') || '').trim();
-            if (!n || !em || !m) { set('error', 'Please fill in all fields.'); return; }
-            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { set('error', 'Please enter a valid email.'); return; }
+            if (!n || !em || !m) { set('error', tr('Please fill in all fields.')); return; }
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { set('error', tr('Please enter a valid email.')); return; }
             const intent = intentInput ? intentInput.value : '';
-            const mail = `<a href="mailto:gleb@sverkaus.com?subject=${encodeURIComponent('Sverkaus: ' + n)}&body=${encodeURIComponent(m)}">email us</a>`;
+            const mail = `<a href="mailto:gleb@sverkaus.com?subject=${encodeURIComponent('Sverkaus: ' + n)}&body=${encodeURIComponent(m)}">${tr('email us')}</a>`;
             if (submit) submit.disabled = true;
-            set('', 'Sending…');
+            set('', tr('Sending…'));
             try {
                 const res = await fetch('/api/partner-inquiry', {
                     method: 'POST', headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ name: n, email: em, message: intent ? `[${intent}] ${m}` : m, website: fd.get('website') || '', lang: 'en' })
+                    body: JSON.stringify({ name: n, email: em, message: intent ? `[${intent}] ${m}` : m, website: fd.get('website') || '', lang: PAGE_LANG })
                 });
-                if (res.ok) { form.reset(); if (intentInput) intentInput.value = intent; set('success', 'Sent. We’ll get back to you shortly.'); }
-                else set('error', 'Couldn’t send — please ' + mail + '.');
-            } catch { set('error', 'Network error — please ' + mail + '.'); }
+                if (res.ok) { form.reset(); if (intentInput) intentInput.value = intent; set('success', tr('Sent. We’ll get back to you shortly.')); }
+                else set('error', tr('Couldn’t send — please') + SEP + mail + END);
+            } catch { set('error', tr('Network error — please') + SEP + mail + END); }
             finally { if (submit) submit.disabled = false; }
         });
     }
@@ -879,7 +884,7 @@
         const svg = document.getElementById('engine-loop');
         if (!svg) return;
         const C = 260, R = 170;
-        const names = ['Diagnose', 'Identify', 'Collect', 'Validate', 'Evaluate', 'Iterate'];
+        const names = ['Diagnose', 'Identify', 'Collect', 'Validate', 'Evaluate', 'Iterate'].map(tr);
         el('circle', { cx: C, cy: C, r: R, fill: 'none', stroke: 'rgba(15,23,42,0.1)', 'stroke-width': 2, 'stroke-dasharray': '2 7', 'stroke-linecap': 'round' }, svg);
         const arc = el('circle', { cx: C, cy: C, r: R, fill: 'none', stroke: ACCENT, 'stroke-width': 3, 'stroke-linecap': 'round', transform: `rotate(-90 ${C} ${C})`, 'stroke-dasharray': `0 ${2 * Math.PI * R}` }, svg);
         const nodes = names.map((n, i) => {
@@ -888,16 +893,16 @@
             const g = el('g', {}, svg);
             const dot = el('circle', { cx: x, cy: y, r: 9, fill: '#fff', stroke: INK, 'stroke-width': 2 }, g);
             const lx = C + (R + 34) * Math.cos(a), ly = C + (R + 34) * Math.sin(a) + 5;
-            const t = el('text', { x: lx, y: ly, 'text-anchor': Math.abs(Math.cos(a)) < 0.2 ? 'middle' : (Math.cos(a) > 0 ? 'start' : 'end'), 'font-family': 'Outfit, sans-serif', 'font-size': 19, 'font-weight': 900, fill: INK }, g);
+            const t = el('text', { x: lx, y: ly, 'text-anchor': Math.abs(Math.cos(a)) < 0.2 ? 'middle' : (Math.cos(a) > 0 ? 'start' : 'end'), 'font-family': 'var(--font-display)', 'font-size': 19, 'font-weight': 900, fill: INK }, g);
             t.textContent = n;
             const num = el('text', { x: lx, y: ly - 20, 'text-anchor': t.getAttribute('text-anchor'), 'font-family': 'JetBrains Mono, monospace', 'font-size': 10, 'font-weight': 800, fill: ACCENT, 'letter-spacing': '0.1em' }, g);
             num.textContent = '0' + (i + 1);
             return { a, dot, t };
         });
-        const ct = el('text', { x: C, y: C - 4, 'text-anchor': 'middle', 'font-family': 'Outfit, sans-serif', 'font-size': 30, 'font-weight': 900, fill: INK }, svg);
-        ct.textContent = 'Data Engine';
+        const ct = el('text', { x: C, y: C - 4, 'text-anchor': 'middle', 'font-family': 'var(--font-display)', 'font-size': 30, 'font-weight': 900, fill: INK }, svg);
+        ct.textContent = tr('Data Engine');
         const cs = el('text', { x: C, y: C + 22, 'text-anchor': 'middle', 'font-family': 'JetBrains Mono, monospace', 'font-size': 10.5, 'font-weight': 800, fill: '#64748b', 'letter-spacing': '0.12em' }, svg);
-        cs.textContent = 'BATCH AFTER BATCH';
+        cs.textContent = tr('BATCH AFTER BATCH');
         const pulse = el('circle', { r: 6, fill: ACCENT, cx: C, cy: C - R }, svg);
         const P = 9000, circ = 2 * Math.PI * R;
         let running = false;

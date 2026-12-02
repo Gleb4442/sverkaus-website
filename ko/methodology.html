@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+    <meta name="description" content="Sverkaus의 로봇 학습 데이터 설계·수집·검증 방식: 수집 트랙 A/B/C, 현장 Edge QA, 2단계 거버넌스 게이트, 6단계 데이터 엔진, LeRobot·RLDS·MCAP·HDF5 납품.">
+    <link rel="canonical" href="https://sverkaus.com/ko/methodology">
+    <link rel="alternate" hreflang="en" href="https://sverkaus.com/methodology">
+    <link rel="alternate" hreflang="de" href="https://sverkaus.com/de/methodology">
+    <link rel="alternate" hreflang="pl" href="https://sverkaus.com/pl/methodology">
+    <link rel="alternate" hreflang="uk" href="https://sverkaus.com/uk/methodology">
+    <link rel="alternate" hreflang="zh" href="https://sverkaus.com/zh/methodology">
+    <link rel="alternate" hreflang="ko" href="https://sverkaus.com/ko/methodology">
+    <link rel="alternate" hreflang="x-default" href="https://sverkaus.com/methodology">
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="Sverkaus LLM Context">
+    <link rel="alternate" type="text/plain" href="/llms-full.txt" title="Sverkaus Full Technical Context">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://sverkaus.com/ko/methodology">
+    <meta property="og:locale" content="ko_KR">
+    <meta property="og:title" content="수집 방법론, Edge QA &amp; 정책 전이 — Sverkaus 피지컬 AI 데이터 랩">
+    <meta property="og:description" content="실제 작업에서 얻은 로봇 학습용 데이터. 손목 시점, 3D 손 추적, 실제 복구 동작 — QA 게이트 통과, 원하는 포맷으로.">
+    <meta property="og:image" content="https://sverkaus.com/assets/og-sverkaus.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="수집 방법론 &amp; Edge QA — Sverkaus 피지컬 AI 데이터 랩">
+    <meta name="twitter:description" content="Sverkaus의 로봇 학습 데이터 설계·수집·검증 방식: 수집 트랙 A/B/C, 현장 Edge QA, 2단계 거버넌스 게이트, 6단계 데이터 엔진, LeRobot·RLDS·MCAP·HDF5 납품.">
+    <meta name="twitter:image" content="https://sverkaus.com/assets/og-sverkaus.png">
+    <title>수집 방법론 &amp; Edge QA — Sverkaus 피지컬 AI 데이터 랩</title>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://sverkaus.com/ko/methodology#webpage",
+      "url": "https://sverkaus.com/ko/methodology",
+      "name": "수집 방법론 & Edge QA — Sverkaus 피지컬 AI 데이터 랩",
+      "description": "Sverkaus의 로봇 학습 데이터 설계·수집·검증 방식: 수집 트랙 A/B/C, 현장 Edge QA, 2단계 거버넌스 게이트, 6단계 데이터 엔진, LeRobot·RLDS·MCAP·HDF5 납품.",
+      "inLanguage": "ko",
+      "isPartOf": {
+        "@id": "https://sverkaus.com/#website"
+      },
+      "about": {
+        "@id": "https://sverkaus.com/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Sverkaus",
+          "item": "https://sverkaus.com/ko"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "수집 방법론 & Edge QA",
+          "item": "https://sverkaus.com/ko/methodology"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <script>
+        if (sessionStorage.getItem('sverkaus-intro-done')) {
+            document.documentElement.classList.add('intro-done');
+        }
+    </script>
+    <link rel="stylesheet" href="/assets/css/site.css?v=20261128c">
+    <link rel="stylesheet" href="/assets/v3/v3.css?v=7">
+</head>
+<body>
+
+<!-- Liquid-glass refraction filter (Chromium); map is generated to the pill's size -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="lg-refract" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="0.35" result="soft"/>
+        <feImage id="lg-map" x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="map"/>
+        <feDisplacementMap in="soft" in2="map" scale="100" xChannelSelector="R" yChannelSelector="G" result="dR"/>
+        <feColorMatrix in="dR" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="cR"/>
+        <feDisplacementMap in="soft" in2="map" scale="97" xChannelSelector="R" yChannelSelector="G" result="dG"/>
+        <feColorMatrix in="dG" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="cG"/>
+        <feDisplacementMap in="soft" in2="map" scale="94" xChannelSelector="R" yChannelSelector="G" result="dB"/>
+        <feColorMatrix in="dB" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="cB"/>
+        <feBlend in="cR" in2="cG" mode="screen" result="rg"/>
+        <feBlend in="rg" in2="cB" mode="screen"/>
+    </filter>
+</svg>
+
+<header class="hdr" id="hdr">
+    <div class="bar" id="bar">
+        <span class="glass" aria-hidden="true"></span>
+        <a href="/ko" class="brand" aria-label="Sverkaus 홈">
+            <span class="brand-slot" id="brand-slot" aria-hidden="true"></span>
+            <span class="brand-word">Sverkaus</span>
+        </a>
+        <nav class="nav" aria-label="주 메뉴">
+            <a href="/ko">개요</a>
+            <a href="/ko/methodology" aria-current="page">기술 사양</a>
+            <a href="/ko/partners">현장 파트너</a>
+            <a href="/careers">채용</a>
+        </nav>
+        <div class="hdr-cta">
+            <a href="/ko#contact" class="pill-btn primary">파일럿 문의</a>
+            <button class="menu-btn" id="menu-btn" aria-label="메뉴" aria-expanded="false" aria-controls="mnav"><span></span></button>
+        </div>
+    </div>
+    <nav class="mnav" id="mnav" aria-label="모바일 메뉴">
+        <a href="/ko">개요</a>
+        <a href="/ko/methodology">기술 사양</a>
+        <a href="/ko/partners">현장 파트너</a>
+        <a href="/careers">채용</a>
+    </nav>
+</header>
+
+<!-- Scroll-linked mascot: flies from the hero into the glass pill -->
+<div class="logo-icon-container logo-dock-carrier" id="logo-dock-carrier" role="button" tabindex="0" aria-label="Sverkaus — 개요로 돌아가기" title="Sverkaus">
+    <svg class="logo-icon" viewBox="-180 -180 560 560" shape-rendering="geometricPrecision">
+        <g class="star-root">
+            <g class="star-body">
+                <polygon points="100.0,-10.0 124.9,39.9 177.8,22.2 160.1,75.1 210.0,100.0 160.1,124.9 177.8,177.8 124.9,160.1 100.0,210.0 75.1,160.1 22.2,177.8 39.9,124.9 -10.0,100.0 39.9,75.1 22.2,22.2 75.1,39.9" fill="none" stroke="#0f172a" stroke-width="15" stroke-linejoin="miter" stroke-miterlimit="10" />
+            </g>
+            <g class="star-eyes">
+                <ellipse class="star-eye star-eye-left" cx="85" cy="100" rx="13" ry="21" fill="#0f172a" />
+                <g class="star-eye-right-group">
+                    <ellipse class="star-eye star-eye-right" cx="115" cy="100" rx="13" ry="21" fill="#0f172a" />
+                    <path class="star-eye-wink" d="M 106 104 Q 115 90 124 104" fill="none" stroke="#0f172a" stroke-width="7" stroke-linecap="round" />
+                </g>
+            </g>
+        </g>
+    </svg>
+</div>
+
+<main class="main-wrapper">
+    <section class="page-hero">
+        <p class="lab-name">기술 사양 · 방법론</p>
+        <h1 class="hero-headline">고객 사양 맞춤 설계.</h1>
+        <p class="hero-sub">모든 배치를 설계하고, 수집하고, 검증하는 방식.</p>
+        <div class="hero-cta-pills">
+            <a href="/ko#contact" class="pill-btn primary">파일럿 문의</a>
+            <a href="#edge-qa" class="pill-btn ghost">Edge QA 보기</a>
+        </div>
+    </section>
+
+    <div class="overview-details inner">
+
+        <!-- 01. Capture tracks -->
+        <div class="overview-block" id="tracks">
+            <div class="overview-kicker">01 · 수집 트랙</div>
+            <h2 class="overview-heading">고객 로봇에 맞춤.</h2>
+            <div class="v2-trio-grid">
+                <div class="v2-trio-card">
+                    <div class="v2-trio-photo art"><svg id="hero-hand" viewBox="0 0 560 350" preserveAspectRatio="xMidYMid meet" aria-label="일러스트: 핀치 파지를 추적하는 손목 카메라"></svg></div>
+                    <div class="v2-trio-body">
+                        <div class="v2-trio-step">트랙 A</div>
+                        <div class="v2-trio-title">비주얼 &amp; Real2Sim</div>
+                        <p class="v2-trio-desc">VLA 사전학습과 3D 장면 구축을 위한 헤드 + 손목 시점.</p>
+                        <div class="track-chips"><span class="chip">스테레오 1인칭</span><span class="chip">좌·우 손목</span><span class="chip">IMU</span></div>
+                    </div>
+                </div>
+                <div class="v2-trio-card">
+                    <div class="v2-trio-photo art"><svg data-hand="workshop" viewBox="0 0 560 350" preserveAspectRatio="xMidYMid meet" aria-label="일러스트: 커넥터를 정밀하게 핀치 파지하는 모습"></svg></div>
+                    <div class="v2-trio-body">
+                        <div class="v2-trio-step">트랙 B</div>
+                        <div class="v2-trio-title">힘 &amp; 촉각</div>
+                        <p class="v2-trio-desc">부드럽거나 깨지기 쉬운 물체, 접촉이 많은 작업에 적합.</p>
+                        <div class="track-chips"><span class="chip">3D 손 추적</span><span class="chip">촉각 장갑</span><span class="chip">sEMG</span></div>
+                    </div>
+                </div>
+                <div class="v2-trio-card">
+                    <div class="v2-trio-photo art"><svg data-hand="umi" viewBox="0 0 560 350" preserveAspectRatio="xMidYMid meet" aria-label="일러스트: 손목 카메라가 달린 핸드헬드 UMI 그리퍼"></svg></div>
+                    <div class="v2-trio-body">
+                        <div class="v2-trio-step">트랙 C</div>
+                        <div class="v2-trio-title">기구학 &amp; BYO</div>
+                        <p class="v2-trio-desc">실제 현장에서 UMI 그리퍼 또는 고객 자체 리그로.</p>
+                        <div class="track-chips"><span class="chip">UMI</span><span class="chip">외골격</span><span class="chip">고객 리그</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 02. Edge QA -->
+        <div class="overview-block" id="edge-qa">
+            <div class="overview-kicker">02 · Edge QA</div>
+            <h2 class="overview-heading">검증은 현장에서. 사후가 아니라.</h2>
+            <div class="viz-card">
+                <div class="art" style="aspect-ratio: 16 / 6;"><svg id="qa-flow" viewBox="0 0 800 300" preserveAspectRatio="xMidYMid meet" aria-label="애니메이션: 에피소드가 현장 QA 게이트를 통과하며 RELEASE, HOLD, REJECT로 나뉨"></svg></div>
+                <div class="viz-foot"><span class="chip blue">동기화</span><span class="chip blue">캘리브레이션</span><span class="chip blue">손 가시성</span><span class="chip blue">도달 가능성</span><span class="chip blue">프라이버시</span></div>
+            </div>
+            <div class="section-links-row"><a href="/specs/edge-qa-report.sample.json" class="section-more-link" target="_blank" rel="noopener">QA 리포트 샘플 (JSON) →</a><a href="/specs/provenance-manifest.sample.json" class="section-more-link" target="_blank" rel="noopener">매니페스트 샘플 (JSON) →</a></div>
+        </div>
+
+        <!-- 03. Two gates -->
+        <div class="overview-block pilot-dark-band" id="gates">
+            <div class="overview-kicker">03 · 거버넌스</div>
+            <h2 class="overview-heading">두 개의 게이트. 돌발 변수 제로.</h2>
+            <div class="gates">
+                <div class="gate-col">
+                    <span class="geo-kicker primary">녹화 전</span>
+                    <div class="gate-title">현장 허가</div>
+                    <div class="chips dark-chips"><span class="chip green">GO</span><span class="chip amber">HOLD</span><span class="chip red">NO GO</span></div>
+                </div>
+                <div class="gate-col">
+                    <span class="geo-kicker primary">납품 전</span>
+                    <div class="gate-title">배치 릴리스</div>
+                    <div class="chips dark-chips"><span class="chip blue">RELEASE</span><span class="chip amber">HOLD</span><span class="chip red">REJECT</span></div>
+                </div>
+            </div>
+            <p class="subtle-note dark-note">반려된 데이터에는 비용을 청구하지 않습니다.</p>
+        </div>
+
+        <!-- 04. Data engine -->
+        <div class="overview-block" id="engine">
+            <div class="overview-kicker">04 · 데이터 엔진</div>
+            <h2 class="overview-heading">진단. 수집. 반복.</h2>
+            <div class="engine"><svg id="engine-loop" viewBox="-90 0 700 520" aria-label="애니메이션: 6단계 루프 — 진단, 식별, 수집, 검증, 평가, 반복"></svg></div>
+        </div>
+
+        <!-- 05. Formats -->
+        <div class="overview-block" id="formats">
+            <div class="overview-kicker">05 · 납품</div>
+            <h2 class="overview-heading">고객 포맷. 첫날부터.</h2>
+            <div class="format-tiles">
+                <div class="format-tile"><b>LeRobot</b><span>Hugging Face</span></div>
+                <div class="format-tile"><b>RLDS</b><span>TFDS · Open X</span></div>
+                <div class="format-tile"><b>MCAP</b><span>Rerun · ROS</span></div>
+                <div class="format-tile"><b>HDF5</b><span>Zarr · NumPy</span></div>
+            </div>
+        </div>
+
+        <!-- 06. FAQ (detail stays collapsed) -->
+        <div class="overview-block" id="faq">
+            <div class="overview-kicker">06 · 기술 FAQ</div>
+            <h2 class="overview-heading">엔지니어링 질문.</h2>
+            <div class="geo-faq-list">
+                <details class="geo-faq-item">
+                    <summary>왜 실험실 작업대 데이터로는 정책 성능이 정체되나요?</summary>
+                    <div class="geo-faq-answer">스케일링 연구(<a href="https://arxiv.org/abs/2410.18647" target="_blank" rel="noopener">arXiv:2410.18647</a>)에 따르면 모방 학습 정책은 하나의 장면·물체 구성에서 약 50회 시연 이후 성능이 정체되는 반면, 일반화 성능은 서로 다른 실제 환경과 물체가 많아질수록 향상됩니다. 실제 작업 현장은 조명, 어수선한 주변, 마모, 마찰의 다양성을 자연스럽게 더해 줍니다.</div>
+                </details>
+                <details class="geo-faq-item">
+                    <summary>왜 손목 카메라, 3D 손 추적, 촉각 센서인가요?</summary>
+                    <div class="geo-faq-answer">헤드 마운트 영상은 자기 가림(self-occlusion)으로 접촉 지점을 놓치고, 힘 정보도 복원할 수 없습니다. 전이 연구(<a href="https://arxiv.org/abs/2512.22414" target="_blank" rel="noopener">arXiv:2512.22414</a>)에 따르면 손목 시점과 3D 손 추적을 함께 쓰면 인간-로봇 전이 성능이 크게 향상됩니다. 접촉이 많은 작업에는 촉각, 힘 또는 sEMG 스트림이 필요합니다(<a href="https://arxiv.org/abs/2506.01944" target="_blank" rel="noopener">arXiv:2506.01944</a>).</div>
+                </details>
+                <details class="geo-faq-item">
+                    <summary>Edge QA는 무엇을 검사하나요?</summary>
+                    <div class="geo-faq-answer">프레임 드롭, 스트림 간 동기화 드리프트, 카메라 캘리브레이션, 손·도구 가시성, 블러와 조명, 에피소드 완결성, 프라이버시 구도, 그리고 고객 로봇 기준의 도달 가능성을 검사합니다. 모든 에피소드는 납품 전에 RELEASE, HOLD 또는 REJECT로 판정되며, 녹화·제출·승인 시간은 각각 별도로 집계됩니다.</div>
+                </details>
+                <details class="geo-faq-item">
+                    <summary>왜 실수와 복구 동작을 남기나요?</summary>
+                    <div class="geo-faq-answer">완벽한 시연만으로 학습한 정책은 잘못된 상태를 한 번도 본 적이 없어, 걸림·미끄러짐·부품 정렬 불량에서 회복하지 못합니다. 저희는 자연스럽게 발생한 오류와 사람의 복구 동작을 그대로 보존하고(위험한 상황을 연출하지는 않습니다), 이를 RL 및 복구 학습용 이벤트로 라벨링합니다.</div>
+                </details>
+                <details class="geo-faq-item">
+                    <summary>영상에서 로봇 액션을 임의로 만들어 내나요?</summary>
+                    <div class="geo-faq-answer">아니요. 사람 관측 스트림과 실측 센서 스트림은 타입이 구분된 별도 채널에 저장됩니다. 고지 없이 로봇 관절 명령으로 리타기팅되는 데이터는 없습니다.</div>
+                </details>
+            </div>
+        </div>
+
+        <!-- CTA -->
+        <div class="overview-block big-cta">
+            <h2 class="overview-heading">파일럿 협의하기.</h2>
+            <div class="center-cta">
+                <a href="/ko#contact" class="pill-btn primary">파일럿 문의</a>
+                <a href="/ko/partners" class="pill-btn ghost">현장 파트너</a>
+            </div>
+            <div class="section-links-row" style="justify-content:center"><a href="/compare" class="section-more-link">비교</a><a href="/domains" class="section-more-link">도메인</a><a href="/formats" class="section-more-link">포맷</a><a href="/privacy" class="section-more-link">개인정보 보호 &amp; GDPR</a></div>
+        </div>
+
+    </div>
+</main>
+
+<footer class="site-footer">
+    <div class="footer-content">
+        <div class="footer-legal">
+            <a href="/ko">개요</a>
+            <span class="footer-dot">·</span>
+            <a href="/ko/methodology">기술 사양</a>
+            <span class="footer-dot">·</span>
+            <a href="/ko/partners">현장 파트너</a>
+            <span class="footer-dot">·</span>
+            <a href="/careers">채용</a>
+            <span class="footer-dot">·</span>
+            <a href="mailto:gleb@sverkaus.com">gleb@sverkaus.com</a>
+            <span class="footer-dot">·</span>
+            <a href="mailto:main@sverkaus.com">main@sverkaus.com</a>
+        </div>
+        <div class="footer-specs-row">
+            <a href="/compare">비교</a>
+            <span class="footer-dot">·</span>
+            <a href="/domains">도메인</a>
+            <span class="footer-dot">·</span>
+            <a href="/formats">포맷</a>
+            <span class="footer-dot">·</span>
+            <a href="/privacy">개인정보 보호 &amp; GDPR</a>
+            <span class="footer-dot">·</span>
+            <a href="/methodology" hreflang="en" lang="en">EN</a>
+            <span class="footer-dot">·</span>
+            <a href="/de/methodology" hreflang="de" lang="de">DE</a>
+            <span class="footer-dot">·</span>
+            <a href="/pl/methodology" hreflang="pl" lang="pl">PL</a>
+            <span class="footer-dot">·</span>
+            <a href="/uk/methodology" hreflang="uk" lang="uk">UA</a>
+            <span class="footer-dot">·</span>
+            <a href="/zh/methodology" hreflang="zh" lang="zh">中文</a>
+            <span class="footer-dot">·</span>
+            <a href="/llms.txt">llms.txt</a>
+        </div>
+        <p class="footer-trading-note">Sverkaus 피지컬 AI 데이터 랩</p>
+    </div>
+</footer>
+<script>window.SVK_I18N = {"object": "물체", "wrist cam": "손목 캠", "Close": "닫기", "Details": "자세히", "Please fill in all fields.": "모든 항목을 입력해 주세요.", "Please enter a valid email.": "올바른 이메일 주소를 입력해 주세요.", "Sending…": "전송 중…", "Sent. We’ll get back to you shortly.": "전송되었습니다. 곧 연락드리겠습니다.", "Couldn’t send — please": "전송하지 못했습니다 —", "Network error — please": "네트워크 오류 —", "email us": "이메일로 문의해 주세요", "Diagnose": "진단", "Identify": "식별", "Collect": "수집", "Validate": "검증", "Evaluate": "평가", "Iterate": "반복", "Data Engine": "데이터 엔진", "BATCH AFTER BATCH": "배치마다 반복"};</script>
+<script src="/assets/v3/v3.js?v=7"></script>
+</body>
+</html>

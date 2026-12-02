@@ -253,6 +253,75 @@ html.on-dark-star .logo-dock-carrier .star-eye-wink { stroke: #fff; }
 .big-cta { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px; padding: 24px 0 8px; }
 
 /* =========================================================
+   Knowledge pages (Compare, Domains, Formats, Privacy)
+   ========================================================= */
+
+/* Compare: approach matrix — marks, not prose */
+.cmp-matrix {
+    display: grid; grid-template-columns: minmax(0, 1.5fr) repeat(4, minmax(0, 1fr));
+    background: #fff; border-radius: 20px; box-shadow: var(--card-shadow); border: 1px solid rgba(15,23,42,0.05);
+    padding: 10px 14px 14px; position: relative; isolation: isolate;
+}
+.cmp-matrix::before { /* highlighted Sverkaus column */
+    content: ""; position: absolute; z-index: -1; top: 8px; bottom: 8px; right: 14px;
+    width: calc((100% - 28px) * 1 / 5.5); border-radius: 16px; background: var(--accent-soft);
+}
+.cmp-matrix > div { display: flex; align-items: center; justify-content: center; min-height: 54px; padding: 8px 6px; border-top: 1px solid rgba(15,23,42,0.06); text-align: center; }
+.cmp-matrix > .cm-h { border-top: 0; min-height: 64px; font-family: var(--font-mono); font-size: 10px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim-color); line-height: 1.35; }
+.cmp-matrix > .cm-h.us { color: var(--accent-color); }
+.cmp-matrix > .cm-r { justify-content: flex-start; text-align: left; font-family: var(--font-display); font-size: 15.5px; font-weight: 800; letter-spacing: -0.01em; color: var(--text-color); padding-left: 4px; }
+.mk { width: 16px; height: 16px; border-radius: 50%; display: inline-block; border: 2px solid var(--text-color); }
+.mk.full { background: var(--text-color); }
+.mk.part { background: linear-gradient(90deg, var(--text-color) 50%, transparent 50%); }
+.mk.none { border-color: rgba(15,23,42,0.22); }
+.us .mk.full, .cmp-matrix > .us .mk.full { background: var(--accent-color); border-color: var(--accent-color); }
+.cmp-matrix > .us .mk.part { border-color: var(--accent-color); background: linear-gradient(90deg, var(--accent-color) 50%, transparent 50%); }
+.cmp-legend { display: flex; justify-content: center; flex-wrap: wrap; gap: 18px; margin-top: 14px; font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim-color); }
+.cmp-legend span { display: inline-flex; align-items: center; gap: 8px; }
+.cmp-legend .mk { width: 12px; height: 12px; }
+@media (max-width: 640px) {
+    .cmp-matrix { grid-template-columns: minmax(0, 1.9fr) repeat(4, minmax(0, 1fr)); padding: 6px 8px 10px; }
+    .cmp-matrix::before { right: 8px; width: calc((100% - 16px) * 1 / 5.9); }
+    .cmp-matrix > .cm-h { font-size: 8.5px; letter-spacing: 0.04em; min-height: 58px; padding: 6px 2px; }
+    .cmp-matrix > .cm-r { font-size: 13px; line-height: 1.25; }
+    .cmp-matrix > div { padding: 8px 3px; }
+    .mk { width: 13px; height: 13px; }
+}
+
+/* Compare: engagement modes */
+.mode-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.mode-card { background: #fff; border-radius: 20px; box-shadow: var(--card-shadow); border: 1px solid rgba(15,23,42,0.05); padding: 24px 24px 22px; display: flex; flex-direction: column; gap: 8px; }
+.mode-card .mode-letter { font-family: var(--font-display); font-size: 44px; font-weight: 900; line-height: 1; letter-spacing: -0.03em; color: var(--accent-color); }
+.mode-card .mode-title { font-family: var(--font-display); font-size: 21px; font-weight: 900; letter-spacing: -0.02em; color: var(--text-color); }
+.mode-card p { font-size: 14.5px; color: var(--tagline-color); margin: 0; }
+@media (max-width: 600px) { .mode-grid { grid-template-columns: 1fr; } }
+
+.stepper-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 28px; }
+@media (max-width: 768px) { .stepper-3 { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 480px) { .stepper-3 { grid-template-columns: 1fr; } }
+
+/* Privacy: signed documents */
+.doc-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.doc-tile { background: #fff; border-radius: 18px; box-shadow: var(--card-shadow); border: 1px solid rgba(15,23,42,0.05); padding: 20px 18px; display: flex; align-items: center; gap: 14px; }
+.doc-ico { flex: none; width: 30px; height: 38px; border-radius: 4px 10px 4px 4px; border: 2px solid var(--text-color); position: relative; background: linear-gradient(var(--text-color), var(--text-color)) 6px 14px / 14px 2px no-repeat, linear-gradient(var(--text-color), var(--text-color)) 6px 20px / 12px 2px no-repeat, linear-gradient(var(--accent-color), var(--accent-color)) 6px 26px / 9px 2px no-repeat; }
+.doc-tile b { font-family: var(--font-display); font-size: 16.5px; font-weight: 900; letter-spacing: -0.01em; color: var(--text-color); line-height: 1.2; }
+@media (max-width: 720px) { .doc-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 420px) { .doc-tile { padding: 16px 14px; gap: 10px; } .doc-tile b { font-size: 14.5px; } }
+
+/* Formats: manifest excerpt */
+.code-card { background: #0f172a; border-radius: 20px; box-shadow: var(--card-shadow); overflow: hidden; }
+.code-card .code-bar { display: flex; align-items: center; gap: 8px; padding: 14px 18px; border-bottom: 1px solid rgba(148,163,184,0.16); font-family: var(--font-mono); font-size: 10.5px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #94a3b8; }
+.code-card .code-bar i { width: 8px; height: 8px; border-radius: 50%; background: #334155; }
+.code-card pre { margin: 0; padding: 20px 22px 22px; overflow-x: auto; font-family: var(--font-mono); font-size: 13px; line-height: 1.7; color: #cbd5e1; }
+.code-card .k { color: #93c5fd; } .code-card .s { color: #86efac; } .code-card .b { color: #fcd34d; }
+@media (max-width: 480px) { .code-card pre { font-size: 11.5px; padding: 16px; } }
+
+/* Domains: sensor tiles reuse .format-tiles; three across */
+.format-tiles.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 640px) { .format-tiles.three { grid-template-columns: 1fr; } }
+.also-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+
+/* =========================================================
    Localized pages: script-specific fallbacks behind the brand fonts.
    Latin glyphs keep Outfit / Plus Jakarta / JetBrains Mono.
    ========================================================= */

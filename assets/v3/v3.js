@@ -734,7 +734,7 @@
         if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { measure(); kick(900); });
 
         const activate = () => {
-            if (!heroSlot) { window.location.href = '/v3'; return; }
+            if (!heroSlot) { window.location.href = '/'; return; }
             if (progress > 0.35) { window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
             carrier.classList.remove('animating'); void carrier.offsetWidth; carrier.classList.add('animating');
         };

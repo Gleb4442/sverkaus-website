@@ -45,7 +45,10 @@
   ],
   "redirects": [
     { "source": "/terms", "destination": "/any/terms", "permanent": true },
-    { "source": "/refund", "destination": "/any/refund", "permanent": true }
+    { "source": "/refund", "destination": "/any/refund", "permanent": true },
+    { "source": "/v3", "destination": "/", "permanent": false },
+    { "source": "/v3-specs", "destination": "/methodology", "permanent": false },
+    { "source": "/v3-partners", "destination": "/partners", "permanent": false }
   ],
   "rewrites": [
     { "source": "/any/privacy", "destination": "/any/privacy.html" },

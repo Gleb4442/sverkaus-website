@@ -276,7 +276,7 @@ html[lang="zh"] .hero-headline, html[lang="ko"] .hero-headline,
 html[lang="zh"] .overview-heading, html[lang="ko"] .overview-heading { letter-spacing: -0.01em; }
 html[lang="de"] h1, html[lang="de"] h2, html[lang="de"] h3,
 html[lang="pl"] h1, html[lang="pl"] h2, html[lang="pl"] h3,
-html[lang="uk"] h1, html[lang="uk"] h2, html[lang="uk"] h3 { overflow-wrap: break-word; hyphens: auto; }
+html[lang="uk"] h1, html[lang="uk"] h2, html[lang="uk"] h3 { overflow-wrap: break-word; hyphens: manual; }
 /* site.css hard-codes the brand fonts on a few components: route them through the variables */
 html[lang]:not([lang="en"]) :is(.pill-btn, .pilot-step-title, .vacancy-title, .partner-submit-btn) { font-family: var(--font-display); }
 html[lang]:not([lang="en"]) :is(.vacancy-eyebrow, .toggle-icon, .intent-pill) { font-family: var(--font-mono); }

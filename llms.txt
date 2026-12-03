@@ -33,6 +33,14 @@
 
 - [Full Technical & Operational Specification](https://sverkaus.com/llms-full.txt): Exhaustive canonical reference with academic citations, 2026 market comparison, 4 B2B engagement modes, Edge QA thresholds, domain-to-sensor matrices, format specs, 6-doc GDPR/EU AI Act governance, and Q&A.
 
+## Legal
+
+- [Legal hub](https://sverkaus.com/legal): Index of the website's legal documents.
+- [Privacy Policy](https://sverkaus.com/legal/privacy-policy): How personal data from the website, inquiry forms, job applications and email is handled (GDPR Art. 13/14). Workplace and participant recording is governed separately (see /privacy).
+- [Terms of Use](https://sverkaus.com/legal/terms): Website terms; the site is informational and forms no contract.
+- [Cookie & Storage Notice](https://sverkaus.com/legal/cookies): No cookies, no analytics; two first-party browser-storage entries.
+- [Imprint](https://sverkaus.com/legal/imprint): Provider identification (legal notice / Impressum).
+
 ## Contact
 
 - Robotics Teams & Pilot Scoping: gleb@sverkaus.com

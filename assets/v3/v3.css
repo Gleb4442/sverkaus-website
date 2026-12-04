@@ -321,6 +321,19 @@ html.on-dark-star .logo-dock-carrier .star-eye-wink { stroke: #fff; }
 @media (max-width: 640px) { .format-tiles.three { grid-template-columns: 1fr; } }
 .also-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 
+/* Home: where real data can leave — three regions */
+.geo-cmp { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.geo-card { background: #fff; border-radius: 20px; box-shadow: var(--card-shadow); border: 1px solid rgba(15,23,42,0.05); padding: 22px 22px 20px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; min-width: 0; }
+.geo-card.us { background: linear-gradient(var(--accent-soft), var(--accent-soft)), #fff; border-color: rgba(37,99,235,0.28); }
+.geo-card .geo-card-region { margin-top: 6px; font-family: var(--font-mono); font-size: 10.5px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim-color); }
+.geo-card.us .geo-card-region { color: var(--accent-color); }
+.geo-card-big { font-family: var(--font-display); font-size: 30px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.05; color: var(--text-color); }
+.geo-card-desc { margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--tagline-color); }
+.geo-card-src { margin: auto 0 0; padding-top: 6px; font-family: var(--font-mono); font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--dim-color); }
+.geo-card-src a { color: inherit; text-decoration: underline; text-decoration-color: rgba(100,116,139,0.4); text-underline-offset: 3px; }
+.geo-card-src a:hover { color: var(--accent-color); }
+@media (max-width: 760px) { .geo-cmp { grid-template-columns: 1fr; } .geo-card-big { font-size: 28px; } }
+
 /* =========================================================
    Localized pages: script-specific fallbacks behind the brand fonts.
    Latin glyphs keep Outfit / Plus Jakarta / JetBrains Mono.

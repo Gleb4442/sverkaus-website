@@ -192,7 +192,7 @@
         }
     </script>
     <link rel="stylesheet" href="/assets/css/site.css?v=20261128c">
-    <link rel="stylesheet" href="/assets/v3/v3.css?v=9">
+    <link rel="stylesheet" href="/assets/v3/v3.css?v=10">
     <link rel="stylesheet" href="/assets/v3/legal.css?v=1">
 </head>
 <body>
@@ -265,10 +265,18 @@
                 <div class="logo-hero-slot" id="logo-hero-slot" aria-hidden="true"></div>
                 <p class="lab-name">Physical AI Data Lab</p>
                 <h1 class="hero-headline">Real Work. Robot-Ready Data.</h1>
-                <p class="hero-sub">Specification-driven capture inside live workplaces.</p>
-                <div class="hero-cta-pills">
-                    <a href="#contact" class="pill-btn primary">Scope a Pilot</a>
-                    <a href="#capture-stack" class="pill-btn ghost">What You Get</a>
+                <p class="hero-sub">We connect robotics teams with live workplaces.</p>
+                <div class="aud-pick" role="group" aria-label="Choose your side">
+                    <a class="aud-card" href="#contact" data-aud="buyer">
+                        <span class="aud-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 21h8M9 21v-5l6-6"/><circle cx="9" cy="16" r="1.6"/><circle cx="15" cy="10" r="1.6"/><path d="M15 10l3-3 2 2M18 7l1-3"/></svg></span>
+                        <span class="aud-text"><span class="aud-who">I build robots</span><span class="aud-next">Describe Your Task &amp; Format</span></span>
+                        <span class="aud-arrow" aria-hidden="true">→</span>
+                    </a>
+                    <a class="aud-card" href="/partners#partner-apply" data-aud="site">
+                        <span class="aud-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21V11l5 3V11l5 3V7l8 4v10z"/><path d="M3 21h18M7 18h2M12 18h2M17 18h2"/></svg></span>
+                        <span class="aud-text"><span class="aud-who">I run a factory or warehouse</span><span class="aud-next">Propose an Operation</span></span>
+                        <span class="aud-arrow" aria-hidden="true">→</span>
+                    </a>
                 </div>
             </div>
             <div class="bottom-projects">
@@ -279,41 +287,162 @@
 
         <div class="overview-details">
 
-            <!-- 01. Why Sverkaus -->
+            <!-- 01. What you pay for (robotics teams) -->
             <div class="overview-block" id="edge">
-                <div class="overview-kicker">01 · Why Sverkaus</div>
-                <h2 class="overview-heading">Generic Video Stalls. Live Shifts Transfer.</h2>
-                <div class="v2-compare-grid">
-                    <div class="v2-compare-card muted">
-                        <div class="v2-compare-head">
-                            <span class="v2-compare-label">Typical POV &amp; Studio Vendors</span>
-                            <span class="v2-compare-badge">Low Transfer</span>
+                <div class="overview-kicker">01 · For Robotics Teams</div>
+                <h2 class="overview-heading">Bench Data Breaks on the Floor.</h2>
+                <div class="pay-grid">
+                    <div class="pay-card wide">
+                        <div class="pay-viz pay-sensors">
+                            <svg viewBox="20 0 310 170" aria-hidden="true">
+                                <g class="fig muted">
+                                    <circle cx="80" cy="34" r="15"/><rect x="61" y="56" width="38" height="62" rx="13"/>
+                                    <path d="M63 64 L42 112 M97 64 L118 112"/>
+                                </g>
+                                <circle class="s-cam" cx="80" cy="25" r="5.5"/>
+                                <text class="lbl" x="80" y="152" text-anchor="middle">HEAD CAM ONLY</text>
+                                <text class="vs" x="172" y="92" text-anchor="middle">vs</text>
+                                <g class="fig">
+                                    <circle cx="262" cy="34" r="15"/><rect x="243" y="56" width="38" height="62" rx="13"/>
+                                    <path d="M245 64 L224 112 M279 64 L300 112"/>
+                                </g>
+                                <circle class="s-cam" cx="262" cy="25" r="5.5"/>
+                                <circle class="s-heat" cx="276" cy="30" r="5"/>
+                                <rect class="s-cam" x="256" y="70" width="12" height="12" rx="3"/>
+                                <rect class="s-emg" x="226" y="84" width="12" height="7" rx="3" transform="rotate(-66 232 88)"/>
+                                <rect class="s-emg" x="286" y="84" width="12" height="7" rx="3" transform="rotate(66 292 88)"/>
+                                <circle class="s-cam" cx="227" cy="104" r="5"/><circle class="s-cam" cx="297" cy="104" r="5"/>
+                                <circle class="s-glove" cx="221" cy="120" r="8"/><circle class="s-glove" cx="303" cy="120" r="8"/>
+                                <text class="lbl us" x="262" y="152" text-anchor="middle">SVERKAUS RIG</text>
+
+                            </svg>
+                            <ul class="pay-legend">
+                                <li><i class="s-cam"></i>Head · chest · wrist cams</li>
+                                <li><i class="s-heat"></i>Thermal</li>
+                                <li><i class="s-glove"></i>Gloves · tactile</li>
+                                <li><i class="s-emg"></i>sEMG · muscle effort</li>
+                            </ul>
                         </div>
-                        <ul class="v2-compare-list">
-                            <li><span class="v2-ico bad">✕</span><span>Head-camera only. No wrist view, no 3D hands.</span></li>
-                            <li><span class="v2-ico bad">✕</span><span>Endless repeats on one sterile bench.</span></li>
-                            <li><span class="v2-ico bad">✕</span><span>Scripted perfect takes. No recoveries.</span></li>
-                            <li><span class="v2-ico bad">✕</span><span>Unchecked data. Problems found after delivery.</span></li>
-                        </ul>
+                        <div class="pay-title">A Head Cam Misses the Grasp.</div>
+                        <p class="pay-desc">The sensors your policy needs — set per project.</p>
                     </div>
-                    <div class="v2-compare-card winner">
-                        <div class="v2-compare-head">
-                            <span class="v2-compare-label">Sverkaus</span>
-                            <span class="v2-compare-badge">Live Integrator</span>
+                    <div class="pay-card">
+                        <div class="pay-viz pay-roles" aria-hidden="true">
+                            <span class="off">Staged bench</span>
+                            <span><i></i>Sewing line</span>
+                            <span><i></i>Assembly bench</span>
+                            <span><i></i>Pick station</span>
                         </div>
-                        <ul class="v2-compare-list">
-                            <li><span class="v2-ico good">✓</span><span><strong>Wrist + 3D hands</strong> — the views policies learn from.</span></li>
-                            <li><span class="v2-ico good">✓</span><span><strong>Real workplaces</strong> — diversity, zero staging.</span></li>
-                            <li><span class="v2-ico good">✓</span><span><strong>Slips &amp; recoveries kept</strong> — built for RL.</span></li>
-                            <li><span class="v2-ico good">✓</span><span><strong>Edge QA on site</strong> — checked before it ships.</span></li>
-                        </ul>
+                        <div class="pay-title">Pros at Work. Not Actors.</div>
+                        <p class="pay-desc">Skilled workers on live operations.</p>
+                    </div>
+                    <div class="pay-card">
+                        <div class="pay-viz pay-spec" aria-hidden="true">
+                            <div><b>TASK</b><span>cable routing</span><em>✓</em></div>
+                            <div><b>VIEWS</b><span>head · 2× wrist</span><em>✓</em></div>
+                            <div><b>RATE</b><span>30 fps</span><em>✓</em></div>
+                            <div><b>OUT</b><span>LeRobot</span><em>✓</em></div>
+                        </div>
+                        <div class="pay-title">Your Spec. Our Rig.</div>
+                        <p class="pay-desc">Task, views and format fixed before day one.</p>
+                    </div>
+                    <div class="pay-card">
+                        <div class="pay-viz" aria-hidden="true">
+                            <svg class="pay-slip" viewBox="0 0 260 110">
+                                <path class="go" d="M14 92 C 50 90, 80 58, 112 46"/>
+                                <path class="drop" d="M112 46 L 128 74"/>
+                                <path class="rec" d="M128 74 C 160 80, 200 44, 236 26"/>
+                                <circle class="start" cx="14" cy="92" r="5"/>
+                                <path class="slipmark" d="M112 34 l9 15 h-18z"/>
+                                <circle class="target" cx="236" cy="26" r="9"/><circle class="target-in" cx="236" cy="26" r="3.5"/>
+                                <text x="92" y="24">SLIP</text><text class="g" x="150" y="100">RECOVERY</text>
+                            </svg>
+                        </div>
+                        <div class="pay-title">Errors Kept. Labeled.</div>
+                        <p class="pay-desc">Slips, re-grasps and recoveries — not cut.</p>
+                    </div>
+                    <div class="pay-card">
+                        <div class="pay-viz pay-gates" aria-hidden="true">
+                            <span><em>✓</em>Sync</span>
+                            <span><em>✓</em>Occlusion</span>
+                            <span><em>✓</em>Coverage</span>
+                            <span class="redo"><em>↺</em>Blur → re-shoot</span>
+                        </div>
+                        <div class="pay-title">Checked Before It Ships.</div>
+                        <p class="pay-desc">Quality gates run on site, not after delivery.</p>
+                    </div>
+                    <div class="pay-card full">
+                        <div class="pay-full-text">
+                            <div class="pay-title">Rights on Paper.</div>
+                            <p class="pay-desc">Every delivery comes with documented data rights.</p>
+                        </div>
+                        <div class="pay-docs" aria-hidden="true">
+                            <span><i></i>Written consent</span>
+                            <span><i></i>Site agreement</span>
+                            <span><i></i>Provenance log</span>
+                            <span><i></i>Usage terms</span>
+                        </div>
                     </div>
                 </div>
+                <div class="center-cta"><a href="#contact" class="pill-btn primary">Describe Your Task</a></div>
             </div>
 
-            <!-- 02. Dataset richness -->
+            <!-- 02. For sites (factories, warehouses) -->
+            <div class="overview-block" id="sites">
+                <div class="overview-kicker">02 · For Factories &amp; Warehouses</div>
+                <h2 class="overview-heading">Earn Now. Automate Next.</h2>
+                <div class="site-flow">
+                    <div class="site-step">
+                        <div class="site-ico" aria-hidden="true">
+                            <svg viewBox="0 0 64 64"><rect x="8" y="18" width="30" height="22" rx="5"/><circle cx="23" cy="29" r="6"/><path d="M38 25l10-5v18l-10-5"/><circle class="coin" cx="48" cy="48" r="9"/><path class="coin-t" d="M45 48h6M48 45v6"/></svg>
+                        </div>
+                        <div class="site-num">01</div>
+                        <div class="pay-title">Earn From Capture.</div>
+                        <p class="pay-desc">You pick the operations. We record with consent — paid per agreement.</p>
+                    </div>
+                    <div class="site-arrow" aria-hidden="true">→</div>
+                    <div class="site-step">
+                        <div class="site-ico" aria-hidden="true">
+                            <svg viewBox="0 0 64 64"><path class="ax" d="M10 54h46M10 54V10"/><rect x="16" y="36" width="8" height="18" rx="2"/><rect x="28" y="26" width="8" height="28" rx="2"/><rect class="hl" x="40" y="14" width="8" height="40" rx="2"/></svg>
+                        </div>
+                        <div class="site-num">02</div>
+                        <div class="pay-title">See What’s Worth Automating.</div>
+                        <p class="pay-desc">A look at your process and its economics — scoped per project.</p>
+                    </div>
+                    <div class="site-arrow" aria-hidden="true">→</div>
+                    <div class="site-step">
+                        <div class="site-ico" aria-hidden="true">
+                            <svg viewBox="0 0 64 64"><rect x="8" y="22" width="22" height="22" rx="6"/><rect class="hl" x="34" y="22" width="22" height="22" rx="6"/><path d="M30 33h4"/><path class="tick" d="M39 33l4 4 8-8"/></svg>
+                        </div>
+                        <div class="site-num">03</div>
+                        <div class="pay-title">Get to a Pilot.</div>
+                        <p class="pay-desc">Solution match with tech partners. Partner pricing — open to negotiation.</p>
+                    </div>
+                </div>
+                <div class="center-cta">
+                    <a href="/partners#partner-apply" class="pill-btn primary">Propose an Operation</a>
+                    <a href="/partners" class="pill-btn ghost">How It Works</a>
+                </div>
+                <p class="subtle-note center-note">No robot purchase needed to start.</p>
+            </div>
+
+            <!-- 03. How it connects (both sides) -->
+            <div class="overview-block" id="loop">
+                <div class="overview-kicker">03 · How It Connects</div>
+                <h2 class="overview-heading">Data Today. Deployment Next.</h2>
+                <div class="loop-track">
+                    <div class="loop-node"><span class="loop-who site">Site</span><span class="loop-dot">01</span><div class="loop-title">Opens an Operation</div><p class="loop-desc">Agreed scope, consent.</p></div>
+                    <div class="loop-node"><span class="loop-who hub">Sverkaus</span><span class="loop-dot">02</span><div class="loop-title">Captures to Spec</div><p class="loop-desc">Pro workers, full sensors.</p></div>
+                    <div class="loop-node"><span class="loop-who team">Robot Team</span><span class="loop-dot">03</span><div class="loop-title">Trains &amp; Evaluates</div><p class="loop-desc">On real-work data.</p></div>
+                    <div class="loop-node"><span class="loop-who hub">Sverkaus</span><span class="loop-dot">04</span><div class="loop-title">Next Batch, Sharper</div><p class="loop-desc">Aimed at the failures.</p></div>
+                    <div class="loop-node maybe"><span class="loop-who both">Both</span><span class="loop-dot">05</span><div class="loop-title">Pilot at the Same Site</div><p class="loop-desc">Possible, by separate agreement.</p></div>
+                </div>
+                <p class="subtle-note center-note">A possible path, not a promise. Each step is agreed on its own.</p>
+            </div>
+
+            <!-- 04. Dataset richness -->
             <div class="overview-block" id="richness">
-                <div class="overview-kicker">02 · Dataset Richness</div>
+                <div class="overview-kicker">04 · Dataset Richness</div>
                 <h2 class="overview-heading">Variety Teaches. Repetition Doesn’t.</h2>
                 <div class="ev-grid">
                     <div class="ev-card">
@@ -363,9 +492,9 @@
                 <p class="subtle-note fp-note">Even a small batch spans scenarios, rooms, conditions and real slips — the whole workflow, not one move on loop.</p>
             </div>
 
-            <!-- 03. What You Get -->
+            <!-- 05. Capture kit -->
             <div class="overview-block" id="capture-stack">
-                <div class="overview-kicker">03 · What You Get</div>
+                <div class="overview-kicker">05 · Capture Kit</div>
                 <h2 class="overview-heading">Configured Around Your Robot.</h2>
                 <div class="v2-trio-grid">
                     <div class="v2-trio-card">
@@ -407,9 +536,9 @@
                 </div>
             </div>
 
-            <!-- 04. Live Workplaces -->
+            <!-- 06. Live Workplaces -->
             <div class="overview-block" id="domains">
-                <div class="overview-kicker">04 · Live Workplaces</div>
+                <div class="overview-kicker">06 · Live Workplaces</div>
                 <h2 class="overview-heading">Real Work. Zero Staging.</h2>
                 <div class="workplace-showcase" id="workplace-showcase">
                     <div class="showcase-list" role="tablist" aria-label="Workplaces">
@@ -443,9 +572,9 @@
                 </div>
             </div>
 
-            <!-- 05. Where we capture -->
+            <!-- 07. Where we capture -->
             <div class="overview-block" id="where">
-                <div class="overview-kicker">05 · Where We Capture</div>
+                <div class="overview-kicker">07 · Where We Capture</div>
                 <h2 class="overview-heading">Where Real Data Can Leave.</h2>
                 <div class="geo-cmp">
                     <div class="geo-card">
@@ -472,9 +601,9 @@
                 </div>
             </div>
 
-            <!-- 06. Pilot -->
+            <!-- 08. Pilot -->
             <div class="overview-block pilot-dark-band" id="pilot">
-                <div class="overview-kicker">06 · Pilot</div>
+                <div class="overview-kicker">08 · Pilot</div>
                 <h2 class="overview-heading">Spec to Batch. Three Steps.</h2>
                 <div class="pilot-stepper dark">
                     <div class="stepper-item">
@@ -493,18 +622,18 @@
                         <p class="stepper-desc">Edge QA, provenance, your format.</p>
                     </div>
                 </div>
-                <p class="subtle-note dark-note">Written site consent · Scoped privacy · Pay per accepted hour.</p>
+                <p class="subtle-note dark-note">Written site consent · Scoped privacy · Your format.</p>
             </div>
 
-            <!-- 07. Contact -->
+            <!-- 09. Contact -->
             <div class="overview-block contact-split" id="contact">
                 <div class="contact-left">
-                    <div class="overview-kicker">07 · Contact</div>
-                    <h2 class="overview-heading">Scope a Pilot.</h2>
+                    <div class="overview-kicker">09 · Contact</div>
+                    <h2 class="overview-heading">Describe Your Task.</h2>
                     <div class="contact-links-col">
                         <a href="mailto:gleb@sverkaus.com?subject=Pilot%20Requirements%20-%20Sverkaus" class="bold-link">gleb@sverkaus.com</a>
                         <a href="mailto:main@sverkaus.com?subject=Sverkaus%20Data%20Production%20Inquiry" class="bold-link">main@sverkaus.com</a>
-                        <span class="subtle-note"><a href="/partners" class="bold-link">Site Partnerships</a> · <a href="/careers" class="bold-link">Careers</a></span>
+                        <span class="subtle-note">Run a site? <a href="/partners#partner-apply" class="bold-link">Propose an Operation</a> · <a href="/careers" class="bold-link">Careers</a></span>
                     </div>
                 </div>
 

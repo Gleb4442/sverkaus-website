@@ -21,6 +21,12 @@
 - [Sample Batch Provenance Manifest (JSON)](https://sverkaus.com/specs/provenance-manifest.sample.json): Illustrative batch metadata contract including stream separation (`fabricated_robot_actions: false`), Recorded/Submitted/Accepted hours, calibration refs, SHA-256 checksums, and 6-doc privacy compliance fields.
 - [Sample Edge QA Validation Report (JSON)](https://sverkaus.com/specs/edge-qa-report.sample.json): Illustrative on-site Edge QA output showing `RELEASE/HOLD/REJECT` gate metrics, p95 cross-stream sync drift, hand visibility, kinematic reachability, and rejection breakdown.
 
+## Where We Capture
+
+- China: factory robot data is treated as a national-security matter; in November 2026 Chinese regulators blocked SoftBank's acquisition of ABB Robotics, reportedly over robot-data export concerns (https://www.therobotreport.com/chinese-regulators-block-softbanks-5-4b-acquisition-of-abb-robotics/).
+- Western Europe and the US: open but costly; average EU hourly labour cost was €34.9 in 2025 (Eurostat, https://ec.europa.eu/eurostat/product?code=ddn-20260331-2).
+- Ukraine and Eastern Europe (Sverkaus operating base; Germany and Poland per project): live workplaces, GDPR-grade documentation, lower cost per accepted hour.
+
 ## Regional & Localized Hubs
 
 - [Deutsch — Übersicht (Deutschland / DACH)](https://sverkaus.com/de) & [Standort-Partner (DE)](https://sverkaus.com/de/partners)
@@ -32,6 +38,13 @@
 ## Complete Machine-Readable Dossier
 
 - [Full Technical & Operational Specification](https://sverkaus.com/llms-full.txt): Exhaustive canonical reference with academic citations, 2026 market comparison, 4 B2B engagement modes, Edge QA thresholds, domain-to-sensor matrices, format specs, 6-doc GDPR/EU AI Act governance, and Q&A.
+
+## Legal
+
+- [Legal hub](https://sverkaus.com/legal): Index of the website's legal documents.
+- [Privacy Policy](https://sverkaus.com/legal/privacy-policy): How personal data from the website, inquiry forms, job applications and email is handled (GDPR Art. 13/14). Workplace and participant recording is governed separately (see /privacy).
+- [Terms of Use](https://sverkaus.com/legal/terms): Website terms; the site is informational and forms no contract.
+- [Cookie & Storage Notice](https://sverkaus.com/legal/cookies): No cookies, no analytics; two first-party browser-storage entries.
 
 ## Contact
 

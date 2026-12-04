@@ -1,0 +1,323 @@
+/* Sverkaus — Sites funnel (/partners).
+   Loaded after site.css + v3.css; only adds what the page needs on top:
+   goal picker, glue diagram, value flow, "From Shift to Pilot" path,
+   workplace tiles. Colours, type and cards come from the design system. */
+
+.sites-page { --grid-line: rgba(15, 23, 42, 0.05); --amber: #d97706; }
+
+/* ---------- line icons (24px grid, 1.8 stroke) ---------- */
+.sites-page .ic {
+    width: 22px; height: 22px; flex: none;
+    fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+}
+.sites-page .ic .ic-fill { fill: currentColor; stroke: none; }
+
+/* ---------- focus ---------- */
+.sites-hero .pill-btn:focus-visible,
+.sites-page a:focus-visible,
+.sites-page button:focus-visible,
+.sites-page summary:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 3px;
+}
+.sites-page .geo-faq-item summary { border-radius: 10px; }
+
+.sites-hero { padding-bottom: 24px; }
+.sites-hero .hero-headline { text-wrap: balance; }
+
+/* shared grid paper (same as the .art illustrations) */
+.sites-paper {
+    background:
+        linear-gradient(var(--grid-line) 1px, transparent 1px) 0 0 / 28px 28px,
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) 0 0 / 28px 28px,
+        #f8fafc;
+}
+
+/* =========================================================
+   01. Goal picker
+   ========================================================= */
+.goal-picker { display: flex; flex-direction: column; gap: 14px; margin-top: 4px; }
+.goal-chips { display: none; flex-wrap: wrap; gap: 8px; }
+.sites-js .goal-chips { display: flex; }
+.goal-chip {
+    display: inline-flex; align-items: center; gap: 8px;
+    border: 0; cursor: pointer;
+    padding: 10px 17px 10px 13px; border-radius: 9999px;
+    background: #fff; box-shadow: var(--card-shadow);
+    font-family: var(--font-display); font-size: 15px; font-weight: 800; letter-spacing: -0.01em;
+    color: var(--tagline-color);
+    transition: background .2s ease, color .2s ease, box-shadow .2s ease, transform .18s ease;
+}
+.goal-chip .ic { width: 18px; height: 18px; }
+.goal-chip:hover { color: var(--text-color); transform: translateY(-1px); }
+.goal-chip[aria-pressed="true"] { background: var(--accent-color); color: #fff; box-shadow: 0 2px 10px rgba(37, 99, 235, 0.24); }
+
+.goal-panels { display: grid; gap: 10px; }
+.goal-panel {
+    display: flex; align-items: flex-start; gap: 18px;
+    background: #fff; border-radius: 20px; box-shadow: var(--card-shadow);
+    padding: 22px 24px;
+}
+.sites-js .goal-panel:not(.is-active) { display: none; }
+.sites-js .goal-panel.is-active { animation: goalIn .4s var(--ease-glass, ease); }
+@keyframes goalIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.goal-ic {
+    width: 52px; height: 52px; flex: none; border-radius: 16px;
+    display: grid; place-items: center;
+    background: var(--accent-soft); color: var(--accent-color);
+}
+.goal-ic .ic { width: 26px; height: 26px; }
+.goal-body { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.goal-name { font-family: var(--font-display); font-size: 20px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.2; }
+.sites-js .goal-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+.goal-line { font-size: 17px; font-weight: 600; line-height: 1.45; color: var(--text-color); max-width: 700px; text-wrap: pretty; }
+.goal-layers { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+.goal-layer {
+    display: inline-flex; align-items: center; gap: 7px;
+    font-family: var(--font-mono); font-size: 10.5px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 6px 11px; border-radius: 9999px;
+    background: rgba(15, 23, 42, 0.04); color: #94a3b8;
+}
+.goal-layer::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: 0.45; }
+.goal-layer.on { background: var(--accent-soft); color: var(--accent-color); }
+.goal-layer.on::before { opacity: 1; }
+
+/* =========================================================
+   02. Glue: robotics companies <- Sverkaus -> your site
+   ========================================================= */
+.glue {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(170px, 1fr) minmax(0, 1fr);
+    align-items: center; margin-top: 8px;
+}
+.glue-side {
+    position: relative; z-index: 1;
+    display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px;
+    background: #fff; border-radius: 20px; box-shadow: var(--card-shadow);
+    padding: 26px 22px 24px;
+}
+.glue-side.is-site { box-shadow: 0 0 0 2px var(--accent-color), 0 14px 34px rgba(37, 99, 235, 0.14); }
+.glue-ic {
+    width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; margin-bottom: 4px;
+    background: #f1f5f9; color: var(--text-color);
+}
+.glue-ic .ic { width: 26px; height: 26px; }
+.is-site .glue-ic { background: var(--accent-color); color: #fff; }
+.glue-name { font-family: var(--font-display); font-size: 20px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.2; }
+.glue-line { font-size: 14px; line-height: 1.45; color: var(--tagline-color); max-width: 220px; }
+
+.glue-link { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.glue-hub {
+    position: relative; z-index: 1;
+    font-family: var(--font-mono); font-size: 11px; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase;
+    color: #fff; background: #0f172a; padding: 11px 18px 11px 20px; border-radius: 9999px;
+    box-shadow: 0 10px 26px rgba(15, 23, 42, 0.22);
+}
+.glue-flow { position: relative; display: block; width: calc(100% - 20px); height: 34px; --c: rgba(15, 23, 42, 0.45); }
+.glue-flow.to-right { --c: var(--accent-color); }
+.glue-flow::before {
+    content: ""; position: absolute; left: 0; right: 0; height: 2px;
+    background: repeating-linear-gradient(90deg, var(--c) 0 3px, transparent 3px 9px);
+    animation: glueL 1.1s linear infinite;
+}
+.glue-flow::after {
+    content: ""; position: absolute; width: 8px; height: 8px;
+    border-top: 2px solid var(--c); border-left: 2px solid var(--c);
+}
+.glue-flow.to-left::before { bottom: 6px; }
+.glue-flow.to-left::after { left: 0; bottom: 2px; transform: rotate(-45deg); }
+.glue-flow.to-right::before { top: 6px; animation-name: glueR; }
+.glue-flow.to-right::after { right: 0; top: 2px; transform: rotate(135deg); }
+.glue-lbl {
+    position: absolute; left: 0; right: 0; text-align: center; white-space: nowrap;
+    font-family: var(--font-mono); font-size: 9.5px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--c);
+}
+.to-left .glue-lbl { top: 0; }
+.to-right .glue-lbl { bottom: 0; }
+@keyframes glueL { to { background-position: -18px 0; } }
+@keyframes glueR { to { background-position: 18px 0; } }
+.glue-note { text-align: center; }
+
+/* =========================================================
+   03. Value flow: operation -> capture -> QA -> paid
+   ========================================================= */
+.earn-flow {
+    list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding: 40px 16px 32px;
+}
+.earn-card .earn-flow { background:
+    linear-gradient(var(--grid-line) 1px, transparent 1px) 0 0 / 28px 28px,
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) 0 0 / 28px 28px,
+    #f8fafc; }
+.earn-step { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; padding: 0 10px; }
+.earn-node {
+    position: relative; z-index: 1;
+    width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; margin-bottom: 8px;
+    background: #fff; border: 2px solid var(--text-color); color: var(--text-color);
+}
+.earn-node .ic { width: 26px; height: 26px; }
+.earn-step.is-pay .earn-node { background: var(--accent-color); border-color: var(--accent-color); color: #fff; box-shadow: 0 0 0 7px rgba(37, 99, 235, 0.1), 0 10px 24px rgba(37, 99, 235, 0.3); }
+.earn-title { font-family: var(--font-display); font-size: 17px; font-weight: 800; letter-spacing: -0.015em; line-height: 1.2; }
+.earn-line { font-size: 13.5px; line-height: 1.45; color: var(--tagline-color); }
+/* dashed connector + arrow from the previous node */
+.earn-step + .earn-step::before {
+    content: ""; position: absolute; top: 31px; left: calc(-50% + 40px); right: calc(50% + 40px); height: 2px;
+    background: repeating-linear-gradient(90deg, rgba(15, 23, 42, 0.3) 0 3px, transparent 3px 9px);
+    transform-origin: left center;
+}
+.earn-step + .earn-step::after {
+    content: ""; position: absolute; top: 28px; right: calc(50% + 40px); width: 7px; height: 7px;
+    border-top: 2px solid rgba(15, 23, 42, 0.38); border-right: 2px solid rgba(15, 23, 42, 0.38);
+    transform: rotate(45deg);
+}
+.earn-step.is-pay::before { background: repeating-linear-gradient(90deg, var(--accent-color) 0 3px, transparent 3px 9px); }
+.earn-step.is-pay::after { border-color: var(--accent-color); }
+
+/* reveal (armed by sites.js only when below the fold) */
+.rv-pending .earn-step { opacity: 0; transform: translateY(10px); }
+.rv-pending .earn-step::before { transform: scaleX(0); }
+.rv-pending.rv-in .earn-step { opacity: 1; transform: none; transition: opacity .6s ease, transform .7s var(--ease-glass, ease); transition-delay: calc(var(--i, 0) * 220ms); }
+.rv-pending.rv-in .earn-step::before { transform: none; transition: transform .5s ease; transition-delay: calc(var(--i, 0) * 220ms - 120ms); }
+.earn-step:nth-child(2) { --i: 1; }
+.earn-step:nth-child(3) { --i: 2; }
+.earn-step:nth-child(4) { --i: 3; }
+
+/* =========================================================
+   04. Signature: From Shift to Pilot
+   ========================================================= */
+.path-card {
+    background:
+        linear-gradient(var(--grid-line) 1px, transparent 1px) 0 0 / 28px 28px,
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) 0 0 / 28px 28px,
+        #f8fafc;
+}
+.path-flow { position: relative; padding: 44px 18px 36px; }
+.path-svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.path-steps { position: relative; z-index: 1; list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 6px; align-items: start; }
+/* no-JS fallback track */
+.path-steps::before {
+    content: ""; position: absolute; z-index: -1; left: 10%; right: 10%; top: 31px; height: 2px;
+    background: repeating-linear-gradient(90deg, var(--accent-color) 0 3px, transparent 3px 9px);
+}
+.has-line .path-steps::before { display: none; }
+
+.path-step { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 5px; padding: 0 6px; }
+/* rising staircase: shift -> pilot (only when the line is drawn by JS) */
+.has-line .path-step:nth-child(1) { margin-top: 56px; }
+.has-line .path-step:nth-child(2) { margin-top: 42px; }
+.has-line .path-step:nth-child(3) { margin-top: 28px; }
+.has-line .path-step:nth-child(4) { margin-top: 14px; }
+
+.path-node {
+    width: 62px; height: 62px; border-radius: 50%; display: grid; place-items: center; margin-bottom: 8px;
+    background: var(--accent-color); border: 2px solid var(--accent-color); color: #fff;
+    box-shadow: 0 0 0 7px rgba(37, 99, 235, 0.09), 0 10px 22px rgba(37, 99, 235, 0.22);
+    transition: background .6s ease, border-color .6s ease, color .6s ease, box-shadow .6s ease, transform .6s var(--ease-glass, ease);
+}
+.path-node .ic { width: 26px; height: 26px; }
+.path-step.is-deal .path-node {
+    background: #fff; color: #b45309; border: 2px dashed var(--amber);
+    box-shadow: 0 0 0 7px rgba(217, 119, 6, 0.08);
+}
+.path-num { font-family: var(--font-mono); font-size: 10px; font-weight: 800; letter-spacing: 0.12em; color: var(--accent-color); }
+.is-deal .path-num { color: #b45309; }
+.path-title { font-family: var(--font-display); font-size: 18px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.15; }
+.path-line { font-size: 13.5px; line-height: 1.45; color: var(--tagline-color); max-width: 170px; }
+.path-line .chip { display: table; margin: 2px auto 8px; }
+.path-num, .path-title, .path-line { transition: opacity .6s ease, transform .6s var(--ease-glass, ease); }
+
+/* armed (JS, before/while drawing): nodes wait in outline */
+.is-armed .path-step:not(.is-lit) .path-node {
+    background: #fff; border-color: rgba(15, 23, 42, 0.16); color: #94a3b8; box-shadow: none; transform: scale(0.9);
+}
+.is-armed .path-step.is-deal:not(.is-lit) .path-node { border-style: dashed; }
+.is-armed .path-step:not(.is-lit) :is(.path-num, .path-title, .path-line) { opacity: 0.2; transform: translateY(6px); }
+.path-step.is-near .path-node { transform: scale(1.07); }
+.path-note { max-width: 640px; }
+
+/* =========================================================
+   07. Workplace tiles
+   ========================================================= */
+.site-tiles { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.site-tile {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 5px;
+    background: #fff; border-radius: 18px; box-shadow: var(--card-shadow); padding: 20px 18px 18px;
+}
+.site-tile .ic { width: 26px; height: 26px; color: var(--accent-color); margin-bottom: 8px; }
+.site-tile b { font-family: var(--font-display); font-size: 19px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.15; color: var(--text-color); }
+.site-tile span { font-family: var(--font-mono); font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim-color); line-height: 1.5; }
+
+/* form note */
+.sites-form-note { font-size: 12px; color: var(--dim-color); }
+.sites-form-note a { color: var(--accent-color); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+/* =========================================================
+   Responsive
+   ========================================================= */
+@media (max-width: 760px) {
+    /* glue: stack vertically, flows run up/down */
+    .glue { grid-template-columns: minmax(0, 1fr); }
+    .glue-link { gap: 8px; padding: 6px 0; }
+    .glue-flow { width: 2px; height: 50px; }
+    .glue-flow::before { left: 0; right: auto; top: 0; bottom: 0; width: 2px; height: auto; background: repeating-linear-gradient(180deg, var(--c) 0 3px, transparent 3px 9px); animation-name: glueU; }
+    .glue-flow.to-right::before { animation-name: glueD; }
+    .glue-flow.to-left::after { left: -3px; top: 1px; bottom: auto; transform: rotate(45deg); }
+    .glue-flow.to-right::after { left: -3px; right: auto; top: auto; bottom: 1px; transform: rotate(225deg); }
+    .glue-lbl { left: 16px; right: auto; top: 50% !important; bottom: auto !important; transform: translateY(-50%); text-align: left; }
+    .glue-line { max-width: 260px; }
+
+    /* path: vertical, nodes on the left */
+    .path-flow { padding: 30px 20px 8px; }
+    .path-steps { grid-template-columns: minmax(0, 1fr); }
+    .path-steps::before { left: 51px; right: auto; top: 40px; bottom: 60px; width: 2px; height: auto; background: repeating-linear-gradient(180deg, var(--accent-color) 0 3px, transparent 3px 9px); }
+    .has-line .path-step:nth-child(n) { margin-top: 0; }
+    .path-step {
+        display: grid; grid-template-columns: 62px minmax(0, 1fr); grid-template-areas: "node num" "node title" "node line";
+        column-gap: 18px; row-gap: 3px; align-items: start; text-align: left; padding: 0 0 26px;
+    }
+    .path-node { grid-area: node; margin: 0; }
+    .path-num { grid-area: num; padding-top: 4px; }
+    .path-title { grid-area: title; }
+    .path-line { grid-area: line; max-width: none; }
+    .path-line .chip { margin: 4px 0 6px; }
+}
+@keyframes glueU { to { background-position: 0 -18px; } }
+@keyframes glueD { to { background-position: 0 18px; } }
+
+@media (max-width: 640px) {
+    .goal-panel { padding: 20px 18px; gap: 14px; }
+    .goal-ic { width: 44px; height: 44px; border-radius: 14px; }
+    .goal-ic .ic { width: 22px; height: 22px; }
+    .goal-line { font-size: 16px; }
+    .goal-chip { font-size: 14px; padding: 9px 14px 9px 11px; }
+
+    /* value flow: vertical list */
+    .earn-flow { grid-template-columns: minmax(0, 1fr); padding: 28px 20px 8px; }
+    .earn-step {
+        display: grid; grid-template-columns: 56px minmax(0, 1fr); grid-template-areas: "node title" "node line";
+        column-gap: 16px; row-gap: 2px; align-items: start; text-align: left; padding: 0 0 26px;
+    }
+    .earn-node { grid-area: node; width: 56px; height: 56px; margin: 0; }
+    .earn-node .ic { width: 24px; height: 24px; }
+    .earn-title { grid-area: title; padding-top: 8px; }
+    .earn-line { grid-area: line; }
+    .earn-step + .earn-step::before {
+        left: 27px; right: auto; top: -24px; width: 2px; height: 20px;
+        background: repeating-linear-gradient(180deg, rgba(15, 23, 42, 0.3) 0 3px, transparent 3px 9px);
+        transform-origin: center top;
+    }
+    .earn-step.is-pay::before { background: repeating-linear-gradient(180deg, var(--accent-color) 0 3px, transparent 3px 9px); }
+    .earn-step + .earn-step::after { top: -9px; left: 24.5px; right: auto; transform: rotate(135deg); }
+    .rv-pending .earn-step::before { transform: scaleY(0); }
+
+    .site-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .site-tile { padding: 16px 14px; }
+    .site-tile b { font-size: 16.5px; overflow-wrap: anywhere; }
+    .site-tile span { font-size: 9.5px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .glue-flow::before { animation: none; }
+    .sites-js .goal-panel.is-active { animation: none; }
+    .path-node, .path-num, .path-title, .path-line { transition: none; }
+}

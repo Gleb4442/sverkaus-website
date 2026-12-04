@@ -192,7 +192,7 @@
         }
     </script>
     <link rel="stylesheet" href="/assets/css/site.css?v=20261128c">
-    <link rel="stylesheet" href="/assets/v3/v3.css?v=8">
+    <link rel="stylesheet" href="/assets/v3/v3.css?v=9">
     <link rel="stylesheet" href="/assets/v3/legal.css?v=1">
 </head>
 <body>
@@ -311,9 +311,61 @@
                 </div>
             </div>
 
-            <!-- 02. What You Get -->
+            <!-- 02. Dataset richness -->
+            <div class="overview-block" id="richness">
+                <div class="overview-kicker">02 · Dataset Richness</div>
+                <h2 class="overview-heading">Variety Teaches. Repetition Doesn’t.</h2>
+                <div class="ev-grid">
+                    <div class="ev-card">
+                        <div class="ev-viz ev-bars" aria-hidden="true">
+                            <div class="ev-bar"><span class="ev-bar-label">−25% variety</span><span class="ev-bar-track"><span class="ev-bar-fill" style="width:25%"></span></span></div>
+                            <div class="ev-bar"><span class="ev-bar-label">−49% data</span><span class="ev-bar-track"><span class="ev-bar-fill muted" style="width:49%"></span></span></div>
+                            <div class="ev-bar-eq">= Same drop in generalization</div>
+                        </div>
+                        <div class="ev-title">Variety Beats Volume.</div>
+                        <p class="ev-desc">Cutting a quarter of task variety hurt as much as cutting half the data.</p>
+                        <p class="ev-src"><a href="https://arxiv.org/abs/2212.06817" target="_blank" rel="noopener">RT-1 · Google · 2022</a></p>
+                    </div>
+                    <div class="ev-card">
+                        <div class="ev-viz" aria-hidden="true">
+                            <svg class="ev-plateau" viewBox="0 0 240 110" preserveAspectRatio="none">
+                                <line class="ax" x1="8" y1="102" x2="236" y2="102"/>
+                                <line class="mark" x1="92" y1="10" x2="92" y2="102"/>
+                                <path class="same" d="M8 100 C 40 70, 70 52, 92 48 L 236 46"/>
+                                <path class="rich" d="M8 100 L 40 86 L 72 72 L 104 58 L 136 45 L 168 33 L 200 22 L 236 12"/>
+                                <g class="dots"><circle cx="40" cy="86" r="3"/><circle cx="72" cy="72" r="3"/><circle cx="104" cy="58" r="3"/><circle cx="136" cy="45" r="3"/><circle cx="168" cy="33" r="3"/><circle cx="200" cy="22" r="3"/><circle cx="236" cy="12" r="3"/></g>
+                            </svg>
+                            <div class="ev-legend"><span class="same">Same scene</span><span class="rich">New scenes</span></div>
+                        </div>
+                        <div class="ev-title">Repeats Plateau at ~50.</div>
+                        <p class="ev-desc">Past ~50 demos per scene, gains stop. New scenes keep paying off.</p>
+                        <p class="ev-src"><a href="https://arxiv.org/abs/2410.18647" target="_blank" rel="noopener">Data Scaling Laws · ICLR 2025</a></p>
+                    </div>
+                    <div class="ev-card">
+                        <div class="ev-viz ev-big" aria-hidden="true"><span>+62%</span></div>
+                        <div class="ev-title">Mistakes Teach Recovery.</div>
+                        <p class="ev-desc">Demos that include corrections beat clean-only demos in cluttered grasping.</p>
+                        <p class="ev-src"><a href="https://arxiv.org/abs/1703.09327" target="_blank" rel="noopener">DART · CoRL 2017</a></p>
+                    </div>
+                </div>
+                <div class="fp-compare">
+                    <div class="fp-card">
+                        <div class="fp-head"><span class="fp-label">Typical POV dataset</span><span class="chip">Hours of the same</span></div>
+                        <div class="fp-grid mono" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                        <div class="fp-tags"><span>One task</span><span>One bench</span><span>Clean takes</span></div>
+                    </div>
+                    <div class="fp-card us">
+                        <div class="fp-head"><span class="fp-label">Sverkaus dataset</span><span class="chip blue">Every hour different</span></div>
+                        <div class="fp-grid rich" aria-hidden="true"><i class="t3 g2"></i><i class="t4 g1"></i><i class="t1 g1"></i><i class="t3 g1"></i><i class="t5 g2"></i><i class="t1 g1"></i><i class="t4 g4"></i><i class="t1 g2"></i><i class="t1 g4"></i><i class="slip"></i><i class="rec"></i><i class="t1 g1"></i><i class="t2 g1"></i><i class="t5 g4"></i><i class="t1 g2"></i><i class="t1 g2"></i><i class="t3 g4"></i><i class="t2 g1"></i><i class="t5 g3"></i><i class="t5 g2"></i><i class="t1 g2"></i><i class="t3 g1"></i><i class="slip"></i><i class="rec"></i><i class="t5 g1"></i><i class="t5 g1"></i><i class="t5 g2"></i><i class="t4 g4"></i><i class="t3 g4"></i><i class="t5 g4"></i><i class="t3 g3"></i><i class="slip"></i><i class="rec"></i><i class="t2 g2"></i><i class="t2 g1"></i><i class="t5 g3"></i></div>
+                        <div class="fp-tags"><span>Scenarios</span><span>Rooms</span><span>Lighting</span><span>Objects</span><span class="warn">Slips &amp; recoveries</span><span>Full workflow</span></div>
+                    </div>
+                </div>
+                <p class="subtle-note fp-note">Even a small batch spans scenarios, rooms, conditions and real slips — the whole workflow, not one move on loop.</p>
+            </div>
+
+            <!-- 03. What You Get -->
             <div class="overview-block" id="capture-stack">
-                <div class="overview-kicker">02 · What You Get</div>
+                <div class="overview-kicker">03 · What You Get</div>
                 <h2 class="overview-heading">Configured Around Your Robot.</h2>
                 <div class="v2-trio-grid">
                     <div class="v2-trio-card">
@@ -355,9 +407,9 @@
                 </div>
             </div>
 
-            <!-- 03. Live Workplaces -->
+            <!-- 04. Live Workplaces -->
             <div class="overview-block" id="domains">
-                <div class="overview-kicker">03 · Live Workplaces</div>
+                <div class="overview-kicker">04 · Live Workplaces</div>
                 <h2 class="overview-heading">Real Work. Zero Staging.</h2>
                 <div class="workplace-showcase" id="workplace-showcase">
                     <div class="showcase-list" role="tablist" aria-label="Workplaces">
@@ -391,9 +443,9 @@
                 </div>
             </div>
 
-            <!-- 04. Where we capture -->
+            <!-- 05. Where we capture -->
             <div class="overview-block" id="where">
-                <div class="overview-kicker">04 · Where We Capture</div>
+                <div class="overview-kicker">05 · Where We Capture</div>
                 <h2 class="overview-heading">Where Real Data Can Leave.</h2>
                 <div class="geo-cmp">
                     <div class="geo-card">
@@ -420,9 +472,9 @@
                 </div>
             </div>
 
-            <!-- 05. Pilot -->
+            <!-- 06. Pilot -->
             <div class="overview-block pilot-dark-band" id="pilot">
-                <div class="overview-kicker">05 · Pilot</div>
+                <div class="overview-kicker">06 · Pilot</div>
                 <h2 class="overview-heading">Spec to Batch. Three Steps.</h2>
                 <div class="pilot-stepper dark">
                     <div class="stepper-item">
@@ -444,10 +496,10 @@
                 <p class="subtle-note dark-note">Written site consent · Scoped privacy · Pay per accepted hour.</p>
             </div>
 
-            <!-- 06. Contact -->
+            <!-- 07. Contact -->
             <div class="overview-block contact-split" id="contact">
                 <div class="contact-left">
-                    <div class="overview-kicker">06 · Contact</div>
+                    <div class="overview-kicker">07 · Contact</div>
                     <h2 class="overview-heading">Scope a Pilot.</h2>
                     <div class="contact-links-col">
                         <a href="mailto:gleb@sverkaus.com?subject=Pilot%20Requirements%20-%20Sverkaus" class="bold-link">gleb@sverkaus.com</a>

@@ -116,7 +116,8 @@
         }
     </script>
     <link rel="stylesheet" href="/assets/css/site.css?v=20261128c">
-    <link rel="stylesheet" href="/assets/v3/v3.css?v=7">
+    <link rel="stylesheet" href="/assets/v3/v3.css?v=8">
+    <link rel="stylesheet" href="/assets/v3/legal.css?v=1">
 </head>
 <body>
 
@@ -314,9 +315,38 @@
                 </div>
             </div>
 
-            <!-- 04. Pilot -->
+            <!-- 04. Where we capture -->
+            <div class="overview-block" id="where">
+                <div class="overview-kicker">04 · Де ми збираємо</div>
+                <h2 class="overview-heading">Звідки реальні дані можна вивезти.</h2>
+                <div class="geo-cmp">
+                    <div class="geo-card">
+                        <span class="chip red">Закрито</span>
+                        <span class="geo-card-region">Китай</span>
+                        <div class="geo-card-big">Дані не виїжджають.</div>
+                        <p class="geo-card-desc">Дані роботів із заводів вважають питанням національної безпеки.</p>
+                        <p class="geo-card-src"><a href="https://www.therobotreport.com/chinese-regulators-block-softbanks-5-4b-acquisition-of-abb-robotics/" target="_blank" rel="noopener">Угоду SoftBank–ABB заблоковано · лист. 2026</a></p>
+                    </div>
+                    <div class="geo-card">
+                        <span class="chip amber">Відкрито · Дорого</span>
+                        <span class="geo-card-region">Західна Європа · США</span>
+                        <div class="geo-card-big">34,9 € / год</div>
+                        <p class="geo-card-desc">Середня вартість години праці в ЄС — ще до обладнання та QA.</p>
+                        <p class="geo-card-src"><a href="https://ec.europa.eu/eurostat/product?code=ddn-20260331-2" target="_blank" rel="noopener">Eurostat · 2025</a></p>
+                    </div>
+                    <div class="geo-card us">
+                        <span class="chip green">Відкрито · Ефективно</span>
+                        <span class="geo-card-region">Україна · Східна Європа</span>
+                        <div class="geo-card-big">Реальні об’єкти.</div>
+                        <p class="geo-card-desc">Робочі цехи, документи за стандартом GDPR, нижча ціна прийнятої години.</p>
+                        <p class="geo-card-src">Наша база · Німеччина й Польща під проєкт</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 05. Pilot -->
             <div class="overview-block pilot-dark-band" id="pilot">
-                <div class="overview-kicker">04 · Пілот</div>
+                <div class="overview-kicker">05 · Пілот</div>
                 <h2 class="overview-heading">Від специфікації до партії. Три кроки.</h2>
                 <div class="pilot-stepper dark">
                     <div class="stepper-item">
@@ -335,25 +365,13 @@
                         <p class="stepper-desc">Edge QA, походження, ваш формат.</p>
                     </div>
                 </div>
-                <div class="geo-ledger dark">
-                    <div class="geo-col">
-                        <span class="geo-kicker primary">Операційна база</span>
-                        <div class="geo-val">Україна</div>
-                        <div class="geo-sub">Інженерія, Edge QA та пілоти.</div>
-                    </div>
-                    <div class="geo-col">
-                        <span class="geo-kicker">Під проєкт</span>
-                        <div class="geo-val">Німеччина · Польща · за запитом</div>
-                        <div class="geo-sub">Залежно від дозволів майданчика та обладнання.</div>
-                    </div>
-                </div>
                 <p class="subtle-note dark-note">Письмова згода майданчика · Чіткі межі приватності · Оплата за прийняту годину.</p>
             </div>
 
-            <!-- 05. Contact -->
+            <!-- 06. Contact -->
             <div class="overview-block contact-split" id="contact">
                 <div class="contact-left">
-                    <div class="overview-kicker">05 · Контакти</div>
+                    <div class="overview-kicker">06 · Контакти</div>
                     <h2 class="overview-heading">Обговорімо пілот.</h2>
                     <div class="contact-links-col">
                         <a href="mailto:gleb@sverkaus.com?subject=Pilot%20Requirements%20-%20Sverkaus" class="bold-link">gleb@sverkaus.com</a>
@@ -388,6 +406,7 @@
                         <button type="submit" class="partner-submit-btn" id="partner-submit-btn">Надіслати</button>
                         <span class="partner-status" id="partner-status" aria-live="polite"></span>
                     </div>
+                    <p class="form-privacy-note">Ваші дані ми використовуємо лише для відповіді на ваш запит. Докладніше — у нашій <a href="/legal/privacy-policy">Політиці конфіденційності</a>.</p>
                 </form>
             </div>
 
@@ -418,6 +437,8 @@
             <a href="/formats">Формати</a>
             <span class="footer-dot">·</span>
             <a href="/privacy">Приватність і GDPR</a>
+            <span class="footer-dot">·</span>
+            <a href="/legal">Правова інформація</a>
             <span class="footer-dot">·</span>
             <a href="/" hreflang="en" lang="en">EN</a>
             <span class="footer-dot">·</span>

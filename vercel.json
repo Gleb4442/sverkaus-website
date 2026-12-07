@@ -8,7 +8,7 @@
       "headers": [
         {
           "key": "Link",
-          "value": "<https://sverkaus.com/llms.txt>; rel=\"alternate\"; type=\"text/plain\", <https://sverkaus.com/llms-full.txt>; rel=\"alternate\"; type=\"text/plain\""
+          "value": "<https://www.sverkaus.com/llms.txt>; rel=\"alternate\"; type=\"text/plain\", <https://www.sverkaus.com/llms-full.txt>; rel=\"alternate\"; type=\"text/plain\""
         }
       ]
     },

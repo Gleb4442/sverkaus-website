@@ -14,7 +14,7 @@ VOID = {'br', 'img', 'input', 'meta', 'link', 'hr', 'source', 'wbr', 'path', 'ci
         'line', 'polyline', 'polygon', 'ellipse', 'stop', 'feGaussianBlur', 'feImage',
         'feDisplacementMap', 'feColorMatrix', 'feBlend', 'use'}
 SKIP = {'script', 'style', 'svg', 'head', 'title'}
-ATTRS = ('alt', 'aria-label', 'placeholder', 'title', 'data-tag')
+ATTRS = ('alt', 'aria-label', 'placeholder', 'title', 'data-tag', 'data-prompt-one', 'data-prompt-buyer', 'data-prompt-site', 'data-copied')
 
 
 class P(HTMLParser):

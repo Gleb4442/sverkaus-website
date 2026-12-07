@@ -51,4 +51,4 @@ Allow: /
 User-agent: cohere-ai
 Allow: /
 
-Sitemap: https://sverkaus.com/sitemap.xml
+Sitemap: https://www.sverkaus.com/sitemap.xml

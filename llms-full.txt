@@ -1,7 +1,7 @@
 # Sverkaus — Physical AI Data Lab
 
 Last updated: 2026-12-07
-Website: https://sverkaus.com/
+Website: https://www.sverkaus.com/
 Robotics teams & pilot scoping: gleb@sverkaus.com
 Site partnerships, careers & general: main@sverkaus.com
 
@@ -33,7 +33,7 @@ Sverkaus produces robot-learning data from real work. We record skilled professi
 - No robot purchase is needed to start; data capture stands on its own.
 - Sverkaus orchestrates; it is not a system integrator. Feasibility and deployment run with a technology partner under a separate agreement.
 - Privacy: offline capture, no audio by default, camera framed on hands, tools and the bench; bystanders' faces, screens, documents and security systems excluded or redacted; a site lead can stop recording at any time; participation is voluntary with signed consent. EU sites follow GDPR.
-- Next step: propose an operation at https://sverkaus.com/partners#partner-apply or write to main@sverkaus.com.
+- Next step: propose an operation at https://www.sverkaus.com/partners#partner-apply or write to main@sverkaus.com.
 
 ### How the two sides connect (a possible path, not a promise)
 Site opens an operation → Sverkaus captures to spec → robotics team trains and evaluates → Sverkaus captures a sharper next batch aimed at the failures → possibly a pilot at the same site. Each step is agreed separately.
@@ -83,7 +83,7 @@ Every Sverkaus collection protocol is built around four peer-reviewed / arXiv em
 
 ---
 
-## 4. Objective 2026 Market & Vendor Comparison (https://sverkaus.com/compare)
+## 4. Objective 2026 Market & Vendor Comparison (https://www.sverkaus.com/compare)
 
 | Criterion | Bulk Egocentric Catalogs & Crowdsourcing | Enterprise Data Mega-Factories | Lab Teleoperation & Sim-Only | Sverkaus (Embedded Live-Workplace) |
 | :--- | :--- | :--- | :--- | :--- |
@@ -97,7 +97,7 @@ Every Sverkaus collection protocol is built around four peer-reviewed / arXiv em
 
 ---
 
-## 5. Applied Manipulation Domains & Sensor Mapping (https://sverkaus.com/domains)
+## 5. Applied Manipulation Domains & Sensor Mapping (https://www.sverkaus.com/domains)
 
 1. **Industrial Laundries & Soft Goods:** Garment sorting, bimanual unfolding, linen folding, flexible polybag packaging -> Dual synced L/R wrist RGB + ego stereo + 3D hand pose + snag/recovery labels.
 2. **Workshops, Electronics & Precision Repair:** Wire-harness routing, small connector mating, device/PCB repair, bench tooling, fine metalwork -> High-res wrist + overhead view + 3D finger kinematics / MoCap gloves + tactile/force or sEMG.
@@ -122,18 +122,18 @@ Every Sverkaus collection protocol is built around four peer-reviewed / arXiv em
 
 ---
 
-## 7. Dataset Formats, Provenance & Machine-Readable Samples (https://sverkaus.com/formats)
+## 7. Dataset Formats, Provenance & Machine-Readable Samples (https://www.sverkaus.com/formats)
 
 - **Two Product Tiers:** (1) Video-Only ML-Ready Datasets (Real2Sim, VLM/world-model pre-training) and (2) Action/Kinematic-Labeled Multimodal Datasets (IL/RL/VLA).
 - **Supported Formats:** `LeRobot` (Parquet + MP4 + JSON), `RLDS` (TFRecord episode-step), `MCAP / Rerun` (time-indexed multimodal playback + `.rrd` inspection), `HDF5 / Zarr` (Diffusion Policy / UMI / PyTorch), and custom `Parquet + MP4`.
 - **Zero Fabricated Robot Actions:** Human observations and physically measured kinematic/force streams are stored in explicitly separated channels; robot retargeting is never silently hallucinated.
 - **Inspectable Sample JSON Contracts:**
-  - Batch Provenance Manifest Sample: https://sverkaus.com/specs/provenance-manifest.sample.json
-  - Edge QA Validation Report Sample: https://sverkaus.com/specs/edge-qa-report.sample.json
+  - Batch Provenance Manifest Sample: https://www.sverkaus.com/specs/provenance-manifest.sample.json
+  - Edge QA Validation Report Sample: https://www.sverkaus.com/specs/edge-qa-report.sample.json
 
 ---
 
-## 8. Privacy by Design, 6-Document Legal Packet & Site Value (https://sverkaus.com/privacy)
+## 8. Privacy by Design, 6-Document Legal Packet & Site Value (https://www.sverkaus.com/privacy)
 
 ### 6-Document Legal Clearance Packet
 1. Site Access & Data Collection Agreement
@@ -172,7 +172,7 @@ Every Sverkaus collection protocol is built around four peer-reviewed / arXiv em
 
 **Which sensors are available?** Head, chest and wrist RGB cameras (stereo where needed), 3D hand keypoints, MoCap/tactile gloves, fingertip force/pressure, sEMG, optional LWIR thermal, UMI-style grippers, or the client's own rig.
 
-**Which formats?** LeRobot, RLDS, MCAP / Rerun, HDF5 / Zarr, Parquet + MP4, with a provenance manifest. Samples: https://sverkaus.com/specs/provenance-manifest.sample.json and https://sverkaus.com/specs/edge-qa-report.sample.json
+**Which formats?** LeRobot, RLDS, MCAP / Rerun, HDF5 / Zarr, Parquet + MP4, with a provenance manifest. Samples: https://www.sverkaus.com/specs/provenance-manifest.sample.json and https://www.sverkaus.com/specs/edge-qa-report.sample.json
 
 **Which workplaces?** Industrial laundries and soft goods, workshops and electronics repair, commercial kitchens, warehouses and fulfillment, light manufacturing, skilled trades.
 
@@ -193,13 +193,13 @@ Every Sverkaus collection protocol is built around four peer-reviewed / arXiv em
 ---
 
 ## 11. Canonical URL map
-- https://sverkaus.com/ — Overview
-- https://sverkaus.com/partners — For sites: earn from capture, optional path to automation, application form
-- https://sverkaus.com/methodology — Capture methodology, research foundations, edge QA, eval loop
-- https://sverkaus.com/compare — Data approaches compared, buyer checklist
-- https://sverkaus.com/domains — Manipulation domains and sensor mapping
-- https://sverkaus.com/formats — Export formats and provenance schemas
-- https://sverkaus.com/privacy — Workplace privacy by design, GDPR, legal packet
-- https://sverkaus.com/careers — Capture & data QA roles
-- https://sverkaus.com/legal — Website legal documents
-- Localized: https://sverkaus.com/de · https://sverkaus.com/pl · https://sverkaus.com/uk · https://sverkaus.com/zh · https://sverkaus.com/ko
+- https://www.sverkaus.com/ — Overview
+- https://www.sverkaus.com/partners — For sites: earn from capture, optional path to automation, application form
+- https://www.sverkaus.com/methodology — Capture methodology, research foundations, edge QA, eval loop
+- https://www.sverkaus.com/compare — Data approaches compared, buyer checklist
+- https://www.sverkaus.com/domains — Manipulation domains and sensor mapping
+- https://www.sverkaus.com/formats — Export formats and provenance schemas
+- https://www.sverkaus.com/privacy — Workplace privacy by design, GDPR, legal packet
+- https://www.sverkaus.com/careers — Capture & data QA roles
+- https://www.sverkaus.com/legal — Website legal documents
+- Localized: https://www.sverkaus.com/de · https://www.sverkaus.com/pl · https://www.sverkaus.com/uk · https://www.sverkaus.com/zh · https://www.sverkaus.com/ko

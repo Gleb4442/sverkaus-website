@@ -1,10 +1,10 @@
 {
-  "$schema": "https://sverkaus.com/specs/provenance-manifest.sample.json",
+  "$schema": "https://www.sverkaus.com/specs/provenance-manifest.sample.json",
   "schema_version": "1.2.0",
   "notice": "Illustrative reference structure of a Sverkaus Physical AI Data Lab batch provenance manifest. Actual schemas and sensor fields are locked to each buyer's signed technical specification.",
   "producer": {
     "organization": "Sverkaus Physical AI Data Lab",
-    "url": "https://sverkaus.com",
+    "url": "https://www.sverkaus.com",
     "contact": "gleb@sverkaus.com"
   },
   "batch": {
@@ -93,7 +93,7 @@
     },
     "redaction_and_exclusion_log": "governance/exclusion_redaction_log.json"
   },
-  "edge_qa_summary_ref": "https://sverkaus.com/specs/edge-qa-report.sample.json",
+  "edge_qa_summary_ref": "https://www.sverkaus.com/specs/edge-qa-report.sample.json",
   "known_limitations": [
     "Human demonstration kinematics require buyer-side or separately scoped retargeting to specific robot URDFs.",
     "Natural workplace lighting variance is preserved intentionally to support policy generalization."

@@ -133,6 +133,7 @@ def build(lang, table, trans, by_en):
         head = head.replace('    <meta property="og:title"', f'    <meta property="og:locale" content="{OG_LOCALE[lang]}">\n    <meta property="og:title"', 1)
         head = set_hreflang(head, page)
         # JSON-LD: a small localized graph built from this page's own translated text
+        head = re.sub(r'    <script type="application/ld\+json">.*?</script>\n', '', head, flags=re.S)
         desc = plain(T(re.search(r'<meta name="description" content="([^"]*)">', src).group(1)))
         graph = [{
             '@type': 'WebPage', '@id': url(lang, page) + '#webpage', 'url': url(lang, page),

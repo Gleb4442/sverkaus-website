@@ -179,6 +179,16 @@ i.emg, .st-dot.emg { background: #a855f7; }
 .r-src { text-decoration: none; }
 .stat a:hover, .region a:hover { color: var(--accent-color); }
 
+.fp4 { max-width: 880px; margin: 72px auto 0; display: grid; gap: 14px; }
+.fp4-row { display: grid; grid-template-columns: 190px 1fr; align-items: center; gap: 16px; }
+.fp4-l { font-family: var(--font-display); font-size: 17px; font-weight: 800; color: #94a3b8; text-align: right; }
+.fp4-row.us .fp4-l { color: var(--text-color); }
+.fp4-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.fp4-tags span { font-family: var(--font-mono); font-size: 11px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; padding: 7px 12px; border-radius: 99px; background: rgba(15,23,42,0.05); color: #94a3b8; }
+.fp4-row.us .fp4-tags span { background: var(--accent-soft); color: var(--accent-color); }
+.fp4-row.us .fp4-tags span.warn { background: #fef3c7; color: #b45309; }
+.p4-node small { font-size: 13.5px; line-height: 1.4; color: var(--dim-color); }
+
 /* ---------- papers ---------- */
 .papers { position: relative; height: 420px; max-width: 480px; margin: 0 auto; }
 .paper { position: absolute; left: 50%; top: 50%; width: 270px; height: 340px; margin: -170px 0 0 -135px; padding: 30px 28px; border-radius: 10px; background: linear-gradient(180deg, #fff, #fafbfc); box-shadow: 0 0 0 1px rgba(15,23,42,0.05), 0 18px 40px -16px rgba(15,23,42,0.25); display: flex; flex-direction: column; gap: 12px; transition: transform .9s cubic-bezier(.2,.8,.2,1); }
@@ -296,6 +306,10 @@ html.no-js .rv { opacity: 1; transform: none; }
     .p4-node { display: grid; grid-template-columns: 20px 1fr; column-gap: 16px; row-gap: 2px; text-align: left; align-items: center; }
     .p4-dot { grid-row: span 2; margin: 0; align-self: start; position: relative; z-index: 1; }
     .p4-node b { font-size: 18px; }
+    .p4-node small { grid-column: 2; }
+    .p4-dot { grid-row: span 3; }
+    .fp4-row { grid-template-columns: 1fr; gap: 8px; }
+    .fp4-l { text-align: left; }
     .qa-row { grid-template-columns: 1fr 1fr 1fr; padding: 12px 14px; font-size: 11px; }
     .qa-id { grid-column: 1 / 2; }
     .qa-res { grid-column: 2 / 4; justify-self: end; }

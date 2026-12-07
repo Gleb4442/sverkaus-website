@@ -16,7 +16,7 @@ ROOT = os.path.dirname(os.path.dirname(D))
 sys.path.insert(0, D)
 from extract import extract  # noqa: E402
 
-BASE = 'https://sverkaus.com'
+BASE = 'https://www.sverkaus.com'
 PAGES = ['index', 'methodology', 'partners']
 LANGS = ['de', 'pl', 'uk', 'zh', 'ko']
 LABEL = {'en': 'EN', 'de': 'DE', 'pl': 'PL', 'uk': 'UA', 'zh': '中文', 'ko': '한국어'}
@@ -132,23 +132,24 @@ def build(lang, table, trans, by_en):
         head = re.sub(r'    <meta property="og:locale" content="[^"]*">\n', '', head)
         head = head.replace('    <meta property="og:title"', f'    <meta property="og:locale" content="{OG_LOCALE[lang]}">\n    <meta property="og:title"', 1)
         head = set_hreflang(head, page)
-        # JSON-LD: keep the earlier localized graph where one exists, else a small localized one
+        # JSON-LD: a small localized graph built from this page's own translated text
         head = re.sub(r'    <script type="application/ld\+json">.*?</script>\n', '', head, flags=re.S)
-        legacy = os.path.join(D, 'ldjson', f'{lang}-{page}.json')
-        if os.path.exists(legacy):
-            blocks = json.load(open(legacy))
-        else:
-            desc = plain(T(re.search(r'<meta name="description" content="([^"]*)">', src).group(1)))
-            graph = [{
-                '@type': 'WebPage', '@id': url(lang, page) + '#webpage', 'url': url(lang, page),
-                'name': plain(title), 'description': desc, 'inLanguage': lang,
-                'isPartOf': {'@id': BASE + '/#website'}, 'about': {'@id': BASE + '/#organization'},
-            }]
-            if page != 'index':
-                graph.append({'@type': 'BreadcrumbList', 'itemListElement': [
-                    {'@type': 'ListItem', 'position': 1, 'name': 'Sverkaus', 'item': url(lang, 'index')},
-                    {'@type': 'ListItem', 'position': 2, 'name': plain(title).split(' — ')[0], 'item': url(lang, page)}]})
-            blocks = [{'@context': 'https://schema.org', '@graph': graph}]
+        desc = plain(T(re.search(r'<meta name="description" content="([^"]*)">', src).group(1)))
+        graph = [{
+            '@type': 'WebPage', '@id': url(lang, page) + '#webpage', 'url': url(lang, page),
+            'name': plain(title), 'description': desc, 'inLanguage': lang,
+            'isPartOf': {'@id': BASE + '/#website'}, 'about': {'@id': BASE + '/#organization'},
+        }]
+        if page != 'index':
+            graph.append({'@type': 'BreadcrumbList', 'itemListElement': [
+                {'@type': 'ListItem', 'position': 1, 'name': 'Sverkaus', 'item': url(lang, 'index')},
+                {'@type': 'ListItem', 'position': 2, 'name': plain(title).split(' — ')[0].split(' | ')[0], 'item': url(lang, page)}]})
+        qa = re.findall(r'<details class="geo-faq-item">\s*<summary>(.*?)</summary>\s*<div class="geo-faq-answer">(.*?)</div>', body, re.S)
+        if qa:
+            graph.append({'@type': 'FAQPage', '@id': url(lang, page) + '#faq', 'inLanguage': lang, 'mainEntity': [
+                {'@type': 'Question', 'name': plain(q).strip(), 'acceptedAnswer': {'@type': 'Answer', 'text': re.sub(r'\s+', ' ', plain(a)).strip()}}
+                for q, a in qa]})
+        blocks = [{'@context': 'https://schema.org', '@graph': graph}]
         ld = ''.join('    <script type="application/ld+json">\n' + json.dumps(b, ensure_ascii=False, indent=2) + '\n    </script>\n' for b in blocks)
         head = head.replace('    <link rel="icon"', ld + '    <link rel="icon"', 1)
         if lang in FONTS:

@@ -1,5 +1,5 @@
 {
-  "$schema": "https://sverkaus.com/specs/edge-qa-report.sample.json",
+  "$schema": "https://www.sverkaus.com/specs/edge-qa-report.sample.json",
   "schema_version": "1.2.0",
   "notice": "Illustrative reference structure of a Sverkaus Edge QA validation report generated at the capture station prior to batch release. Thresholds are configured per buyer technical specification.",
   "batch_id": "SVK-SAMPLE-2026-001",

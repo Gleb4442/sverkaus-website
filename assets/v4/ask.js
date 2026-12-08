@@ -19,8 +19,32 @@
         let aud = seg ? 'buyer' : 'one';
         const prompt = () => box.dataset['prompt' + aud.charAt(0).toUpperCase() + aud.slice(1)] || box.dataset.promptOne || box.dataset.promptBuyer || '';
         const apply = () => box.querySelectorAll('.ask-btn').forEach(a => { if (URLS[a.dataset.ai]) a.href = URLS[a.dataset.ai](prompt()); });
+        const thumb = seg && seg.querySelector('.seg-thumb');
+        const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let anim = null;
+        if (thumb && !still && thumb.animate) seg.classList.add('js-seg');
+        // Liquid slide: the pill stretches as it travels, then settles with a soft bounce.
+        const glide = to => {
+            if (!seg.classList.contains('js-seg')) return;
+            const from = new DOMMatrix(getComputedStyle(thumb).transform).m41;
+            if (anim) anim.cancel();
+            const end = to === 'site' ? thumb.offsetWidth : 0;
+            const d = end - from;
+            if (Math.abs(d) < 1) return;
+            const k = Math.sign(d);
+            const t = (x, sx, sy) => `translateX(${x}px) scale(${sx}, ${sy})`;
+            anim = thumb.animate([
+                { transform: t(from, 1, 1), easing: 'cubic-bezier(.45,0,.55,1)' },
+                { transform: t(from + d * 0.5, 1.22, 0.86), offset: 0.42, easing: 'cubic-bezier(.2,.8,.3,1)' },
+                { transform: t(end + k * 3, 0.96, 1.04), offset: 0.74, easing: 'cubic-bezier(.4,0,.3,1)' },
+                { transform: t(end, 1, 1) }
+            ], { duration: 760 });
+            anim.onfinish = () => { anim = null; };
+        };
         box.querySelectorAll('.seg').forEach(b => b.addEventListener('click', () => {
+            if (b.dataset.aud === aud) return;
             aud = b.dataset.aud;
+            glide(aud);
             seg.dataset.aud = aud;
             box.querySelectorAll('.seg').forEach(x => { const on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', String(on)); });
             apply();

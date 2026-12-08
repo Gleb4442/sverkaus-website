@@ -143,3 +143,14 @@ if __name__ == '__main__':
     src = open(sys.argv[1]).read()
     for s, e, t, k in extract(src):
         print(k, '|', t[:110].replace('\n', ' '))
+
+
+# The footer language row differs per page (DE links to /de/<page>, ...). Before
+# extracting, put it back in one canonical form so the footer stays a single string.
+LANG_ROW = re.compile(r'<a href="/de[^"]*"[^>]*>DE</a>.*?<a href="/ko[^"]*"[^>]*>한국어</a>', re.S)
+CANON_ROW = '\n            <span class="footer-dot">·</span>\n            '.join(
+    f'<a href="/{l}">{t}</a>' for l, t in [('de', 'DE'), ('pl', 'PL'), ('uk', 'UA'), ('zh', '中文'), ('ko', '한국어')])
+
+
+def canonical(src):
+    return LANG_ROW.sub(lambda m: CANON_ROW, src, count=1)

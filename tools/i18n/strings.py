@@ -1,10 +1,10 @@
 """Build tools/i18n/strings.en.json: every unique translatable string of the
-three production pages (+ head meta and JS UI strings), with context."""
+localized production pages (+ head meta and JS UI strings), with context."""
 import json, re, sys, os
 sys.path.insert(0, os.path.dirname(__file__))
-from extract import extract
+from extract import extract, canonical
 
-PAGES = {'index': 'index.html', 'methodology': 'methodology.html', 'partners': 'partners.html'}
+PAGES = {p: p + '.html' for p in ['index', 'methodology', 'compare', 'domains', 'formats', 'privacy', 'partners']}
 JS = ['object', 'wrist cam', 'Close', 'Details', 'Please fill in all fields.', 'Please enter a valid email.',
       'Sending…', 'Sent. We’ll get back to you shortly.', 'Couldn’t send — please', 'Network error — please',
       'email us', 'Diagnose', 'Identify', 'Collect', 'Validate', 'Evaluate', 'Iterate', 'Data Engine', 'BATCH AFTER BATCH']
@@ -28,21 +28,32 @@ def meta(src):
         if m: out[key] = m.group(1)
     return out
 
+# Ids are stable: a string keeps its id across runs, new strings get the next free id,
+# so translations in <lang>.json never shift when pages change.
+OUT = os.path.join(os.path.dirname(__file__), 'strings.en.json')
+old = {it['en']: it['id'] for it in json.load(open(OUT))} if os.path.exists(OUT) else {}
+next_id = max([int(i[1:]) for i in old.values()] + [0])
 table, seen = [], {}
 def add(en, where, kind, note=None):
+    global next_id
     if en in seen:
         seen[en]['where'].append(where); return
-    item = {'id': 's%03d' % (len(table) + 1), 'en': en, 'kind': kind, 'where': [where]}
+    if en in old:
+        sid = old[en]
+    else:
+        next_id += 1; sid = 's%03d' % next_id
+    item = {'id': sid, 'en': en, 'kind': kind, 'where': [where]}
     if note: item['note'] = note
     seen[en] = item; table.append(item)
 
 for page, f in PAGES.items():
-    src = open(f).read()
+    src = canonical(open(f).read())
     for k, v in meta(src).items():
         add(v, f'{page}:head:{k}', 'head')
     for s, e, t, kind in extract(src):
         add(t, f'{page}:body', kind)
 for s in JS:
     add(s, 'js', 'js', NOTES.get(s))
-json.dump(table, open(os.path.join(os.path.dirname(__file__), 'strings.en.json'), 'w'), ensure_ascii=False, indent=1)
+table.sort(key=lambda x: int(x['id'][1:]))
+json.dump(table, open(OUT, 'w'), ensure_ascii=False, indent=1)
 print(len(table), 'strings,', sum(len(re.sub('<[^>]+>', '', x['en']).split()) for x in table), 'words')

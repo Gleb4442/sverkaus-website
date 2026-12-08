@@ -162,27 +162,315 @@
   </url>
   <url>
     <loc>https://www.sverkaus.com/compare</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.sverkaus.com/compare"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.sverkaus.com/de/compare"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.sverkaus.com/pl/compare"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.sverkaus.com/uk/compare"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.sverkaus.com/zh/compare"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.sverkaus.com/ko/compare"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sverkaus.com/compare"/>
+  </url>
+  <url>
+    <loc>https://www.sverkaus.com/de/compare</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.sverkaus.com/compare"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.sverkaus.com/de/compare"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.sverkaus.com/pl/compare"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.sverkaus.com/uk/compare"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.sverkaus.com/zh/compare"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.sverkaus.com/ko/compare"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sverkaus.com/compare"/>
+  </url>
+  <url>
+    <loc>https://www.sverkaus.com/pl/compare</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.sverkaus.com/compare"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.sverkaus.com/de/compare"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.sverkaus.com/pl/compare"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.sverkaus.com/uk/compare"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.sverkaus.com/zh/compare"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.sverkaus.com/ko/compare"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sverkaus.com/compare"/>
+  </url>
+  <url>
+    <loc>https://www.sverkaus.com/uk/compare</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.sverkaus.com/compare"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.sverkaus.com/de/compare"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.sverkaus.com/pl/compare"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.sverkaus.com/uk/compare"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.sverkaus.com/zh/compare"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.sverkaus.com/ko/compare"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sverkaus.com/compare"/>
+  </url>
+  <url>
+    <loc>https://www.sverkaus.com/zh/compare</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.sverkaus.com/compare"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.sverkaus.com/de/compare"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.sverkaus.com/pl/compare"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.sverkaus.com/uk/compare"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.sverkaus.com/zh/compare"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.sverkaus.com/ko/compare"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sverkaus.com/compare"/>
+  </url>
+  <url>
+    <loc>https://www.sverkaus.com/ko/compare</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.sverkaus.com/compare"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.sverkaus.com/de/compare"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.sverkaus.com/pl/compare"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.sverkaus.com/uk/compare"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.sverkaus.com/zh/compare"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.sverkaus.com/ko/compare"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sverkaus.com/compare"/>
   </url>
   <url>
     <loc>https://www.sverkaus.com/domains</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.sverkaus.com/domains"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.sverkaus.com/de/domains"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.sverkaus.com/pl/domains"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.sverkaus.com/uk/domains"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.sverkaus.com/zh/domains"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.sverkaus.com/ko/domains"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sverkaus.com/domains"/>
+  </url>
+  <url>
+    <loc>https://www.sverkaus.com/de/domains</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.sverkaus.com/domains"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.sverkaus.com/de/domains"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.sverkaus.com/pl/domains"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.sverkaus.com/uk/domains"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.sverkaus.com/zh/domains"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.sverkaus.com/ko/domains"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sverkaus.com/domains"/>
+  </url>
+  <url>
+    <loc>https://www.sverkaus.com/pl/domains</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.sverkaus.com/domains"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.sverkaus.com/de/domains"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.sverkaus.com/pl/domains"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.sverkaus.com/uk/domains"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.sverkaus.com/zh/domains"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.sverkaus.com/ko/domains"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sverkaus.com/domains"/>
+  </url>
+  <url>
+    <loc>https://www.sverkaus.com/uk/domains</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.sverkaus.com/domains"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.sverkaus.com/de/domains"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.sverkaus.com/pl/domains"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.sverkaus.com/uk/domains"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.sverkaus.com/zh/domains"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.sverkaus.com/ko/domains"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sverkaus.com/domains"/>
+  </url>
+  <url>
+    <loc>https://www.sverkaus.com/zh/domains</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.sverkaus.com/domains"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.sverkaus.com/de/domains"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.sverkaus.com/pl/domains"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.sverkaus.com/uk/domains"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.sverkaus.com/zh/domains"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.sverkaus.com/ko/domains"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sverkaus.com/domains"/>
+  </url>
+  <url>
+    <loc>https://www.sverkaus.com/ko/domains</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.sverkaus.com/domains"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.sverkaus.com/de/domains"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.sverkaus.com/pl/domains"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.sverkaus.com/uk/domains"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.sverkaus.com/zh/domains"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.sverkaus.com/ko/domains"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sverkaus.com/domains"/>
   </url>
   <url>
     <loc>https://www.sverkaus.com/formats</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.sverkaus.com/formats"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.sverkaus.com/de/formats"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.sverkaus.com/pl/formats"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.sverkaus.com/uk/formats"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.sverkaus.com/zh/formats"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.sverkaus.com/ko/formats"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sverkaus.com/formats"/>
+  </url>
+  <url>
+    <loc>https://www.sverkaus.com/de/formats</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.sverkaus.com/formats"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.sverkaus.com/de/formats"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.sverkaus.com/pl/formats"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.sverkaus.com/uk/formats"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.sverkaus.com/zh/formats"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.sverkaus.com/ko/formats"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sverkaus.com/formats"/>
+  </url>
+  <url>
+    <loc>https://www.sverkaus.com/pl/formats</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.sverkaus.com/formats"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.sverkaus.com/de/formats"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.sverkaus.com/pl/formats"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.sverkaus.com/uk/formats"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.sverkaus.com/zh/formats"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.sverkaus.com/ko/formats"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sverkaus.com/formats"/>
+  </url>
+  <url>
+    <loc>https://www.sverkaus.com/uk/formats</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.sverkaus.com/formats"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.sverkaus.com/de/formats"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.sverkaus.com/pl/formats"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.sverkaus.com/uk/formats"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.sverkaus.com/zh/formats"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.sverkaus.com/ko/formats"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sverkaus.com/formats"/>
+  </url>
+  <url>
+    <loc>https://www.sverkaus.com/zh/formats</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.sverkaus.com/formats"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.sverkaus.com/de/formats"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.sverkaus.com/pl/formats"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.sverkaus.com/uk/formats"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.sverkaus.com/zh/formats"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.sverkaus.com/ko/formats"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sverkaus.com/formats"/>
+  </url>
+  <url>
+    <loc>https://www.sverkaus.com/ko/formats</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.sverkaus.com/formats"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.sverkaus.com/de/formats"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.sverkaus.com/pl/formats"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.sverkaus.com/uk/formats"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.sverkaus.com/zh/formats"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.sverkaus.com/ko/formats"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sverkaus.com/formats"/>
   </url>
   <url>
     <loc>https://www.sverkaus.com/privacy</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.sverkaus.com/privacy"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.sverkaus.com/de/privacy"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.sverkaus.com/pl/privacy"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.sverkaus.com/uk/privacy"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.sverkaus.com/zh/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.sverkaus.com/ko/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sverkaus.com/privacy"/>
+  </url>
+  <url>
+    <loc>https://www.sverkaus.com/de/privacy</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.sverkaus.com/privacy"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.sverkaus.com/de/privacy"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.sverkaus.com/pl/privacy"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.sverkaus.com/uk/privacy"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.sverkaus.com/zh/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.sverkaus.com/ko/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sverkaus.com/privacy"/>
+  </url>
+  <url>
+    <loc>https://www.sverkaus.com/pl/privacy</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.sverkaus.com/privacy"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.sverkaus.com/de/privacy"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.sverkaus.com/pl/privacy"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.sverkaus.com/uk/privacy"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.sverkaus.com/zh/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.sverkaus.com/ko/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sverkaus.com/privacy"/>
+  </url>
+  <url>
+    <loc>https://www.sverkaus.com/uk/privacy</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.sverkaus.com/privacy"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.sverkaus.com/de/privacy"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.sverkaus.com/pl/privacy"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.sverkaus.com/uk/privacy"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.sverkaus.com/zh/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.sverkaus.com/ko/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sverkaus.com/privacy"/>
+  </url>
+  <url>
+    <loc>https://www.sverkaus.com/zh/privacy</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.sverkaus.com/privacy"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.sverkaus.com/de/privacy"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.sverkaus.com/pl/privacy"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.sverkaus.com/uk/privacy"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.sverkaus.com/zh/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.sverkaus.com/ko/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sverkaus.com/privacy"/>
+  </url>
+  <url>
+    <loc>https://www.sverkaus.com/ko/privacy</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.sverkaus.com/privacy"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.sverkaus.com/de/privacy"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.sverkaus.com/pl/privacy"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.sverkaus.com/uk/privacy"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.sverkaus.com/zh/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.sverkaus.com/ko/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sverkaus.com/privacy"/>
   </url>
 
   <!-- Site Partners & Localized Partner Hubs -->

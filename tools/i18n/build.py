@@ -3,10 +3,10 @@
     python3 tools/i18n/build.py            # all languages that have <lang>.json
     python3 tools/i18n/build.py de pl      # only these
 
-Sources: index.html, methodology.html, partners.html (English, v3 design).
+Sources: the English pages listed in PAGES.
 Strings: tools/i18n/strings.en.json + tools/i18n/<lang>.json (id -> text).
-Output:  <lang>/index.html, <lang>/methodology.html, <lang>/partners.html.
-Also refreshes the hreflang links in the English pages' head.
+Output:  <lang>/<page>.html for every page in PAGES.
+Also refreshes the hreflang links and the footer language row in the English pages.
 After changing English copy: run strings.py, translate the new ids, run build.py.
 """
 import json, os, re, sys
@@ -17,7 +17,7 @@ sys.path.insert(0, D)
 from extract import extract  # noqa: E402
 
 BASE = 'https://www.sverkaus.com'
-PAGES = ['index', 'methodology', 'partners']
+PAGES = ['index', 'methodology', 'compare', 'domains', 'formats', 'privacy', 'partners']
 LANGS = ['de', 'pl', 'uk', 'zh', 'ko']
 LABEL = {'en': 'EN', 'de': 'DE', 'pl': 'PL', 'uk': 'UA', 'zh': '中文', 'ko': '한국어'}
 OG_LOCALE = {'en': 'en_US', 'de': 'de_DE', 'pl': 'pl_PL', 'uk': 'uk_UA', 'zh': 'zh_CN', 'ko': 'ko_KR'}
@@ -26,7 +26,6 @@ FONTS = {
     'zh': 'https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap',
     'ko': 'https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap',
 }
-CRUMB = {'methodology': 'Specs', 'partners': 'Partners'}
 
 
 def path(lang, page):
@@ -80,7 +79,7 @@ def localize_links(html, lang):
             if href.startswith('#'):
                 return m.group(0)
             return f'href="/{lang}{frag}"'
-        if p in ('/methodology', '/partners'):
+        if p.lstrip('/') in PAGES:
             return f'href="/{lang}{p}{frag}"'
         return m.group(0)
     return re.sub(r'href="(/[^"]*|/)"', fix, html)
@@ -166,7 +165,7 @@ def refresh_english():
         f = os.path.join(ROOT, page + '.html')
         s = open(f).read()
         b0 = s.index('<body')
-        open(f, 'w').write(set_hreflang(s[:b0], page) + s[b0:])
+        open(f, 'w').write(set_hreflang(s[:b0], page) + set_lang_row(s[b0:], 'en', page))
 
 
 if __name__ == '__main__':

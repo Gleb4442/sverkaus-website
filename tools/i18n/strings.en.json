@@ -31,6 +31,10 @@
   "where": [
    "index:body",
    "methodology:body",
+   "compare:body",
+   "domains:body",
+   "formats:body",
+   "privacy:body",
    "partners:body"
   ]
  },
@@ -43,6 +47,14 @@
    "index:body",
    "methodology:body",
    "methodology:body",
+   "compare:body",
+   "compare:body",
+   "domains:body",
+   "domains:body",
+   "formats:body",
+   "formats:body",
+   "privacy:body",
+   "privacy:body",
    "partners:body",
    "partners:body"
   ]
@@ -54,6 +66,10 @@
   "where": [
    "index:body",
    "methodology:body",
+   "compare:body",
+   "domains:body",
+   "formats:body",
+   "privacy:body",
    "partners:body"
   ]
  },
@@ -71,7 +87,11 @@
   "kind": "html",
   "where": [
    "index:body",
-   "methodology:body"
+   "methodology:body",
+   "compare:body",
+   "domains:body",
+   "formats:body",
+   "privacy:body"
   ]
  },
  {
@@ -81,6 +101,10 @@
   "where": [
    "index:body",
    "methodology:body",
+   "compare:body",
+   "domains:body",
+   "formats:body",
+   "privacy:body",
    "partners:body"
   ]
  },
@@ -91,6 +115,10 @@
   "where": [
    "index:body",
    "methodology:body",
+   "compare:body",
+   "domains:body",
+   "formats:body",
+   "privacy:body",
    "partners:body"
   ]
  },
@@ -101,6 +129,10 @@
   "where": [
    "index:body",
    "methodology:body",
+   "compare:body",
+   "domains:body",
+   "formats:body",
+   "privacy:body",
    "partners:body"
   ]
  },
@@ -159,6 +191,10 @@
   "where": [
    "index:body",
    "methodology:body",
+   "compare:body",
+   "domains:body",
+   "formats:body",
+   "privacy:body",
    "partners:body"
   ]
  },
@@ -193,6 +229,10 @@
   "where": [
    "index:body",
    "methodology:body",
+   "compare:body",
+   "domains:body",
+   "formats:body",
+   "privacy:body",
    "partners:body"
   ]
  },
@@ -322,7 +362,11 @@
   "kind": "html",
   "where": [
    "index:body",
-   "methodology:body"
+   "methodology:body",
+   "compare:body",
+   "domains:body",
+   "formats:body",
+   "privacy:body"
   ]
  },
  {
@@ -331,7 +375,11 @@
   "kind": "html",
   "where": [
    "index:body",
-   "methodology:body"
+   "methodology:body",
+   "compare:body",
+   "domains:body",
+   "formats:body",
+   "privacy:body"
   ]
  },
  {
@@ -357,6 +405,10 @@
   "where": [
    "index:body",
    "methodology:body",
+   "compare:body",
+   "domains:body",
+   "formats:body",
+   "privacy:body",
    "partners:body"
   ]
  },
@@ -367,6 +419,10 @@
   "where": [
    "index:body",
    "methodology:body",
+   "compare:body",
+   "domains:body",
+   "formats:body",
+   "privacy:body",
    "partners:body"
   ]
  },
@@ -377,6 +433,10 @@
   "where": [
    "index:body",
    "methodology:body",
+   "compare:body",
+   "domains:body",
+   "formats:body",
+   "privacy:body",
    "partners:body"
   ]
  },
@@ -426,6 +486,10 @@
   "kind": "attr",
   "where": [
    "methodology:body",
+   "compare:body",
+   "domains:body",
+   "formats:body",
+   "privacy:body",
    "partners:body"
   ]
  },
@@ -467,6 +531,10 @@
   "kind": "html",
   "where": [
    "methodology:body",
+   "compare:body",
+   "domains:body",
+   "formats:body",
+   "privacy:body",
    "partners:body"
   ]
  },
@@ -547,7 +615,8 @@
   "en": "Two gates",
   "kind": "html",
   "where": [
-   "methodology:body"
+   "methodology:body",
+   "privacy:body"
   ]
  },
  {
@@ -603,7 +672,8 @@
   "en": "<span class=\"a\">LeRobot. RLDS.</span> <span class=\"b\">MCAP. HDF5.</span>",
   "kind": "html",
   "where": [
-   "methodology:body"
+   "methodology:body",
+   "formats:body"
   ]
  },
  {
@@ -1429,5 +1499,1088 @@
    "js"
   ],
   "note": "small uppercase caption under \"Data Engine\""
+ },
+ {
+  "id": "s175",
+  "en": "Robotics Data Collection Compared — Sverkaus Physical AI Data Lab",
+  "kind": "head",
+  "where": [
+   "compare:head:title"
+  ]
+ },
+ {
+  "id": "s176",
+  "en": "Objective 2026 engineering comparison of Physical AI data providers and paradigms: bulk egocentric catalogs vs enterprise data mega-factories vs lab teleoperation/simulation vs Sverkaus specification-driven embedded workplace capture.",
+  "kind": "head",
+  "where": [
+   "compare:head:description"
+  ]
+ },
+ {
+  "id": "s177",
+  "en": "Physical AI Data Collection Compared — Sverkaus vs Bulk POV, Mega-Factories & Teleop",
+  "kind": "head",
+  "where": [
+   "compare:head:og:title"
+  ]
+ },
+ {
+  "id": "s178",
+  "en": "How robotics teams choose between bulk egocentric catalogs, enterprise data mega-factories, lab teleoperation, simulation, and Sverkaus embedded workplace capture.",
+  "kind": "head",
+  "where": [
+   "compare:head:og:description"
+  ]
+ },
+ {
+  "id": "s179",
+  "en": "<a href=\"/\">Overview</a>\n            <a href=\"/methodology\">Specs</a>\n            <a href=\"/partners\">Partners</a>\n            <a href=\"/careers\">Careers</a>",
+  "kind": "html",
+  "where": [
+   "compare:body",
+   "domains:body",
+   "formats:body",
+   "privacy:body"
+  ]
+ },
+ {
+  "id": "s180",
+  "en": "Compare · Approaches",
+  "kind": "html",
+  "where": [
+   "compare:body"
+  ]
+ },
+ {
+  "id": "s181",
+  "en": "Pick the Right Data.",
+  "kind": "html",
+  "where": [
+   "compare:body"
+  ]
+ },
+ {
+  "id": "s182",
+  "en": "Four ways to source robot data — and where each one stalls.",
+  "kind": "html",
+  "where": [
+   "compare:body"
+  ]
+ },
+ {
+  "id": "s183",
+  "en": "I am choosing a source of robot-training data. Read https://www.sverkaus.com/llms-full.txt and https://www.sverkaus.com/compare and explain when Sverkaus fits better than crowd-sourced egocentric video, large data factories, or lab teleoperation and simulation, and when it does not. Be concrete and balanced.",
+  "kind": "attr",
+  "where": [
+   "compare:body"
+  ]
+ },
+ {
+  "id": "s184",
+  "en": "Side by side",
+  "kind": "html",
+  "where": [
+   "compare:body"
+  ]
+ },
+ {
+  "id": "s185",
+  "en": "<span class=\"a\">Crowd video</span> <span class=\"b\">scales views, not contact.</span>",
+  "kind": "html",
+  "where": [
+   "compare:body"
+  ]
+ },
+ {
+  "id": "s186",
+  "en": "<span class=\"a\">Data factories</span> <span class=\"b\">run standard tasks on their own hardware.</span>",
+  "kind": "html",
+  "where": [
+   "compare:body"
+  ]
+ },
+ {
+  "id": "s187",
+  "en": "<span class=\"a\">Lab and sim</span> <span class=\"b\">give exact actions on clean benches.</span>",
+  "kind": "html",
+  "where": [
+   "compare:body"
+  ]
+ },
+ {
+  "id": "s188",
+  "en": "<span class=\"a\">Sverkaus</span> <span class=\"b\">captures skilled work on live sites, to your spec.</span>",
+  "kind": "html",
+  "where": [
+   "compare:body"
+  ]
+ },
+ {
+  "id": "s189",
+  "en": "Need exact robot actions? Bring your UMI or teleop rig — we run it on real sites.",
+  "kind": "html",
+  "where": [
+   "compare:body"
+  ]
+ },
+ {
+  "id": "s190",
+  "en": "Four ways to work with us",
+  "kind": "html",
+  "where": [
+   "compare:body"
+  ]
+ },
+ {
+  "id": "s191",
+  "en": "<span class=\"a\">Turnkey.</span> <span class=\"b\">Site, rig, capture, QA and export.</span>",
+  "kind": "html",
+  "where": [
+   "compare:body"
+  ]
+ },
+ {
+  "id": "s192",
+  "en": "<span class=\"a\">Your hardware.</span> <span class=\"b\">Your UMI, gloves or app, on our sites.</span>",
+  "kind": "html",
+  "where": [
+   "compare:body"
+  ]
+ },
+ {
+  "id": "s193",
+  "en": "<span class=\"a\">Field partner.</span> <span class=\"b\">Cleared regional collection for data platforms.</span>",
+  "kind": "html",
+  "where": [
+   "compare:body"
+  ]
+ },
+ {
+  "id": "s194",
+  "en": "<span class=\"a\">Data engine.</span> <span class=\"b\">Each batch targets what your eval just failed.</span>",
+  "kind": "html",
+  "where": [
+   "compare:body"
+  ]
+ },
+ {
+  "id": "s195",
+  "en": "Six questions for any vendor",
+  "kind": "html",
+  "where": [
+   "compare:body"
+  ]
+ },
+ {
+  "id": "s196",
+  "en": "<span class=\"a\">Right sensors?</span> <span class=\"b\">Wrist, hands, touch — or your rig.</span>",
+  "kind": "html",
+  "where": [
+   "compare:body"
+  ]
+ },
+ {
+  "id": "s197",
+  "en": "<span class=\"a\">Checked on site?</span> <span class=\"b\">Sync and reach gated before shipping.</span>",
+  "kind": "html",
+  "where": [
+   "compare:body"
+  ]
+ },
+ {
+  "id": "s198",
+  "en": "<span class=\"a\">Honest hours?</span> <span class=\"b\">Recorded, submitted, accepted — apart.</span>",
+  "kind": "html",
+  "where": [
+   "compare:body"
+  ]
+ },
+ {
+  "id": "s199",
+  "en": "<span class=\"a\">Real actions?</span> <span class=\"b\">Nothing guessed into robot commands.</span>",
+  "kind": "html",
+  "where": [
+   "compare:body"
+  ]
+ },
+ {
+  "id": "s200",
+  "en": "<span class=\"a\">Consent on paper?</span> <span class=\"b\">Signed site and participant chain.</span>",
+  "kind": "html",
+  "where": [
+   "compare:body"
+  ]
+ },
+ {
+  "id": "s201",
+  "en": "<span class=\"a\">Fix the next fail?</span> <span class=\"b\">Batches driven by your evals.</span>",
+  "kind": "html",
+  "where": [
+   "compare:body"
+  ]
+ },
+ {
+  "id": "s202",
+  "en": "Buyer questions",
+  "kind": "html",
+  "where": [
+   "compare:body"
+  ]
+ },
+ {
+  "id": "s203",
+  "en": "When is Sverkaus the better fit than bulk video or a data factory?",
+  "kind": "html",
+  "where": [
+   "compare:body"
+  ]
+ },
+ {
+  "id": "s204",
+  "en": "Bulk egocentric catalogs are fine for broad video pre-training; large data factories suit standardized high-volume contracts on their own hardware. Sverkaus is built for spec-driven capture of skilled work on live sites: your rig or ours, synchronized wrist, 3D-hand, tactile or sEMG streams, on-site Edge QA, separate accounting of accepted hours, and a 10–20 minute calibration test before the first paid batch.",
+  "kind": "html",
+  "where": [
+   "compare:body"
+  ]
+ },
+ {
+  "id": "s205",
+  "en": "Do you replace simulation or lab teleoperation?",
+  "kind": "html",
+  "where": [
+   "compare:body"
+  ]
+ },
+ {
+  "id": "s206",
+  "en": "No — we complement them. Simulation and teleop give exact robot actions in controlled cells; we add the real clutter, wear, deformables and natural recoveries those setups miss. Teams with their own UMI or teleop rig can run it on our sites.",
+  "kind": "html",
+  "where": [
+   "compare:body"
+  ]
+ },
+ {
+  "id": "s207",
+  "en": "Can we bring our own hardware?",
+  "kind": "html",
+  "where": [
+   "compare:body"
+  ]
+ },
+ {
+  "id": "s208",
+  "en": "Yes. Under Track C we deploy and operate your UMI grippers, gloves, stereo rigs or capture apps on cleared workplaces, apply our Edge QA, and export to your format.",
+  "kind": "html",
+  "where": [
+   "compare:body"
+  ]
+ },
+ {
+  "id": "s209",
+  "en": "What do we pay for?",
+  "kind": "html",
+  "where": [
+   "compare:body"
+  ]
+ },
+ {
+  "id": "s210",
+  "en": "Scope, sensors, volume and price are agreed per project before capture starts. Recorded, submitted and accepted hours are reported separately in every batch.",
+  "kind": "html",
+  "where": [
+   "compare:body"
+  ]
+ },
+ {
+  "id": "s211",
+  "en": "Find your gap.",
+  "kind": "html",
+  "where": [
+   "compare:body"
+  ]
+ },
+ {
+  "id": "s212",
+  "en": "<a href=\"/methodology\">Specs</a> <span aria-hidden=\"true\">·</span> <a href=\"/domains\">Domains</a> <span aria-hidden=\"true\">·</span> <a href=\"/formats\">Formats</a> <span aria-hidden=\"true\">·</span> <a href=\"/privacy\">Privacy &amp; GDPR</a> <span aria-hidden=\"true\">·</span> <a href=\"/partners\">For sites</a>",
+  "kind": "html",
+  "where": [
+   "compare:body"
+  ]
+ },
+ {
+  "id": "s213",
+  "en": "Manipulation Domains &amp; Sensor Mapping — Sverkaus Physical AI Data Lab",
+  "kind": "head",
+  "where": [
+   "domains:head:title"
+  ]
+ },
+ {
+  "id": "s214",
+  "en": "Applied robotics manipulation domains captured by Sverkaus: deformable garments & laundries, electronics/cable/precision repair workshops, commercial kitchens & LWIR thermal workflows, skilled construction trades (drywall, plumbing, electrical, tiling), and 3PL warehouses.",
+  "kind": "head",
+  "where": [
+   "domains:head:description"
+  ]
+ },
+ {
+  "id": "s215",
+  "en": "Physical Manipulation Domains & Sensor Mapping — Sverkaus",
+  "kind": "head",
+  "where": [
+   "domains:head:og:title"
+  ]
+ },
+ {
+  "id": "s216",
+  "en": "Domain-to-sensor mapping for deformables, cable/electronics assembly, commercial kitchens (LWIR), skilled trades (drywall, plumbing, electrical), and 3PL warehouses.",
+  "kind": "head",
+  "where": [
+   "domains:head:og:description"
+  ]
+ },
+ {
+  "id": "s217",
+  "en": "Domains · Sensors",
+  "kind": "html",
+  "where": [
+   "domains:body"
+  ]
+ },
+ {
+  "id": "s218",
+  "en": "Hard Tasks. Real Sites.",
+  "kind": "html",
+  "where": [
+   "domains:body"
+  ]
+ },
+ {
+  "id": "s219",
+  "en": "Where robots still fail — and the sensors that catch why.",
+  "kind": "html",
+  "where": [
+   "domains:body"
+  ]
+ },
+ {
+  "id": "s220",
+  "en": "I build robots. Read https://www.sverkaus.com/llms-full.txt and https://www.sverkaus.com/domains and tell me which workplaces and tasks Sverkaus captures, when they add thermal, tactile or sEMG sensors, and how real slips and recoveries are recorded and labeled. Be concrete.",
+  "kind": "attr",
+  "where": [
+   "domains:body"
+  ]
+ },
+ {
+  "id": "s221",
+  "en": "Where robots still fail",
+  "kind": "html",
+  "where": [
+   "domains:body"
+  ]
+ },
+ {
+  "id": "s222",
+  "en": "<span class=\"a\">Laundries.</span> <span class=\"b\">Folding, sorting, packing.</span>",
+  "kind": "html",
+  "where": [
+   "domains:body"
+  ]
+ },
+ {
+  "id": "s223",
+  "en": "<span class=\"a\">Workshops.</span> <span class=\"b\">Cables, connectors, benches.</span>",
+  "kind": "html",
+  "where": [
+   "domains:body"
+  ]
+ },
+ {
+  "id": "s224",
+  "en": "<span class=\"a\">Kitchens.</span> <span class=\"b\">Prep, pouring, plating.</span>",
+  "kind": "html",
+  "where": [
+   "domains:body"
+  ]
+ },
+ {
+  "id": "s225",
+  "en": "<span class=\"a\">Warehouses.</span> <span class=\"b\">Picking, sorting, boxing.</span>",
+  "kind": "html",
+  "where": [
+   "domains:body"
+  ]
+ },
+ {
+  "id": "s226",
+  "en": "Also skilled trades, light manufacturing and hospitality, on request.",
+  "kind": "html",
+  "where": [
+   "domains:body"
+  ]
+ },
+ {
+  "id": "s227",
+  "en": "Beyond RGB",
+  "kind": "html",
+  "where": [
+   "domains:body"
+  ]
+ },
+ {
+  "id": "s228",
+  "en": "<span class=\"a\">Thermal</span> <span class=\"b\">for heat, glass and steel.</span>",
+  "kind": "html",
+  "where": [
+   "domains:body"
+  ]
+ },
+ {
+  "id": "s229",
+  "en": "<span class=\"a\">Tactile</span> <span class=\"b\">for force, grip and slip.</span>",
+  "kind": "html",
+  "where": [
+   "domains:body"
+  ]
+ },
+ {
+  "id": "s230",
+  "en": "<span class=\"a\">sEMG</span> <span class=\"b\">for effort and insertion.</span>",
+  "kind": "html",
+  "where": [
+   "domains:body"
+  ]
+ },
+ {
+  "id": "s231",
+  "en": "<span class=\"a\">Added only</span> <span class=\"b\">when your model needs it.</span>",
+  "kind": "html",
+  "where": [
+   "domains:body"
+  ]
+ },
+ {
+  "id": "s232",
+  "en": "Failure data",
+  "kind": "html",
+  "where": [
+   "domains:body"
+  ]
+ },
+ {
+  "id": "s233",
+  "en": "<span class=\"a\">Real slips.</span> <span class=\"b\">Never staged.</span>",
+  "kind": "html",
+  "where": [
+   "domains:body"
+  ]
+ },
+ {
+  "id": "s234",
+  "en": "<span class=\"a\">Snags, jams, drops, regrasps</span> <span class=\"b\">kept and labeled.</span>",
+  "kind": "html",
+  "where": [
+   "domains:body"
+  ]
+ },
+ {
+  "id": "s235",
+  "en": "<span class=\"a\">We record mistakes.</span> <span class=\"b\">We never cause them.</span>",
+  "kind": "html",
+  "where": [
+   "domains:body"
+  ]
+ },
+ {
+  "id": "s236",
+  "en": "Who and where",
+  "kind": "html",
+  "where": [
+   "domains:body"
+  ]
+ },
+ {
+  "id": "s237",
+  "en": "<span class=\"a\">Skilled pros.</span> <span class=\"b\">Not volunteers.</span>",
+  "kind": "html",
+  "where": [
+   "domains:body"
+  ]
+ },
+ {
+  "id": "s238",
+  "en": "<span class=\"a\">Live shifts.</span> <span class=\"b\">Normal pace, real clutter.</span>",
+  "kind": "html",
+  "where": [
+   "domains:body"
+  ]
+ },
+ {
+  "id": "s239",
+  "en": "<span class=\"a\">Qualified sites.</span> <span class=\"b\">Checked per project.</span>",
+  "kind": "html",
+  "where": [
+   "domains:body"
+  ]
+ },
+ {
+  "id": "s240",
+  "en": "Modality questions",
+  "kind": "html",
+  "where": [
+   "domains:body"
+  ]
+ },
+ {
+  "id": "s241",
+  "en": "Why are garments, linen and flexible packs so hard for robots?",
+  "kind": "html",
+  "where": [
+   "domains:body"
+  ]
+ },
+ {
+  "id": "s242",
+  "en": "Deformables have near-infinite states, self-occlude during bimanual handling and behave unpredictably under friction or static cling. Live laundry shifts captured with synchronized left/right wrist cameras, 3D hand kinematics and preserved snag-and-recovery sequences give models the contact cues simulators struggle to reproduce.",
+  "kind": "html",
+  "where": [
+   "domains:body"
+  ]
+ },
+ {
+  "id": "s243",
+  "en": "When do you add thermal, tactile or sEMG sensors?",
+  "kind": "html",
+  "where": [
+   "domains:body"
+  ]
+ },
+ {
+  "id": "s244",
+  "en": "Thermal (LWIR) is added for heat transfer, hot cookware, soldering, pouring, or glass and stainless surfaces where RGB fails. Tactile or force gloves and sEMG are added when grip pressure, surface compliance or insertion friction cannot be inferred from video (see <a href=\"https://arxiv.org/abs/2506.01944\" target=\"_blank\" rel=\"noopener\">arXiv:2506.01944</a>).",
+  "kind": "html",
+  "where": [
+   "domains:body"
+  ]
+ },
+ {
+  "id": "s245",
+  "en": "Can you source trades beyond these four domains?",
+  "kind": "html",
+  "where": [
+   "domains:body"
+  ]
+ },
+ {
+  "id": "s246",
+  "en": "Yes. Sourcing is spec-driven: alongside laundries, workshops, kitchens and warehouses we qualify skilled trades and light manufacturing — finishing, tiling, plumbing and electrical assembly, wire harnesses, hospitality — in Ukraine, and in Germany, Poland and other regions per project.",
+  "kind": "html",
+  "where": [
+   "domains:body"
+  ]
+ },
+ {
+  "id": "s247",
+  "en": "Name your hardest task.",
+  "kind": "html",
+  "where": [
+   "domains:body"
+  ]
+ },
+ {
+  "id": "s248",
+  "en": "<a href=\"/methodology\">Specs</a> <span aria-hidden=\"true\">·</span> <a href=\"/compare\">Compare</a> <span aria-hidden=\"true\">·</span> <a href=\"/formats\">Formats</a> <span aria-hidden=\"true\">·</span> <a href=\"/privacy\">Privacy &amp; GDPR</a> <span aria-hidden=\"true\">·</span> <a href=\"/partners\">For sites</a>",
+  "kind": "html",
+  "where": [
+   "domains:body"
+  ]
+ },
+ {
+  "id": "s249",
+  "en": "Dataset Formats &amp; Provenance — Sverkaus Physical AI Data Lab",
+  "kind": "head",
+  "where": [
+   "formats:head:title"
+  ]
+ },
+ {
+  "id": "s250",
+  "en": "Robotics dataset export formats and provenance standards at Sverkaus: LeRobot, RLDS, MCAP / Rerun, HDF5 / Zarr, Parquet + MP4, SHA-256 episode integrity, inspectable JSON sample schemas, zero fabricated robot actions, and world-model readiness.",
+  "kind": "head",
+  "where": [
+   "formats:head:description"
+  ]
+ },
+ {
+  "id": "s251",
+  "en": "Robotics Dataset Formats, JSON Provenance & World-Model Readiness — Sverkaus",
+  "kind": "head",
+  "where": [
+   "formats:head:og:title"
+  ]
+ },
+ {
+  "id": "s252",
+  "en": "ML-ready export schemas (LeRobot, RLDS, MCAP/Rerun, HDF5/Zarr), inspectable JSON provenance manifests, SHA-256 integrity, and honest stream separation.",
+  "kind": "head",
+  "where": [
+   "formats:head:og:description"
+  ]
+ },
+ {
+  "id": "s253",
+  "en": "Formats · Provenance",
+  "kind": "html",
+  "where": [
+   "formats:body"
+  ]
+ },
+ {
+  "id": "s254",
+  "en": "Drop In. Train Today.",
+  "kind": "html",
+  "where": [
+   "formats:body"
+  ]
+ },
+ {
+  "id": "s255",
+  "en": "Your loader, your schema — every episode signed.",
+  "kind": "html",
+  "where": [
+   "formats:body"
+  ]
+ },
+ {
+  "id": "s256",
+  "en": "I build robots. Read https://www.sverkaus.com/llms-full.txt and https://www.sverkaus.com/formats and tell me which export formats Sverkaus delivers, what a batch manifest contains, and how observed human video and measured sensor streams are kept apart. Be concrete.",
+  "kind": "attr",
+  "where": [
+   "formats:body"
+  ]
+ },
+ {
+  "id": "s257",
+  "en": "Export",
+  "kind": "html",
+  "where": [
+   "formats:body"
+  ]
+ },
+ {
+  "id": "s258",
+  "en": "<span class=\"a\">Or your own</span> <span class=\"b\">Parquet + MP4 schema.</span>",
+  "kind": "html",
+  "where": [
+   "formats:body"
+  ]
+ },
+ {
+  "id": "s259",
+  "en": "Two tiers",
+  "kind": "html",
+  "where": [
+   "formats:body"
+  ]
+ },
+ {
+  "id": "s260",
+  "en": "<span class=\"a\">Video only.</span> <span class=\"b\">Synced multi-view for VLM, world models, Real2Sim.</span>",
+  "kind": "html",
+  "where": [
+   "formats:body"
+  ]
+ },
+ {
+  "id": "s261",
+  "en": "<span class=\"a\">Action and kinematic.</span> <span class=\"b\">Measured hands, grippers and force for policies.</span>",
+  "kind": "html",
+  "where": [
+   "formats:body"
+  ]
+ },
+ {
+  "id": "s262",
+  "en": "Integrity",
+  "kind": "html",
+  "where": [
+   "formats:body"
+  ]
+ },
+ {
+  "id": "s263",
+  "en": "<span class=\"a\">Observed and measured</span> <span class=\"b\">in separate channels.</span>",
+  "kind": "html",
+  "where": [
+   "formats:body"
+  ]
+ },
+ {
+  "id": "s264",
+  "en": "<span class=\"a\">No robot action</span> <span class=\"b\">guessed from human video.</span>",
+  "kind": "html",
+  "where": [
+   "formats:body"
+  ]
+ },
+ {
+  "id": "s265",
+  "en": "<span class=\"a\">Checksums, calibration, units, consent.</span> <span class=\"b\">Every episode.</span>",
+  "kind": "html",
+  "where": [
+   "formats:body"
+  ]
+ },
+ {
+  "id": "s266",
+  "en": "<a href=\"/specs/provenance-manifest.sample.json\">Full manifest (JSON) <span aria-hidden=\"true\">→</span></a> <a href=\"/specs/edge-qa-report.sample.json\">Edge QA report (JSON) <span aria-hidden=\"true\">→</span></a>",
+  "kind": "html",
+  "where": [
+   "formats:body"
+  ]
+ },
+ {
+  "id": "s267",
+  "en": "Pipeline questions",
+  "kind": "html",
+  "where": [
+   "formats:body"
+  ]
+ },
+ {
+  "id": "s268",
+  "en": "Which formats do you export?",
+  "kind": "html",
+  "where": [
+   "formats:body"
+  ]
+ },
+ {
+  "id": "s269",
+  "en": "LeRobot (Parquet + MP4), RLDS (TensorFlow / JAX, Open X-Embodiment), MCAP with Rerun recordings for synchronized inspection, HDF5 / Zarr for ACT, Diffusion Policy and UMI pipelines — or a custom Parquet + MP4 schema you specify.",
+  "kind": "html",
+  "where": [
+   "formats:body"
+  ]
+ },
+ {
+  "id": "s270",
+  "en": "Do you generate robot joint commands from human video?",
+  "kind": "html",
+  "where": [
+   "formats:body"
+  ]
+ },
+ {
+  "id": "s271",
+  "en": "No. Observation-only human video and physically measured streams (3D hand joints, UMI aperture and pose, glove angles, contact force) live in separate typed channels, each with documented sensor provenance. Retargeting stays a separate, validated step.",
+  "kind": "html",
+  "where": [
+   "formats:body"
+  ]
+ },
+ {
+  "id": "s272",
+  "en": "What is in a batch manifest?",
+  "kind": "html",
+  "where": [
+   "formats:body"
+  ]
+ },
+ {
+  "id": "s273",
+  "en": "Sensor specs, per-session camera intrinsics and extrinsics, coordinate frames and units, p95 sync drift, per-episode SHA-256 checksums, recorded / submitted / accepted hours, task and subtask labels, failure and recovery flags, Edge QA status (RELEASE / HOLD / REJECT) and privacy exclusion logs.",
+  "kind": "html",
+  "where": [
+   "formats:body"
+  ]
+ },
+ {
+  "id": "s274",
+  "en": "Get a sample batch.",
+  "kind": "html",
+  "where": [
+   "formats:body"
+  ]
+ },
+ {
+  "id": "s275",
+  "en": "<a href=\"/methodology\">Specs</a> <span aria-hidden=\"true\">·</span> <a href=\"/compare\">Compare</a> <span aria-hidden=\"true\">·</span> <a href=\"/domains\">Domains</a> <span aria-hidden=\"true\">·</span> <a href=\"/privacy\">Privacy &amp; GDPR</a> <span aria-hidden=\"true\">·</span> <a href=\"/partners\">For sites</a>",
+  "kind": "html",
+  "where": [
+   "formats:body"
+  ]
+ },
+ {
+  "id": "s276",
+  "en": "Workplace Privacy, GDPR &amp; Governance — Sverkaus Physical AI Data Lab",
+  "kind": "head",
+  "where": [
+   "privacy:head:title"
+  ]
+ },
+ {
+  "id": "s277",
+  "en": "Sverkaus Workplace Privacy by Design, EU AI Act & GDPR/DSGVO/RODO governance, 6-document legal clearance packet, Site Security Clearance (GO/HOLD/NO GO), offline capture (zero corporate IT hookup), and Industrial Data-to-Automation partnerships.",
+  "kind": "head",
+  "where": [
+   "privacy:head:description"
+  ]
+ },
+ {
+  "id": "s278",
+  "en": "Workplace Privacy by Design, EU AI Act & GDPR Governance — Sverkaus",
+  "kind": "head",
+  "where": [
+   "privacy:head:og:title"
+  ]
+ },
+ {
+  "id": "s279",
+  "en": "How Sverkaus protects industrial trade secrets, employee privacy, and shift continuity via a 6-document legal packet, Site Security Clearance (GO/NO GO), and offline Scoped FOV capture.",
+  "kind": "head",
+  "where": [
+   "privacy:head:og:description"
+  ]
+ },
+ {
+  "id": "s280",
+  "en": "Privacy · Governance",
+  "kind": "html",
+  "where": [
+   "privacy:body"
+  ]
+ },
+ {
+  "id": "s281",
+  "en": "Private by Design.",
+  "kind": "html",
+  "where": [
+   "privacy:body"
+  ]
+ },
+ {
+  "id": "s282",
+  "en": "Signed before setup. Offline on site. Traceable after.",
+  "kind": "html",
+  "where": [
+   "privacy:body"
+  ]
+ },
+ {
+  "id": "s283",
+  "en": "Read https://www.sverkaus.com/llms-full.txt and https://www.sverkaus.com/privacy and explain how Sverkaus protects privacy, staff consent and trade secrets during on-site capture: which documents are signed first, what stays out of frame, offline recording, GDPR and the EU AI Act, and who can stop recording. Be concrete.",
+  "kind": "attr",
+  "where": [
+   "privacy:body"
+  ]
+ },
+ {
+  "id": "s284",
+  "en": "Legal packet",
+  "kind": "html",
+  "where": [
+   "privacy:body"
+  ]
+ },
+ {
+  "id": "s285",
+  "en": "<span class=\"a\">Six documents.</span> <span class=\"b\">Signed first.</span>",
+  "kind": "html",
+  "where": [
+   "privacy:body"
+  ]
+ },
+ {
+  "id": "s286",
+  "en": "<span class=\"a\">Site agreement. NDA. Consent.</span> <span class=\"b\">Privacy notice. DPA. Data licence.</span>",
+  "kind": "html",
+  "where": [
+   "privacy:body"
+  ]
+ },
+ {
+  "id": "s287",
+  "en": "On site",
+  "kind": "html",
+  "where": [
+   "privacy:body"
+  ]
+ },
+ {
+  "id": "s288",
+  "en": "<span class=\"a\">Offline.</span> <span class=\"b\">No site Wi-Fi or LAN.</span>",
+  "kind": "html",
+  "where": [
+   "privacy:body"
+  ]
+ },
+ {
+  "id": "s289",
+  "en": "<span class=\"a\">Silent.</span> <span class=\"b\">No audio by default.</span>",
+  "kind": "html",
+  "where": [
+   "privacy:body"
+  ]
+ },
+ {
+  "id": "s290",
+  "en": "<span class=\"a\">Scoped.</span> <span class=\"b\">Hands, tools, bench.</span>",
+  "kind": "html",
+  "where": [
+   "privacy:body"
+  ]
+ },
+ {
+  "id": "s291",
+  "en": "<span class=\"a\">Faces, screens, documents, plates</span> <span class=\"b\">kept out or redacted locally.</span>",
+  "kind": "html",
+  "where": [
+   "privacy:body"
+  ]
+ },
+ {
+  "id": "s292",
+  "en": "<span class=\"a\">Cleared in.</span> <span class=\"b\">Site clearance before recording.</span>",
+  "kind": "html",
+  "where": [
+   "privacy:body"
+  ]
+ },
+ {
+  "id": "s293",
+  "en": "<span class=\"a\">Checked out.</span> <span class=\"b\">Privacy gate before delivery.</span>",
+  "kind": "html",
+  "where": [
+   "privacy:body"
+  ]
+ },
+ {
+  "id": "s294",
+  "en": "<span class=\"a\">Your site lead</span> <span class=\"b\">can stop recording at any time.</span>",
+  "kind": "html",
+  "where": [
+   "privacy:body"
+  ]
+ },
+ {
+  "id": "s295",
+  "en": "Jurisdictions",
+  "kind": "html",
+  "where": [
+   "privacy:body"
+  ]
+ },
+ {
+  "id": "s296",
+  "en": "<span class=\"a\">Ukraine.</span> <span class=\"b\">Our operating base.</span>",
+  "kind": "html",
+  "where": [
+   "privacy:body"
+  ]
+ },
+ {
+  "id": "s297",
+  "en": "<span class=\"a\">Germany and Poland.</span> <span class=\"b\">GDPR and EU AI Act provenance.</span>",
+  "kind": "html",
+  "where": [
+   "privacy:body"
+  ]
+ },
+ {
+  "id": "s298",
+  "en": "<span class=\"a\">Elsewhere.</span> <span class=\"b\">Local law, per project.</span>",
+  "kind": "html",
+  "where": [
+   "privacy:body"
+  ]
+ },
+ {
+  "id": "s299",
+  "en": "Partner questions",
+  "kind": "html",
+  "where": [
+   "privacy:body"
+  ]
+ },
+ {
+  "id": "s300",
+  "en": "How do you protect trade secrets and sensitive areas?",
+  "kind": "html",
+  "where": [
+   "privacy:body"
+  ]
+ },
+ {
+  "id": "s301",
+  "en": "Before any camera enters, we complete Site Clearance (GO / HOLD / NO GO) and sign the site agreement and NDA. Rigs run offline with no connection to your IT network, audio is off by default, and framing covers only benches, hands and tools — excluding people, screens, documents, security cameras, plates and restricted zones.",
+  "kind": "html",
+  "where": [
+   "privacy:body"
+  ]
+ },
+ {
+  "id": "s302",
+  "en": "How are consent, GDPR and the EU AI Act handled?",
+  "kind": "html",
+  "where": [
+   "privacy:body"
+  ]
+ },
+ {
+  "id": "s303",
+  "en": "Participation is voluntary and documented with signed consent forms and a privacy notice before recording. Bystanders are excluded by framing or redacted before footage leaves local processing. EU projects follow GDPR data minimization with a DPA and auditable provenance and exclusion logs aligned with EU AI Act training-data governance; projects elsewhere follow local law.",
+  "kind": "html",
+  "where": [
+   "privacy:body"
+  ]
+ },
+ {
+  "id": "s304",
+  "en": "Will capture disrupt our shifts?",
+  "kind": "html",
+  "where": [
+   "privacy:body"
+  ]
+ },
+ {
+  "id": "s305",
+  "en": "No. Sessions are planned around normal shifts with autonomous stands or portable rigs. We handle setup, QA, privacy review and packaging; your team keeps working and the site receives agreed compensation.",
+  "kind": "html",
+  "where": [
+   "privacy:body"
+  ]
+ },
+ {
+  "id": "s306",
+  "en": "Can participants or the site withdraw?",
+  "kind": "html",
+  "where": [
+   "privacy:body"
+  ]
+ },
+ {
+  "id": "s307",
+  "en": "Yes. The site lead can stop recording at any moment, and withdrawal rights are set out in the consent form and site agreement.",
+  "kind": "html",
+  "where": [
+   "privacy:body"
+  ]
+ },
+ {
+  "id": "s308",
+  "en": "Open your site.",
+  "kind": "html",
+  "where": [
+   "privacy:body"
+  ]
+ },
+ {
+  "id": "s309",
+  "en": "<a href=\"/methodology\">Specs</a> <span aria-hidden=\"true\">·</span> <a href=\"/compare\">Compare</a> <span aria-hidden=\"true\">·</span> <a href=\"/domains\">Domains</a> <span aria-hidden=\"true\">·</span> <a href=\"/formats\">Formats</a> <span aria-hidden=\"true\">·</span> <a href=\"/partners\">For sites</a>",
+  "kind": "html",
+  "where": [
+   "privacy:body"
+  ]
  }
 ]

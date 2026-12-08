@@ -36,6 +36,7 @@ For the complete, current description (short answers by audience, research, priv
 - [Українська — Огляд (Україна)](https://www.sverkaus.com/uk) & [Партнери майданчиків (UA)](https://www.sverkaus.com/uk/partners)
 - [中文 — 具身智能与机器人操作数据概览](https://www.sverkaus.com/zh)
 - [한국어 — 로보틱스 현장 조작 데이터 개요](https://www.sverkaus.com/ko)
+- Every language also has Specs, Compare, Domains, Formats, Privacy and Partners pages: /<lang>/methodology, /<lang>/compare, /<lang>/domains, /<lang>/formats, /<lang>/privacy, /<lang>/partners (lang = de, pl, uk, zh, ko).
 
 ## Complete Machine-Readable Dossier
 

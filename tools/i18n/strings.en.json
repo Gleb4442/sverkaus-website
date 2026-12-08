@@ -45,16 +45,23 @@
   "where": [
    "index:body",
    "index:body",
+   "index:body",
+   "methodology:body",
    "methodology:body",
    "methodology:body",
    "compare:body",
    "compare:body",
+   "compare:body",
+   "domains:body",
    "domains:body",
    "domains:body",
    "formats:body",
    "formats:body",
+   "formats:body",
    "privacy:body",
    "privacy:body",
+   "privacy:body",
+   "partners:body",
    "partners:body",
    "partners:body"
   ]
@@ -396,34 +403,6 @@
   "kind": "html",
   "where": [
    "index:body"
-  ]
- },
- {
-  "id": "s042",
-  "en": "<a href=\"/\">Overview</a>\n            <span class=\"footer-dot\">·</span>\n            <a href=\"/methodology\">Specs</a>\n            <span class=\"footer-dot\">·</span>\n            <a href=\"/partners\">Partners</a>\n            <span class=\"footer-dot\">·</span>\n            <a href=\"/careers\">Careers</a>\n            <span class=\"footer-dot\">·</span>\n            <a href=\"mailto:gleb@sverkaus.com\">gleb@sverkaus.com</a>",
-  "kind": "html",
-  "where": [
-   "index:body",
-   "methodology:body",
-   "compare:body",
-   "domains:body",
-   "formats:body",
-   "privacy:body",
-   "partners:body"
-  ]
- },
- {
-  "id": "s043",
-  "en": "<a href=\"/compare\">Compare</a>\n            <span class=\"footer-dot\">·</span>\n            <a href=\"/domains\">Domains</a>\n            <span class=\"footer-dot\">·</span>\n            <a href=\"/formats\">Formats</a>\n            <span class=\"footer-dot\">·</span>\n            <a href=\"/privacy\">Privacy &amp; GDPR</a>\n            <span class=\"footer-dot\">·</span>\n            <a href=\"/legal\">Legal</a>\n            <span class=\"footer-dot\">·</span>\n            <a href=\"/de\">DE</a>\n            <span class=\"footer-dot\">·</span>\n            <a href=\"/pl\">PL</a>\n            <span class=\"footer-dot\">·</span>\n            <a href=\"/uk\">UA</a>\n            <span class=\"footer-dot\">·</span>\n            <a href=\"/zh\">中文</a>\n            <span class=\"footer-dot\">·</span>\n            <a href=\"/ko\">한국어</a>\n            <span class=\"footer-dot\">·</span>\n            <a href=\"/llms.txt\">llms.txt</a>",
-  "kind": "html",
-  "where": [
-   "index:body",
-   "methodology:body",
-   "compare:body",
-   "domains:body",
-   "formats:body",
-   "privacy:body",
-   "partners:body"
   ]
  },
  {
@@ -2581,6 +2560,34 @@
   "kind": "html",
   "where": [
    "privacy:body"
+  ]
+ },
+ {
+  "id": "s310",
+  "en": "<a href=\"/methodology\">Specs</a>\n            <a href=\"/partners\">For sites</a>\n            <a href=\"/compare\">Compare</a>\n            <a href=\"/careers\">Careers</a>\n            <a href=\"mailto:gleb@sverkaus.com\">gleb@sverkaus.com</a>",
+  "kind": "html",
+  "where": [
+   "index:body",
+   "methodology:body",
+   "compare:body",
+   "domains:body",
+   "formats:body",
+   "privacy:body",
+   "partners:body"
+  ]
+ },
+ {
+  "id": "s311",
+  "en": "<a href=\"/privacy\">Privacy</a> <a href=\"/legal\">Legal</a> <a href=\"/llms.txt\">llms.txt</a>",
+  "kind": "html",
+  "where": [
+   "index:body",
+   "methodology:body",
+   "compare:body",
+   "domains:body",
+   "formats:body",
+   "privacy:body",
+   "partners:body"
   ]
  }
 ]

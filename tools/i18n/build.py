@@ -6,7 +6,7 @@
 Sources: the English pages listed in PAGES.
 Strings: tools/i18n/strings.en.json + tools/i18n/<lang>.json (id -> text).
 Output:  <lang>/<page>.html for every page in PAGES.
-Also refreshes the hreflang links and the footer language row in the English pages.
+Also refreshes the hreflang links and the footer language picker in the English pages.
 After changing English copy: run strings.py, translate the new ids, run build.py.
 """
 import json, os, re, sys
@@ -14,7 +14,7 @@ import json, os, re, sys
 D = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(D))
 sys.path.insert(0, D)
-from extract import extract, canonical, LANG_ROW  # noqa: E402
+from extract import extract  # noqa: E402
 
 BASE = 'https://www.sverkaus.com'
 PAGES = ['index', 'methodology', 'compare', 'domains', 'formats', 'privacy', 'partners']
@@ -51,19 +51,29 @@ def set_hreflang(head, page):
                         hreflang_block(page) + '    <link rel="alternate" type="text/plain" href="/llms.txt"', 1)
 
 
-def lang_links(lang, page):
-    out = []
+NATIVE = {'en': 'English', 'de': 'Deutsch', 'pl': 'Polski', 'uk': 'Українська', 'zh': '中文', 'ko': '한국어'}
+LANG_WORD = {'en': 'Language', 'de': 'Sprache', 'pl': 'Język', 'uk': 'Мова', 'zh': '语言', 'ko': '언어'}
+GLOBE = '<svg class="lp-globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.8 3.9 5.8 3.9 9s-1.3 6.2-3.9 9c-2.6-2.8-3.9-5.8-3.9-9s1.3-6.2 3.9-9z"/></svg>'
+CHEV = '<svg class="lp-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>'
+
+
+def lang_pick(lang, page):
+    """Footer language picker for <lang>/<page> (generated, never translated)."""
+    items = []
     for l in ['en'] + LANGS:
-        if l == lang:
-            continue
-        out.append(f'<a href="{path(l, page)}" hreflang="{l}" lang="{l}">{LABEL[l]}</a>')
-    return '\n            <span class="footer-dot">·</span>\n            '.join(out)
+        cur = ' aria-current="true"' if l == lang else ''
+        items.append(f'                    <a href="{path(l, page)}" hreflang="{l}" lang="{l}"{cur}>{NATIVE[l]}</a>')
+    return (f'<details class="lang-pick" translate="no">\n'
+            f'                <summary aria-label="{LANG_WORD[lang]}: {NATIVE[lang]}">{GLOBE}<span>{NATIVE[lang]}</span>{CHEV}</summary>\n'
+            f'                <div class="lang-menu">\n' + '\n'.join(items) + '\n                </div>\n            </details>')
 
 
-def set_lang_row(html, lang, page):
-    m = LANG_ROW.search(html)
-    assert m, f'language row not found ({lang}/{page})'
-    return html[:m.start()] + lang_links(lang, page) + html[m.end():]
+LANG_PICK = re.compile(r'<details class="lang-pick".*?</details>', re.S)
+
+
+def set_lang_pick(html, lang, page):
+    assert LANG_PICK.search(html), f'language picker not found ({lang}/{page})'
+    return LANG_PICK.sub(lambda m: lang_pick(lang, page), html, count=1)
 
 
 def localize_links(html, lang):
@@ -93,7 +103,7 @@ def build(lang, table, trans, by_en):
     T = lambda en: trans[by_en[en]] if en in by_en else en  # noqa: E731
     js = {it['en']: trans[it['id']] for it in table if it['kind'] == 'js'}
     for page in PAGES:
-        src = canonical(open(os.path.join(ROOT, page + '.html')).read())
+        src = open(os.path.join(ROOT, page + '.html')).read()
         b0 = src.index('<body')
         head, body = src[:b0], src[b0:]
 
@@ -106,7 +116,7 @@ def build(lang, table, trans, by_en):
         head, body = out[:out.index('<body')], out[out.index('<body'):]
         head = src[:b0]  # head is rebuilt from the English source below
         body = localize_links(body, lang)
-        body = set_lang_row(body, lang, page)
+        body = set_lang_pick(body, lang, page)
         js_tag = '<script src="/assets/v3/v3.js'
         body = body.replace(js_tag, '<script>window.SVK_I18N = ' + json.dumps(js, ensure_ascii=False) + ';</script>\n' + js_tag, 1)
 
@@ -161,7 +171,7 @@ def refresh_english():
         f = os.path.join(ROOT, page + '.html')
         s = open(f).read()
         b0 = s.index('<body')
-        open(f, 'w').write(set_hreflang(s[:b0], page) + set_lang_row(s[b0:], 'en', page))
+        open(f, 'w').write(set_hreflang(s[:b0], page) + set_lang_pick(s[b0:], 'en', page))
 
 
 if __name__ == '__main__':

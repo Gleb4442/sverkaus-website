@@ -74,7 +74,17 @@
         lines.forEach(l => io.observe(l));
     }
 
-    function boot() { initAsk(); initLines(); }
+    // Footer language picker: close on outside click or Escape
+    function initLangPick() {
+        const pick = document.querySelector('.lang-pick');
+        if (!pick) return;
+        document.addEventListener('click', e => { if (pick.open && !pick.contains(e.target)) pick.open = false; });
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape' && pick.open) { pick.open = false; pick.querySelector('summary').focus(); }
+        });
+    }
+
+    function boot() { initAsk(); initLines(); initLangPick(); }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
     else boot();
 })();

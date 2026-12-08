@@ -6,7 +6,7 @@
 Sources: the English pages listed in PAGES.
 Strings: tools/i18n/strings.en.json + tools/i18n/<lang>.json (id -> text).
 Output:  <lang>/<page>.html for every page in PAGES.
-Also refreshes the hreflang links and the footer language picker in the English pages.
+Also refreshes the hreflang links and the language rows (menu + footer) in the English pages.
 After changing English copy: run strings.py, translate the new ids, run build.py.
 """
 import json, os, re, sys
@@ -51,29 +51,27 @@ def set_hreflang(head, page):
                         hreflang_block(page) + '    <link rel="alternate" type="text/plain" href="/llms.txt"', 1)
 
 
+CODE = {'en': 'EN', 'de': 'DE', 'pl': 'PL', 'uk': 'UA', 'zh': '中文', 'ko': '한국어'}
 NATIVE = {'en': 'English', 'de': 'Deutsch', 'pl': 'Polski', 'uk': 'Українська', 'zh': '中文', 'ko': '한국어'}
 LANG_WORD = {'en': 'Language', 'de': 'Sprache', 'pl': 'Język', 'uk': 'Мова', 'zh': '语言', 'ko': '언어'}
-GLOBE = '<svg class="lp-globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.8 3.9 5.8 3.9 9s-1.3 6.2-3.9 9c-2.6-2.8-3.9-5.8-3.9-9s1.3-6.2 3.9-9z"/></svg>'
-CHEV = '<svg class="lp-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>'
 
 
-def lang_pick(lang, page):
-    """Footer language picker for <lang>/<page> (generated, never translated)."""
+def lang_row(lang, page):
+    """Language switcher row for <lang>/<page> (generated, never translated):
+    short codes, current one marked; each links to the same page in that language."""
     items = []
     for l in ['en'] + LANGS:
         cur = ' aria-current="true"' if l == lang else ''
-        items.append(f'                    <a href="{path(l, page)}" hreflang="{l}" lang="{l}"{cur}>{NATIVE[l]}</a>')
-    return (f'<details class="lang-pick" translate="no">\n'
-            f'                <summary aria-label="{LANG_WORD[lang]}: {NATIVE[lang]}">{GLOBE}<span>{NATIVE[lang]}</span>{CHEV}</summary>\n'
-            f'                <div class="lang-menu">\n' + '\n'.join(items) + '\n                </div>\n            </details>')
+        items.append(f'<a href="{path(l, page)}" hreflang="{l}" lang="{l}" title="{NATIVE[l]}"{cur}>{CODE[l]}</a>')
+    return f'<p class="lang-row" translate="no" aria-label="{LANG_WORD[lang]}">' + ' '.join(items) + '</p>'
 
 
-LANG_PICK = re.compile(r'<details class="lang-pick".*?</details>', re.S)
+LANG_ROW = re.compile(r'<p class="lang-row" translate="no"[^>]*>.*?</p>', re.S)
 
 
 def set_lang_pick(html, lang, page):
-    assert LANG_PICK.search(html), f'language picker not found ({lang}/{page})'
-    return LANG_PICK.sub(lambda m: lang_pick(lang, page), html, count=1)
+    assert LANG_ROW.search(html), f'language row not found ({lang}/{page})'
+    return LANG_ROW.sub(lambda m: lang_row(lang, page), html)
 
 
 def localize_links(html, lang):

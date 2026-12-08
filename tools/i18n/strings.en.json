@@ -130,20 +130,6 @@
   ]
  },
  {
-  "id": "s011",
-  "en": "<a href=\"/\">Overview</a>\n        <a href=\"/methodology\">Specs</a>\n        <a href=\"/partners\">Partners</a>\n        <a href=\"/careers\">Careers</a>",
-  "kind": "html",
-  "where": [
-   "index:body",
-   "methodology:body",
-   "compare:body",
-   "domains:body",
-   "formats:body",
-   "privacy:body",
-   "partners:body"
-  ]
- },
- {
   "id": "s012",
   "en": "Sverkaus mascot — click to replay or return to top",
   "kind": "attr",
@@ -1516,10 +1502,17 @@
   "en": "<a href=\"/\">Overview</a>\n            <a href=\"/methodology\">Specs</a>\n            <a href=\"/partners\">Partners</a>\n            <a href=\"/careers\">Careers</a>",
   "kind": "html",
   "where": [
+   "index:body",
+   "methodology:body",
+   "compare:body",
    "compare:body",
    "domains:body",
+   "domains:body",
    "formats:body",
-   "privacy:body"
+   "formats:body",
+   "privacy:body",
+   "privacy:body",
+   "partners:body"
   ]
  },
  {

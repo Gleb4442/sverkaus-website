@@ -222,3 +222,18 @@ html.js-mn .mn-lines li.lit { opacity: 1; }
 }
 .hdr-cta .pill-btn.primary:active { transform: translateY(0) scale(.97); filter: brightness(.98); }
 .hdr-cta .pill-btn.primary:focus-visible { outline: 2px solid rgba(37,99,235,0.45); outline-offset: 3px; }
+
+/* ---------- footer wordmark: giant, half-sunk, misty ---------- */
+.site-footer.ft { padding-bottom: 0; overflow: hidden; }
+.ft-wrap { padding-bottom: 8px; }
+.ft-mark {
+    position: relative; margin: 28px auto 0; max-width: 1400px;
+    height: 0.6em; overflow: hidden;
+    font-family: var(--font-display); font-weight: 900; font-size: min(21vw, 300px);
+    line-height: 0.92; letter-spacing: -0.055em; text-align: center; white-space: nowrap;
+    user-select: none; pointer-events: none;
+    color: transparent;
+    background: linear-gradient(180deg, rgba(59,130,246,0.30) 0%, rgba(100,140,210,0.16) 45%, rgba(148,163,184,0) 92%);
+    -webkit-background-clip: text; background-clip: text;
+    filter: drop-shadow(0 0 22px rgba(96,145,235,0.28)) blur(0.4px);
+}

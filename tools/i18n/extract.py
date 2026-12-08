@@ -27,6 +27,7 @@ class P(HTMLParser):
         self.stack = []   # dicts: tag, inner_start, has_block, has_text, texts
         self.units = []
         self.skip = 0
+        self.skip_tag = None  # tag of a translate="no" subtree being skipped
 
     def off(self):
         l, c = self.getpos()
@@ -37,8 +38,14 @@ class P(HTMLParser):
         text = self.get_starttag_text()
         end = start + len(text)
         if self.skip:
-            if tag in SKIP and not text.endswith('/>'):
+            if (tag in SKIP or tag == self.skip_tag) and not text.endswith('/>'):
                 self.skip += 1
+            return
+        if ('translate', 'no') in attrs and not text.endswith('/>'):
+            # generated per page (e.g. the language picker): never a translation unit
+            for st in self.stack:
+                st['has_block'] = True
+            self.skip, self.skip_tag = 1, tag
             return
         for name, val in attrs:
             if name in ATTRS and val and re.search('[A-Za-z]', val) and name != 'aria-label' or (name == 'aria-label' and val and ' ' in val or name == 'aria-label' and val and val[0].isupper()):
@@ -67,8 +74,10 @@ class P(HTMLParser):
     def handle_endtag(self, tag):
         pos = self.off()
         if self.skip:
-            if tag in SKIP:
+            if tag in SKIP or tag == self.skip_tag:
                 self.skip -= 1
+                if not self.skip:
+                    self.skip_tag = None
             return
         if tag in VOID:
             return
@@ -144,13 +153,3 @@ if __name__ == '__main__':
     for s, e, t, k in extract(src):
         print(k, '|', t[:110].replace('\n', ' '))
 
-
-# The footer language row differs per page (DE links to /de/<page>, ...). Before
-# extracting, put it back in one canonical form so the footer stays a single string.
-LANG_ROW = re.compile(r'<a href="/de[^"]*"[^>]*>DE</a>.*?<a href="/ko[^"]*"[^>]*>한국어</a>', re.S)
-CANON_ROW = '\n            <span class="footer-dot">·</span>\n            '.join(
-    f'<a href="/{l}">{t}</a>' for l, t in [('de', 'DE'), ('pl', 'PL'), ('uk', 'UA'), ('zh', '中文'), ('ko', '한국어')])
-
-
-def canonical(src):
-    return LANG_ROW.sub(lambda m: CANON_ROW, src, count=1)

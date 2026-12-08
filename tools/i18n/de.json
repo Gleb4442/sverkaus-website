@@ -228,7 +228,6 @@
  "s229": "<span class=\"a\">Taktil</span> <span class=\"b\">für Kraft, Griff und Rutschen.</span>",
  "s230": "<span class=\"a\">sEMG</span> <span class=\"b\">für Kraftaufwand und Fügevorgänge.</span>",
  "s231": "<span class=\"a\">Nur ergänzt,</span> <span class=\"b\">wenn Ihr Modell es braucht.</span>",
- "s232": "Fehlerdaten",
  "s233": "<span class=\"a\">Echte Fehlgriffe.</span> <span class=\"b\">Nie gestellt.</span>",
  "s234": "<span class=\"a\">Hängenbleiben, Verklemmen, Fallenlassen, Nachgreifen</span> <span class=\"b\">erhalten und annotiert.</span>",
  "s235": "<span class=\"a\">Wir zeichnen Fehler auf.</span> <span class=\"b\">Wir verursachen sie nie.</span>",
@@ -307,5 +306,8 @@
  "s308": "Öffnen Sie Ihren Standort.",
  "s309": "<a href=\"/methodology\">Specs</a> <span aria-hidden=\"true\">·</span> <a href=\"/compare\">Vergleich</a> <span aria-hidden=\"true\">·</span> <a href=\"/domains\">Einsatzbereiche</a> <span aria-hidden=\"true\">·</span> <a href=\"/formats\">Formate</a> <span aria-hidden=\"true\">·</span> <a href=\"/partners\">Für Standorte</a>",
  "s310": "<a href=\"/methodology\">Specs</a>\n            <a href=\"/partners\">Für Standorte</a>\n            <a href=\"/compare\">Vergleich</a>\n            <a href=\"/careers\">Karriere</a>\n            <a href=\"mailto:gleb@sverkaus.com\">gleb@sverkaus.com</a>",
- "s311": "<a href=\"/privacy\">Datenschutz</a> <a href=\"/legal\">Rechtliches</a> <a href=\"/llms.txt\">llms.txt</a>"
+ "s311": "<a href=\"/privacy\">Datenschutz</a> <a href=\"/legal\">Rechtliches</a> <a href=\"/llms.txt\">llms.txt</a>",
+ "s312": "<span class=\"a\">Vielfalt statt Masse.</span> <span class=\"b\">Viele Standorte, Werkzeuge und Hände. Nicht eine Werkbank in Dauerschleife.</span>",
+ "s313": "<span class=\"a\">Gute Ergebnisse und Fehler.</span> <span class=\"b\">Beides gelabelt.</span>",
+ "s314": "Ergebnisse und Fehler"
 }

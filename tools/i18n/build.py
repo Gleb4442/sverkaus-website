@@ -14,7 +14,7 @@ import json, os, re, sys
 D = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(D))
 sys.path.insert(0, D)
-from extract import extract  # noqa: E402
+from extract import extract, canonical, LANG_ROW  # noqa: E402
 
 BASE = 'https://www.sverkaus.com'
 PAGES = ['index', 'methodology', 'compare', 'domains', 'formats', 'privacy', 'partners']
@@ -60,10 +60,6 @@ def lang_links(lang, page):
     return '\n            <span class="footer-dot">·</span>\n            '.join(out)
 
 
-# footer language links (inside the translated footer row): DE ... 한국어
-LANG_ROW = re.compile(r'<a href="/de[^"]*"[^>]*>DE</a>.*?<a href="/ko[^"]*"[^>]*>한국어</a>', re.S)
-
-
 def set_lang_row(html, lang, page):
     m = LANG_ROW.search(html)
     assert m, f'language row not found ({lang}/{page})'
@@ -97,7 +93,7 @@ def build(lang, table, trans, by_en):
     T = lambda en: trans[by_en[en]] if en in by_en else en  # noqa: E731
     js = {it['en']: trans[it['id']] for it in table if it['kind'] == 'js'}
     for page in PAGES:
-        src = open(os.path.join(ROOT, page + '.html')).read()
+        src = canonical(open(os.path.join(ROOT, page + '.html')).read())
         b0 = src.index('<body')
         head, body = src[:b0], src[b0:]
 

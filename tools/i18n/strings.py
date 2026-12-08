@@ -2,7 +2,7 @@
 localized production pages (+ head meta and JS UI strings), with context."""
 import json, re, sys, os
 sys.path.insert(0, os.path.dirname(__file__))
-from extract import extract
+from extract import extract, canonical
 
 PAGES = {p: p + '.html' for p in ['index', 'methodology', 'compare', 'domains', 'formats', 'privacy', 'partners']}
 JS = ['object', 'wrist cam', 'Close', 'Details', 'Please fill in all fields.', 'Please enter a valid email.',
@@ -47,7 +47,7 @@ def add(en, where, kind, note=None):
     seen[en] = item; table.append(item)
 
 for page, f in PAGES.items():
-    src = open(f).read()
+    src = canonical(open(f).read())
     for k, v in meta(src).items():
         add(v, f'{page}:head:{k}', 'head')
     for s, e, t, kind in extract(src):

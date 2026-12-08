@@ -371,7 +371,7 @@
  },
  {
   "id": "s039",
-  "en": "<a href=\"mailto:gleb@sverkaus.com?subject=Pilot%20Requirements%20-%20Sverkaus\">gleb@sverkaus.com</a>\n                <a href=\"mailto:main@sverkaus.com?subject=Sverkaus%20Site%20Partnership\">main@sverkaus.com</a>",
+  "en": "<a href=\"mailto:gleb@sverkaus.com?subject=Pilot%20Requirements%20-%20Sverkaus\">gleb@sverkaus.com</a>",
   "kind": "html",
   "where": [
    "index:body",
@@ -400,7 +400,7 @@
  },
  {
   "id": "s042",
-  "en": "<a href=\"/\">Overview</a>\n            <span class=\"footer-dot\">·</span>\n            <a href=\"/methodology\">Specs</a>\n            <span class=\"footer-dot\">·</span>\n            <a href=\"/partners\">Partners</a>\n            <span class=\"footer-dot\">·</span>\n            <a href=\"/careers\">Careers</a>\n            <span class=\"footer-dot\">·</span>\n            <a href=\"mailto:gleb@sverkaus.com\">gleb@sverkaus.com</a>\n            <span class=\"footer-dot\">·</span>\n            <a href=\"mailto:main@sverkaus.com\">main@sverkaus.com</a>",
+  "en": "<a href=\"/\">Overview</a>\n            <span class=\"footer-dot\">·</span>\n            <a href=\"/methodology\">Specs</a>\n            <span class=\"footer-dot\">·</span>\n            <a href=\"/partners\">Partners</a>\n            <span class=\"footer-dot\">·</span>\n            <a href=\"/careers\">Careers</a>\n            <span class=\"footer-dot\">·</span>\n            <a href=\"mailto:gleb@sverkaus.com\">gleb@sverkaus.com</a>",
   "kind": "html",
   "where": [
    "index:body",
@@ -1263,7 +1263,7 @@
  },
  {
   "id": "s146",
-  "en": "Questions first? Ask an AI above — or write to <a href=\"mailto:main@sverkaus.com\">main@sverkaus.com</a>.",
+  "en": "Questions first? Ask an AI above — or write to <a href=\"mailto:gleb@sverkaus.com\">gleb@sverkaus.com</a>.",
   "kind": "html",
   "where": [
    "partners:body"

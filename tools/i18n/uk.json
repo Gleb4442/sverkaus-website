@@ -228,7 +228,6 @@
  "s229": "<span class=\"a\">Тактильні сенсори</span> <span class=\"b\">для зусилля, хвату й прослизання.</span>",
  "s230": "<span class=\"a\">sEMG</span> <span class=\"b\">для м’язового зусилля та вставлення деталей.</span>",
  "s231": "<span class=\"a\">Додаємо лише тоді,</span> <span class=\"b\">коли цього потребує ваша модель.</span>",
- "s232": "Дані про помилки",
  "s233": "<span class=\"a\">Справжні промахи.</span> <span class=\"b\">Ніколи не інсценовані.</span>",
  "s234": "<span class=\"a\">Зачеплення, заклинювання, падіння, перехоплення</span> <span class=\"b\">зберігаємо та розмічаємо.</span>",
  "s235": "<span class=\"a\">Ми записуємо помилки.</span> <span class=\"b\">Але ніколи їх не спричиняємо.</span>",
@@ -307,5 +306,8 @@
  "s308": "Відкрийте свій майданчик.",
  "s309": "<a href=\"/methodology\">Специфікації</a> <span aria-hidden=\"true\">·</span> <a href=\"/compare\">Порівняння</a> <span aria-hidden=\"true\">·</span> <a href=\"/domains\">Галузі</a> <span aria-hidden=\"true\">·</span> <a href=\"/formats\">Формати</a> <span aria-hidden=\"true\">·</span> <a href=\"/partners\">Для майданчиків</a>",
  "s310": "<a href=\"/methodology\">Специфікації</a>\n            <a href=\"/partners\">Для майданчиків</a>\n            <a href=\"/compare\">Порівняння</a>\n            <a href=\"/careers\">Кар’єра</a>\n            <a href=\"mailto:gleb@sverkaus.com\">gleb@sverkaus.com</a>",
- "s311": "<a href=\"/privacy\">Приватність</a> <a href=\"/legal\">Правова інформація</a> <a href=\"/llms.txt\">llms.txt</a>"
+ "s311": "<a href=\"/privacy\">Приватність</a> <a href=\"/legal\">Правова інформація</a> <a href=\"/llms.txt\">llms.txt</a>",
+ "s312": "<span class=\"a\">Різноманіття важливіше за обсяг.</span> <span class=\"b\">Багато майданчиків, інструментів і рук. А не один верстак по колу.</span>",
+ "s313": "<span class=\"a\">Вдалі результати й&nbsp;брак.</span> <span class=\"b\">Усе розмічено.</span>",
+ "s314": "Результати й помилки"
 }

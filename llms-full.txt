@@ -17,7 +17,8 @@ Sverkaus produces robot-learning data from real work. We record skilled professi
 ### For robotics teams (data buyers) — what you pay for
 1. **Access to real professional operations.** Skilled workers on live shifts, real pace and real clutter — not actors on a staged bench.
 2. **Capture to your spec.** Task, views, sensors, frame rate and export format are fixed before day one. Our rig, UMI-style grippers matched to your robot, or your own rig (BYO) operated on site.
-3. **Hard scenarios and errors.** Natural slips, re-grasps and recoveries are kept and labeled, not cut — useful for robustness and RL.
+3. **Hard scenarios, errors and outcome quality.** Natural slips, re-grasps and recoveries are kept and labeled, not cut — useful for robustness and RL. Finished results are labeled too: good vs defective (e.g. a clean fold vs a crooked one, a sealed box vs a loose tape), so a policy can learn to judge its own result and redo it.
+3a. **Variety over volume.** Research shows returns flatten after roughly 50 demonstrations of one scene–object pair, while generalization keeps growing with the number of distinct real environments and objects (arXiv:2410.18647). Capture is planned for breadth: different sites, tools, objects, lighting, wear and people — not one bench on repeat.
 4. **The sensors you need.** A head camera alone misses the grasp. Chest and wrist cameras, 3D hand keypoints, tactile/force gloves, sEMG (muscle effort) and optional LWIR thermal, configured per project.
 5. **Quality control on site.** Edge QA runs during capture (sync, occlusion, blur, hand visibility, kinematic reachability, privacy framing); failed clips are re-shot before delivery.
 6. **Documented data rights.** Written site agreement, NDA, voluntary participant consent, privacy notice, DPA and data licensing terms; provenance manifest per batch.

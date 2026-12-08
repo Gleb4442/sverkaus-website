@@ -1939,14 +1939,6 @@
   ]
  },
  {
-  "id": "s232",
-  "en": "Failure data",
-  "kind": "html",
-  "where": [
-   "domains:body"
-  ]
- },
- {
   "id": "s233",
   "en": "<span class=\"a\">Real slips.</span> <span class=\"b\">Never staged.</span>",
   "kind": "html",
@@ -2588,6 +2580,32 @@
    "formats:body",
    "privacy:body",
    "partners:body"
+  ]
+ },
+ {
+  "id": "s312",
+  "en": "<span class=\"a\">Variety over volume.</span> <span class=\"b\">Many sites, tools and hands. Not one bench on repeat.</span>",
+  "kind": "html",
+  "where": [
+   "index:body",
+   "domains:body"
+  ]
+ },
+ {
+  "id": "s313",
+  "en": "<span class=\"a\">Good results and defects.</span> <span class=\"b\">Both labeled.</span>",
+  "kind": "html",
+  "where": [
+   "index:body",
+   "domains:body"
+  ]
+ },
+ {
+  "id": "s314",
+  "en": "Outcomes and failures",
+  "kind": "html",
+  "where": [
+   "domains:body"
   ]
  }
 ]

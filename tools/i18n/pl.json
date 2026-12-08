@@ -228,7 +228,6 @@
  "s229": "<span class=\"a\">Czujniki dotyku</span> <span class=\"b\">dla siły, chwytu i poślizgu.</span>",
  "s230": "<span class=\"a\">sEMG</span> <span class=\"b\">dla wysiłku i wkładania elementów.</span>",
  "s231": "<span class=\"a\">Dodawane tylko</span> <span class=\"b\">wtedy, gdy potrzebuje ich Twój model.</span>",
- "s232": "Dane o błędach",
  "s233": "<span class=\"a\">Prawdziwe błędy.</span> <span class=\"b\">Nigdy inscenizowane.</span>",
  "s234": "<span class=\"a\">Zaczepienia, zacięcia, upuszczenia, ponowne chwyty</span> <span class=\"b\">zachowane i oznaczone.</span>",
  "s235": "<span class=\"a\">Nagrywamy błędy.</span> <span class=\"b\">Nigdy ich nie wywołujemy.</span>",
@@ -307,5 +306,8 @@
  "s308": "Udostępnij swój obiekt.",
  "s309": "<a href=\"/methodology\">Specyfikacja</a> <span aria-hidden=\"true\">·</span> <a href=\"/compare\">Porównanie</a> <span aria-hidden=\"true\">·</span> <a href=\"/domains\">Branże</a> <span aria-hidden=\"true\">·</span> <a href=\"/formats\">Formaty</a> <span aria-hidden=\"true\">·</span> <a href=\"/partners\">Dla obiektów</a>",
  "s310": "<a href=\"/methodology\">Specyfikacja</a>\n            <a href=\"/partners\">Dla obiektów</a>\n            <a href=\"/compare\">Porównanie</a>\n            <a href=\"/careers\">Kariera</a>\n            <a href=\"mailto:gleb@sverkaus.com\">gleb@sverkaus.com</a>",
- "s311": "<a href=\"/privacy\">Prywatność</a> <a href=\"/legal\">Informacje prawne</a> <a href=\"/llms.txt\">llms.txt</a>"
+ "s311": "<a href=\"/privacy\">Prywatność</a> <a href=\"/legal\">Informacje prawne</a> <a href=\"/llms.txt\">llms.txt</a>",
+ "s312": "<span class=\"a\">Różnorodność ponad ilość.</span> <span class=\"b\">Wiele obiektów, narzędzi i rąk. Nie jedno stanowisko w kółko.</span>",
+ "s313": "<span class=\"a\">Udane wyniki i braki.</span> <span class=\"b\">Wszystko oznaczone.</span>",
+ "s314": "Wyniki i błędy"
 }

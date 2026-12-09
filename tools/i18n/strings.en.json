@@ -2688,5 +2688,19 @@
   "where": [
    "index:body"
   ]
+ },
+ {
+  "id": "s327",
+  "en": "Copied",
+  "kind": "attr",
+  "where": [
+   "index:body",
+   "methodology:body",
+   "compare:body",
+   "domains:body",
+   "formats:body",
+   "privacy:body",
+   "partners:body"
+  ]
  }
 ]

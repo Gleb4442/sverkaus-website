@@ -49,18 +49,43 @@
             box.querySelectorAll('.seg').forEach(x => { const on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', String(on)); });
             apply();
         }));
-        // Gemini has no prompt parameter: copy the prompt, then open Gemini
+        // Gemini has no prompt parameter: copy the prompt, hold for a second with a
+        // "copied" state so it is seen, then open Gemini.
         const gem = box.querySelector('.ask-btn[data-ai="gemini"]');
-        if (gem) gem.addEventListener('click', () => {
-            const done = () => {
-                if (!toast) return;
-                toast.textContent = copied;
-                toast.classList.add('show');
-                setTimeout(() => toast.classList.remove('show'), 4000);
-            };
+        const copiedBtn = box.dataset.copiedBtn || 'Copied';
+        const copyText = text => {
             try {
-                if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(prompt()).then(done, () => {});
+                if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text).catch(() => legacyCopy(text));
+            } catch (e) { /* fall through */ }
+            legacyCopy(text);
+        };
+        const legacyCopy = text => {
+            try {
+                const ta = document.createElement('textarea');
+                ta.value = text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:-1000px;opacity:0';
+                document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
             } catch (e) { /* clipboard unavailable */ }
+        };
+        if (gem) gem.addEventListener('click', e => {
+            e.preventDefault();
+            if (gem.classList.contains('is-copied')) return;
+            const url = gem.href;
+            copyText(prompt());
+            const label = gem.querySelector('span');
+            const old = label ? label.textContent : '';
+            if (label) label.textContent = copiedBtn;
+            gem.classList.add('is-copied');
+            if (toast) { toast.textContent = copied; toast.classList.add('show'); }
+            setTimeout(() => {
+                const w = window.open(url, '_blank');
+                if (w) { try { w.opener = null; } catch (err) { /* cross-origin */ } }
+                else window.location.href = url;
+                setTimeout(() => {
+                    gem.classList.remove('is-copied');
+                    if (label) label.textContent = old;
+                    if (toast) toast.classList.remove('show');
+                }, 1200);
+            }, 1000);
         });
         apply();
     }
@@ -74,7 +99,49 @@
         lines.forEach(l => io.observe(l));
     }
 
-    function boot() { initAsk(); initLines(); }
+    // End-to-end loop: steps light up 1 -> 4 as the section scrolls into view
+    function initLoop() {
+        const loop = document.querySelector('.loop');
+        if (!loop) return;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const steps = Array.from(loop.querySelectorAll('.loop-step'));
+        const back = loop.querySelector('.loop-back');
+        const badges = steps.map(s => s.querySelector('.loop-n'));
+        if (steps.length !== 4 || badges.some(b => !b)) return;
+        let pos = [], vertical = false, ticking = false;
+        const measure = () => {
+            const r = loop.getBoundingClientRect();
+            const c = badges.map(b => { const q = b.getBoundingClientRect(); return { x: q.left + q.width / 2 - r.left, y: q.top + q.height / 2 - r.top }; });
+            vertical = Math.abs(c[3].y - c[0].y) > Math.abs(c[3].x - c[0].x);
+            pos = c.map(p => vertical ? p.y : p.x);
+            loop.style.setProperty('--a', pos[0] + 'px');
+            loop.style.setProperty('--len', (pos[3] - pos[0]) + 'px');
+            update();
+        };
+        const update = () => {
+            ticking = false;
+            const r = loop.getBoundingClientRect();
+            const line = window.innerHeight * 0.75 - r.top;
+            let n = 0;
+            steps.forEach((s, i) => {
+                const at = vertical ? pos[i] : 22 + i * 110;
+                const on = line >= at;
+                s.classList.toggle('on', on);
+                if (on) n = i + 1;
+            });
+            if (back) back.classList.toggle('on', n >= 3);
+            const fill = n <= 1 ? 0 : (pos[n - 1] - pos[0]) / (pos[3] - pos[0]);
+            loop.style.setProperty('--fill', fill.toFixed(3));
+        };
+        loop.classList.add('js-loop');
+        loop.style.setProperty('--fill', '0');
+        measure();
+        window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+        window.addEventListener('resize', measure);
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+    }
+
+    function boot() { initAsk(); initLines(); initLoop(); }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
     else boot();
 })();

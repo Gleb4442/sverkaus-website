@@ -34,11 +34,10 @@
             const k = Math.sign(d);
             const t = (x, sx, sy) => `translateX(${x}px) scale(${sx}, ${sy})`;
             anim = thumb.animate([
-                { transform: t(from, 1, 1), easing: 'cubic-bezier(.45,0,.55,1)' },
-                { transform: t(from + d * 0.5, 1.22, 0.86), offset: 0.42, easing: 'cubic-bezier(.2,.8,.3,1)' },
-                { transform: t(end + k * 3, 0.96, 1.04), offset: 0.74, easing: 'cubic-bezier(.4,0,.3,1)' },
+                { transform: t(from, 1, 1) },
+                { transform: t(from + d * 0.5, 1.07, 1), offset: 0.45 },
                 { transform: t(end, 1, 1) }
-            ], { duration: 760 });
+            ], { duration: 540, easing: 'cubic-bezier(.32,.72,0,1)' });
             anim.onfinish = () => { anim = null; };
         };
         box.querySelectorAll('.seg').forEach(b => b.addEventListener('click', () => {
@@ -129,6 +128,7 @@
                 s.classList.toggle('on', on);
                 if (on) n = i + 1;
             });
+            steps.forEach((s, i) => s.classList.toggle('cur', i === n - 1));
             if (back) back.classList.toggle('on', n >= 3);
             const fill = n <= 1 ? 0 : (pos[n - 1] - pos[0]) / (pos[3] - pos[0]);
             loop.style.setProperty('--fill', fill.toFixed(3));

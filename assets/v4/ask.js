@@ -107,7 +107,7 @@
         const back = loop.querySelector('.loop-back');
         const badges = steps.map(s => s.querySelector('.loop-n'));
         if (steps.length !== 4 || badges.some(b => !b)) return;
-        let pos = [], vertical = false, ticking = false;
+        let pos = [], vertical = false, ticking = false, near = true, lastN = -1;
         const measure = () => {
             const r = loop.getBoundingClientRect();
             const c = badges.map(b => { const q = b.getBoundingClientRect(); return { x: q.left + q.width / 2 - r.left, y: q.top + q.height / 2 - r.top }; });
@@ -115,6 +115,7 @@
             pos = c.map(p => vertical ? p.y : p.x);
             loop.style.setProperty('--a', pos[0] + 'px');
             loop.style.setProperty('--len', (pos[3] - pos[0]) + 'px');
+            lastN = -1;
             update();
         };
         const update = () => {
@@ -122,12 +123,10 @@
             const r = loop.getBoundingClientRect();
             const line = window.innerHeight * 0.75 - r.top;
             let n = 0;
-            steps.forEach((s, i) => {
-                const at = vertical ? pos[i] : 22 + i * 110;
-                const on = line >= at;
-                s.classList.toggle('on', on);
-                if (on) n = i + 1;
-            });
+            steps.forEach((s, i) => { if (line >= (vertical ? pos[i] : 22 + i * 110)) n = i + 1; });
+            if (n === lastN) return;            // nothing changed: no style writes this frame
+            lastN = n;
+            steps.forEach((s, i) => s.classList.toggle('on', i < n));
             steps.forEach((s, i) => s.classList.toggle('cur', i === n - 1));
             if (back) back.classList.toggle('on', n >= 3);
             const fill = n <= 1 ? 0 : (pos[n - 1] - pos[0]) / (pos[3] - pos[0]);
@@ -136,7 +135,9 @@
         loop.classList.add('js-loop');
         loop.style.setProperty('--fill', '0');
         measure();
-        window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+        // only track scroll while the section is near the viewport
+        if ('IntersectionObserver' in window) new IntersectionObserver(es => { near = es[0].isIntersecting; if (near) update(); }, { rootMargin: '200px 0px' }).observe(loop);
+        window.addEventListener('scroll', () => { if (near && !ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
         window.addEventListener('resize', measure);
         if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
     }

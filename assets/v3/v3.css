@@ -47,8 +47,10 @@
 }
 .glass::before {
     content: ""; position: absolute; inset: 12px 22px; border-radius: var(--pill);
-    background: rgba(246,248,251,0.32);
-    filter: blur(12px);
+    /* soft haze without a blur filter: the pill resizes while scrolling and a
+       filtered layer would be re-rasterised every frame */
+    inset: 4px 10px;
+    background: radial-gradient(closest-side, rgba(246,248,251,0.34), rgba(246,248,251,0.18) 60%, rgba(246,248,251,0));
 }
 /* Chromium: clear lens. Almost no blur, a near-invisible tint, the rim
    bends what is behind it (displacement map) with a faint RGB split. */
@@ -57,7 +59,7 @@
     -webkit-backdrop-filter: url(#lg-refract) saturate(140%);
     backdrop-filter: url(#lg-refract) saturate(140%);
 }
-.lg-refract .glass::before { background: rgba(246,248,251,0.28); }
+.lg-refract .glass::before { background: radial-gradient(closest-side, rgba(246,248,251,0.30), rgba(246,248,251,0.15) 60%, rgba(246,248,251,0)); }
 /* clear glass: labels carry their own soft halo instead of a frosted pane */
 .lg-refract .hdr.docked .nav a { text-shadow: 0 0 2px #f6f8fb, 0 0 4px #f6f8fb, 0 0 9px rgba(246,248,251,0.95), 0 0 18px rgba(246,248,251,0.8); }
 .lg-refract .hdr.docked.on-dark .nav a { text-shadow: 0 0 2px #0b1120, 0 0 4px #0b1120, 0 0 9px rgba(11,17,32,0.9), 0 0 18px rgba(11,17,32,0.7); }

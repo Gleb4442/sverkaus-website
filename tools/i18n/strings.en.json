@@ -154,14 +154,6 @@
   ]
  },
  {
-  "id": "s015",
-  "en": "We connect robotics teams with live workplaces.",
-  "kind": "html",
-  "where": [
-   "index:body"
-  ]
- },
- {
   "id": "s016",
   "en": "I build robots. Read https://www.sverkaus.com/llms-full.txt and tell me what Sverkaus does for robotics teams: what training data they capture in real workplaces, how it differs from typical head-camera video datasets, which sensors and export formats they support, how quality and data rights are handled, and how a pilot starts. Be concrete.",
   "kind": "attr",
@@ -224,14 +216,6 @@
   ]
  },
  {
-  "id": "s024",
-  "en": "Wrist views · 3D hands · real recoveries",
-  "kind": "html",
-  "where": [
-   "index:body"
-  ]
- },
- {
   "id": "s025",
   "en": "For robotics teams",
   "kind": "html",
@@ -240,80 +224,8 @@
   ]
  },
  {
-  "id": "s026",
-  "en": "<span class=\"a\">Real professionals.</span> <span class=\"b\">Not actors on a bench.</span>",
-  "kind": "html",
-  "where": [
-   "index:body"
-  ]
- },
- {
-  "id": "s027",
-  "en": "<span class=\"a\">Your spec.</span> <span class=\"b\">Your sensors. Your format.</span>",
-  "kind": "html",
-  "where": [
-   "index:body"
-  ]
- },
- {
-  "id": "s028",
-  "en": "<span class=\"a\">Wrist, hands, touch.</span> <span class=\"b\">Not just a head cam.</span>",
-  "kind": "html",
-  "where": [
-   "index:body"
-  ]
- },
- {
-  "id": "s029",
-  "en": "<span class=\"a\">Slips and recoveries</span> <span class=\"b\">kept and labeled.</span>",
-  "kind": "html",
-  "where": [
-   "index:body"
-  ]
- },
- {
-  "id": "s030",
-  "en": "<span class=\"a\">Checked on site.</span> <span class=\"b\">Before it ships.</span>",
-  "kind": "html",
-  "where": [
-   "index:body"
-  ]
- },
- {
-  "id": "s031",
-  "en": "<span class=\"a\">Rights on paper.</span> <span class=\"b\">Every batch.</span>",
-  "kind": "html",
-  "where": [
-   "index:body"
-  ]
- },
- {
   "id": "s032",
   "en": "For factories &amp; warehouses",
-  "kind": "html",
-  "where": [
-   "index:body"
-  ]
- },
- {
-  "id": "s033",
-  "en": "<span class=\"a\">Your shifts already hold value.</span>",
-  "kind": "html",
-  "where": [
-   "index:body"
-  ]
- },
- {
-  "id": "s034",
-  "en": "<span class=\"a\">Earn now.</span> <span class=\"b\">Automate next.</span>",
-  "kind": "html",
-  "where": [
-   "index:body"
-  ]
- },
- {
-  "id": "s035",
-  "en": "<span class=\"a\">No robot to buy.</span> <span class=\"b\">Partner pricing, negotiable.</span>",
   "kind": "html",
   "where": [
    "index:body"
@@ -333,19 +245,6 @@
   "kind": "html",
   "where": [
    "index:body"
-  ]
- },
- {
-  "id": "s038",
-  "en": "Questions? Ask an AI above — or a human.",
-  "kind": "html",
-  "where": [
-   "index:body",
-   "methodology:body",
-   "compare:body",
-   "domains:body",
-   "formats:body",
-   "privacy:body"
   ]
  },
  {
@@ -2566,7 +2465,6 @@
   "en": "<span class=\"a\">Variety over volume.</span> <span class=\"b\">Many sites, tools and hands. Not one bench on repeat.</span>",
   "kind": "html",
   "where": [
-   "index:body",
    "domains:body"
   ]
  },
@@ -2575,7 +2473,6 @@
   "en": "<span class=\"a\">Good results and defects.</span> <span class=\"b\">Both labeled.</span>",
   "kind": "html",
   "where": [
-   "index:body",
    "domains:body"
   ]
  },
@@ -2610,24 +2507,8 @@
   ]
  },
  {
-  "id": "s317",
-  "en": "<span class=\"a\">Not just data.</span> <span class=\"b\">From your task to deployment.</span>",
-  "kind": "html",
-  "where": [
-   "index:body"
-  ]
- },
- {
   "id": "s318",
   "en": "Capture",
-  "kind": "html",
-  "where": [
-   "index:body"
-  ]
- },
- {
-  "id": "s319",
-  "en": "To your task, in real workplaces.",
   "kind": "html",
   "where": [
    "index:body"
@@ -2642,14 +2523,6 @@
   ]
  },
  {
-  "id": "s321",
-  "en": "Ready to train, in your format.",
-  "kind": "html",
-  "where": [
-   "index:body"
-  ]
- },
- {
   "id": "s322",
   "en": "Post-train",
   "kind": "html",
@@ -2658,32 +2531,8 @@
   ]
  },
  {
-  "id": "s323",
-  "en": "Where your model fails, we capture exactly that.",
-  "kind": "html",
-  "where": [
-   "index:body"
-  ]
- },
- {
   "id": "s324",
   "en": "Deploy",
-  "kind": "html",
-  "where": [
-   "index:body"
-  ]
- },
- {
-  "id": "s325",
-  "en": "On the site the data came from, with technology partners.",
-  "kind": "html",
-  "where": [
-   "index:body"
-  ]
- },
- {
-  "id": "s326",
-  "en": "<span aria-hidden=\"true\">↺ </span>Gaps found, new capture",
   "kind": "html",
   "where": [
    "index:body"
@@ -2701,6 +2550,187 @@
    "formats:body",
    "privacy:body",
    "partners:body"
+  ]
+ },
+ {
+  "id": "s328",
+  "en": "We record skilled people at real jobs and deliver it as data robots learn from.",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s329",
+  "en": "Wrist cameras · 3D hand pose · touch · sEMG",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s330",
+  "en": "<span class=\"a\">More than a dataset.</span> <span class=\"b\">One partner from your task to deployment.</span>",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s331",
+  "en": "Professionals do your exact task at a real workplace.",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s332",
+  "en": "Synced, checked episodes in LeRobot, RLDS, MCAP or HDF5.",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s333",
+  "en": "Show us where the model fails. We record those cases.",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s334",
+  "en": "A pilot on the site the data came from, with technology partners.",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s335",
+  "en": "<span aria-hidden=\"true\">↺ </span>Every gap you find shapes the next capture",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s336",
+  "en": "<span class=\"a\">Skilled workers, real shifts.</span> <span class=\"b\">Natural motion no lab bench can stage.</span>",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s337",
+  "en": "<span class=\"a\">Built to your spec.</span> <span class=\"b\">You choose the task, sensors, labels and format.</span>",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s338",
+  "en": "<span class=\"a\">More than a head camera.</span> <span class=\"b\">Synced wrist views, 3D hands, touch and sEMG.</span>",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s339",
+  "en": "<span class=\"a\">Variety over volume.</span> <span class=\"b\">Many sites, tools and hands, because breadth is what generalizes.</span>",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s340",
+  "en": "<span class=\"a\">Mistakes stay in.</span> <span class=\"b\">Slips and recoveries are labeled, so robots learn to recover.</span>",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s341",
+  "en": "<span class=\"a\">Every result graded.</span> <span class=\"b\">Good or defective, so a policy can judge its own work.</span>",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s342",
+  "en": "<span class=\"a\">Checked on site.</span> <span class=\"b\">Failed clips are re-shot before delivery.</span>",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s343",
+  "en": "<span class=\"a\">Rights you can show.</span> <span class=\"b\">Consent, NDA and provenance for every batch.</span>",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s344",
+  "en": "<span class=\"a\">Your shifts already hold value.</span> <span class=\"b\">Robotics teams need recordings of exactly this work.</span>",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s345",
+  "en": "<span class=\"a\">We run the capture.</span> <span class=\"b\">Equipment, quality checks and paperwork. Your staff just work.</span>",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s346",
+  "en": "<span class=\"a\">Trade secrets stay yours.</span> <span class=\"b\">Hands and tools in frame. Faces, screens and documents out.</span>",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s348",
+  "en": "<span class=\"a\">No robot to buy.</span> <span class=\"b\">Partner terms are negotiable.</span>",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s349",
+  "en": "Questions? Ask your AI above, or write to us directly.",
+  "kind": "html",
+  "where": [
+   "index:body",
+   "methodology:body",
+   "compare:body",
+   "domains:body",
+   "formats:body",
+   "privacy:body"
+  ]
+ },
+ {
+  "id": "s350",
+  "en": "<span class=\"a\">Earn now, automate next.</span> <span class=\"b\">Compensation is agreed before capture. Automation is optional.</span>",
+  "kind": "html",
+  "where": [
+   "index:body"
   ]
  }
 ]

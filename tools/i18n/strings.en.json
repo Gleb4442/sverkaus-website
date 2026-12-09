@@ -2600,5 +2600,93 @@
    "privacy:body",
    "partners:body"
   ]
+ },
+ {
+  "id": "s316",
+  "en": "End to end",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s317",
+  "en": "<span class=\"a\">Not just data.</span> <span class=\"b\">From your task to deployment.</span>",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s318",
+  "en": "Capture",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s319",
+  "en": "To your task, in real workplaces.",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s320",
+  "en": "Deliver",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s321",
+  "en": "Ready to train, in your format.",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s322",
+  "en": "Post-train",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s323",
+  "en": "Where your model fails, we capture exactly that.",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s324",
+  "en": "Deploy",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s325",
+  "en": "On the site the data came from, with technology partners.",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s326",
+  "en": "<span aria-hidden=\"true\">↺ </span>Gaps found, new capture",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
  }
 ]

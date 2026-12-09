@@ -273,3 +273,39 @@ html:not(.lg-refract) .hdr.docked .nav a { text-shadow: 0 0 2px #f6f8fb, 0 0 6px
         0 2px 4px -1px rgba(37,99,235,0.20);
 }
 .seg.on { text-shadow: 0 1px 1px rgba(20,50,140,0.25); }
+
+/* ---------- end-to-end loop ---------- */
+.mn-loop { padding-top: 110px; }
+.loop-head { margin: 0; font-family: var(--font-display); font-size: clamp(30px, 5vw, 64px); font-weight: 800; line-height: 1.06; letter-spacing: -0.04em; color: var(--text-color); text-wrap: balance; }
+.loop-head .b { color: #94a3b8; }
+.loop { --g: 22px; position: relative; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: var(--g); row-gap: 0; margin-top: 56px; }
+.loop::before, .loop::after { content: ""; position: absolute; top: 21px; height: 2px; left: calc((100% - 3 * var(--g)) / 8); right: calc((100% - 3 * var(--g)) / 8); border-radius: 2px; }
+.loop::before { background: linear-gradient(90deg, #bfd4fb, #93b8f8); }
+.loop::after { background: linear-gradient(90deg, transparent 0, rgba(255,255,255,0) 35%, rgba(255,255,255,.95) 50%, rgba(255,255,255,0) 65%, transparent 100%); background-size: 40% 100%; background-repeat: no-repeat; animation: loopRun 3.2s cubic-bezier(.45,0,.25,1) infinite; }
+@keyframes loopRun { from { background-position: -60% 0; } to { background-position: 160% 0; } }
+.loop-step { position: relative; z-index: 1; grid-row: 1; text-align: center; }
+.loop-n { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; font-family: var(--font-display); font-size: 17px; font-weight: 800; color: #fff;
+    background: radial-gradient(120% 95% at 50% 0%, rgba(255,255,255,.30), transparent 62%), linear-gradient(180deg, #62a4fd 0%, #4689f6 48%, #2f6ee8 100%);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.45), inset 0 -2px 4px rgba(20,60,170,.25), 0 0 0 6px var(--bg-color, #f5f7fb), 0 10px 22px -8px rgba(37,99,235,.6); }
+.loop-step h3 { margin: 18px 0 6px; font-family: var(--font-display); font-size: 22px; font-weight: 800; letter-spacing: -0.02em; color: var(--text-color); }
+.loop-step p { margin: 0 auto; max-width: 230px; font-size: 15px; line-height: 1.45; color: var(--dim-color); }
+.loop-back { position: relative; grid-row: 2; grid-column: 1 / 4; height: 92px; margin-top: 16px; text-align: center; }
+.loop-arc { position: absolute; top: 0; left: calc((100% - 2 * var(--g)) / 6); right: calc((100% - 2 * var(--g)) / 6); height: 46px; border: 2px dashed #93b8f8; border-top: 0; border-radius: 0 0 30px 30px; }
+.loop-arc::after { content: ""; position: absolute; left: -7px; top: -4px; border: 6px solid transparent; border-bottom: 9px solid #93b8f8; border-top: 0; }
+.loop-back p { position: absolute; left: 50%; top: 32px; transform: translateX(-50%); margin: 0; padding: 4px 14px; white-space: nowrap; border-radius: 999px; background: var(--bg-color, #f5f7fb); font-family: var(--font-display); font-size: 14px; font-weight: 700; color: #2563eb; }
+@media (max-width: 760px) {
+    .mn-loop { padding-top: 80px; }
+    .loop { grid-template-columns: 1fr; row-gap: 26px; margin-top: 40px; }
+    .loop::before, .loop::after { display: none; }
+    .s1::before, .s2::before, .s3::before, .loop-back::before { content: ""; position: absolute; left: 21px; top: 22px; bottom: -48px; width: 2px; background: #bfd4fb; z-index: -1; }
+    .loop-back::before { left: -41px; top: -30px; bottom: -40px; }
+    .loop-step { grid-row: auto; display: grid; grid-template-columns: 44px 1fr; column-gap: 18px; text-align: left; }
+    .loop-n { grid-row: 1 / 3; }
+    .loop-step h3 { margin: 8px 0 4px; font-size: 20px; }
+    .loop-step p { margin: 0; max-width: none; }
+    .s1 { order: 1; } .s2 { order: 2; } .s3 { order: 3; } .loop-back { order: 4; } .s4 { order: 5; }
+    .loop-back { grid-row: auto; grid-column: auto; height: auto; margin: -8px 0 0 62px; text-align: left; position: relative; z-index: 1; }
+    .loop-arc { display: none; }
+    .loop-back p { position: static; transform: none; display: inline-block; border: 1.5px dashed #93b8f8; }
+}
+@media (prefers-reduced-motion: reduce) { .loop::after { animation: none; display: none; } }

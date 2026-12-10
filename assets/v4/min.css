@@ -240,23 +240,24 @@ html.js-mn .mn-lines li.lit { opacity: 1; }
 }
 .mnav .lang-row a { font-size: 14px; font-weight: 800; letter-spacing: .02em; padding: 8px 11px; }
 
-/* ---------- header glass where SVG refraction is unavailable (Safari, Firefox) ----------
-   Clear pane, light blur, bright rims top and bottom so the edges catch light like glass. */
-html:not(.lg-refract) .hdr .glass {
-    background: linear-gradient(180deg, rgba(255,255,255,0.30) 0%, rgba(255,255,255,0.10) 55%, rgba(255,255,255,0.20) 100%);
-    -webkit-backdrop-filter: blur(3px) saturate(185%) brightness(1.04);
-    backdrop-filter: blur(3px) saturate(185%) brightness(1.04);
+/* ---------- header glass: clean, borderless, one look in every browser ----------
+   Smooth frosted pane with a light tint (no displacement filter, no grain),
+   rounded glints on the top and bottom edges, a faint blue glow beneath. */
+.hdr .glass {
+    background: linear-gradient(180deg, rgba(255,255,255,0.34) 0%, rgba(255,255,255,0.16) 100%);
+    -webkit-backdrop-filter: blur(14px) saturate(165%);
+    backdrop-filter: blur(14px) saturate(165%);
     box-shadow:
-        inset 0 1.5px 0 rgba(255,255,255,0.95),
-        inset 0 -1px 0 rgba(255,255,255,0.75),
-        inset 0 10px 14px -10px rgba(255,255,255,0.85),
-        inset 0 -10px 14px -10px rgba(147,197,253,0.45),
-        inset 8px 0 14px -12px rgba(244,114,182,0.18),
-        inset -8px 0 14px -12px rgba(96,165,250,0.22),
-        0 10px 30px -14px rgba(15,23,42,0.20);
+        inset 0 1px 1px rgba(255,255,255,0.85),
+        inset 0 -1px 1px rgba(255,255,255,0.55),
+        0 10px 26px -14px rgba(59,130,246,0.28),
+        0 2px 8px -4px rgba(15,23,42,0.07);
 }
-html:not(.lg-refract) .hdr .glass::before { background: rgba(246,248,251,0.14); }
-html:not(.lg-refract) .hdr.docked .nav a { text-shadow: 0 0 2px #f6f8fb, 0 0 6px rgba(246,248,251,0.9); }
+.hdr .glass::before { display: none; }
+.hdr.docked.on-dark .glass {
+    background: linear-gradient(180deg, rgba(30,36,50,0.46) 0%, rgba(20,24,33,0.30) 100%);
+    box-shadow: inset 0 1px 1px rgba(255,255,255,0.16), inset 0 -1px 1px rgba(255,255,255,0.08), 0 10px 28px -14px rgba(0,0,0,0.5);
+}
 
 /* ---------- audience toggle: no frame, thumb matches the header button ---------- */
 .aud-seg { background: rgba(100,116,139,0.07); box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }

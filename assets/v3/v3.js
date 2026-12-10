@@ -473,65 +473,6 @@
     /* ------------------------------------------------------------------
        UI: header, menu, reveal, gate bar, form
     ------------------------------------------------------------------ */
-    /* ------------------------------------------------------------------
-       Liquid-glass header
-       - docks into a floating pill once the page scrolls
-       - pill width = exact content width (measured on a hidden clone)
-       - rim refraction: a displacement map sized to the pill, regenerated
-         whenever the pill changes size (Chromium only; others keep blur)
-    ------------------------------------------------------------------ */
-    const LG_SCALE = 100; // must match the red-channel feDisplacementMap scale
-
-    /* Displacement map for a pill of W x H. Inside a rim band along the
-       edge, each pixel samples the backdrop from further inside, as if the
-       rim were a rounded lens: content is mirrored and squeezed into the
-       edge. The centre is left untouched, so the glass stays clear. */
-    function buildGlassMap(W, H) {
-        const c = document.createElement('canvas');
-        c.width = W; c.height = H;
-        const ctx = c.getContext('2d');
-        const img = ctx.createImageData(W, H);
-        const d = img.data;
-        const r = H / 2;
-        const rim = Math.min(14, r * 0.5);           // refracting band width
-        // deepest sample stays in the near half of the pill (no flipped text)
-        const gEdge = Math.min(1.2, Math.max(0.3, (0.82 * r - rim) / rim));
-        const lim = LG_SCALE / 2 - 1;
-        for (let y = 0; y < H; y++) {
-            for (let x = 0; x < W; x++) {
-                const px = x + 0.5, py = y + 0.5;
-                const cx = Math.min(Math.max(px, r), W - r);
-                const dx = px - cx, dy = py - r;
-                const dist = Math.hypot(dx, dy);
-                const depth = r - dist;              // distance inside the edge
-                let vx = 0, vy = 0;
-                if (depth < rim && dist > 0.001) {
-                    const k = Math.max(0, depth);
-                    const u = 1 - k / rim;           // 1 at the edge, 0 at the inner rim line
-                    // sample depth = rim + (rim - k) * g : continuous at the rim
-                    // line, steepening toward the edge like a curved surface
-                    const g = gEdge * (0.6 + 0.4 * u * u);
-                    const off = Math.min(lim, (rim - k) * (1 + g));
-                    vx = -dx / dist * off;
-                    vy = -dy / dist * off;
-                }
-                const i = (y * W + x) * 4;
-                d[i] = Math.round(Math.min(255, Math.max(0, (0.5 + vx / LG_SCALE) * 255)));
-                d[i + 1] = Math.round(Math.min(255, Math.max(0, (0.5 + vy / LG_SCALE) * 255)));
-                d[i + 2] = 128;
-                d[i + 3] = 255;
-            }
-        }
-        ctx.putImageData(img, 0, 0);
-        return c.toDataURL('image/png');
-    }
-
-    function supportsRefraction() {
-        const ua = navigator.userAgent;
-        const chromium = /Chrome\/|Chromium\/|Edg\//.test(ua) && !/CriOS|FxiOS|EdgiOS/.test(ua);
-        return chromium && window.CSS && CSS.supports('backdrop-filter', 'url(#a)');
-    }
-
     function initHeader() {
         const hdr = document.getElementById('hdr');
         const bar = document.getElementById('bar');
@@ -652,41 +593,6 @@
         window.addEventListener('resize', () => { measureScene(); measureDark(); lastE = -1; target = cur = readTarget(); render(); });
         target = cur = readTarget();
         render();
-
-        // refraction map follows the pill size (incl. during the morph)
-        if (supportsRefraction() && !reduceMotion) {
-            const feImg = document.getElementById('lg-map');
-            const glass = bar.querySelector('.glass');
-            if (feImg && glass && 'ResizeObserver' in window) {
-                document.documentElement.classList.add('lg-refract');
-                // Building a map is a per-pixel pass plus a PNG encode, so never
-                // do it per scroll frame: while the pill morphs the last map is
-                // stretched to fit (preserveAspectRatio="none"), and a fresh one
-                // is built once the size has been still for a moment. Maps are
-                // cached by size, so the two resting shapes are built only once.
-                const maps = new Map();
-                let lastW = 0, lastH = 0, timer = 0;
-                const update = () => {
-                    timer = 0;
-                    const W = Math.round(glass.offsetWidth), H = Math.round(glass.offsetHeight);
-                    if (W < 8 || H < 8 || (W === lastW && H === lastH)) return;
-                    lastW = W; lastH = H;
-                    const key = W + 'x' + H;
-                    let url = maps.get(key);
-                    if (!url) { url = buildGlassMap(W, H); if (maps.size > 6) maps.clear(); maps.set(key, url); }
-                    feImg.setAttribute('href', url);
-                };
-                let fw = 0, fh = 0;
-                const fit = () => {          // cheap: stretch the current map to the live size
-                    const W = Math.round(glass.offsetWidth), H = Math.round(glass.offsetHeight);
-                    if (W !== fw) { fw = W; feImg.setAttribute('width', W); }
-                    if (H !== fh) { fh = H; feImg.setAttribute('height', H); }
-                };
-                new ResizeObserver(() => { fit(); clearTimeout(timer); timer = setTimeout(update, 140); }).observe(glass);
-                fit();
-                update();
-            }
-        }
 
         if (btn) {
             btn.addEventListener('click', () => {

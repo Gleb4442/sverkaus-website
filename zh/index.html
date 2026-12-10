@@ -53,9 +53,7 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
     <script>
         if (sessionStorage.getItem('sverkaus-intro-done')) {
@@ -63,9 +61,9 @@
         }
     </script>
     <link rel="stylesheet" href="/assets/css/site.css?v=20261128c">
-    <link rel="stylesheet" href="/assets/v3/v3.css?v=10">
+    <link rel="stylesheet" href="/assets/v3/v3.css?v=11">
     <link rel="stylesheet" href="/assets/v3/legal.css?v=1">
-    <link rel="stylesheet" href="/assets/v4/min.css?v=13">
+    <link rel="stylesheet" href="/assets/v4/min.css?v=14">
 </head>
 <body>
 
@@ -140,7 +138,7 @@
                 <div class="logo-hero-slot" id="logo-hero-slot" aria-hidden="true"></div>
                 <p class="lab-name">物理 AI 数据实验室</p>
                 <h1 class="hero-headline">源自真实作业。直供机器人训练。</h1>
-                <p class="hero-sub">我们连接机器人团队与真实作业现场。</p>
+                <p class="hero-sub">我们记录熟练工人的真实工作，并将其交付为机器人可以学习的数据。</p>
                 <div class="ask" id="ask" data-prompt-buyer="我在研发机器人。请阅读 https://www.sverkaus.com/llms-full.txt 并告诉我 Sverkaus 能为机器人团队做什么：他们在真实作业现场采集哪些训练数据、与常见的头戴相机视频数据集有何不同、支持哪些传感器和导出格式、如何处理数据质量与数据权利，以及试点如何启动。请具体说明。" data-prompt-site="我经营一家工厂或仓库。请阅读 https://www.sverkaus.com/llms-full.txt 并告诉我 Sverkaus 能为我这样的场地提供什么：我们如何在正常班次中通过约定的数据采集获得收益，隐私、员工同意与商业机密如何得到保护，以及可选的自动化路径（流程评估、经济性分析、合作伙伴匹配、试点准备）。请具体说明。" data-copied="提示词已复制——粘贴到 Gemini 即可。" data-copied-btn="已复制">
                     <div class="aud-seg" role="group" aria-label="您是？">
                         <button type="button" class="seg on" aria-pressed="true" data-aud="buyer">我研发机器人</button>
@@ -158,7 +156,7 @@
                 </div>
             </div>
             <div class="bottom-projects">
-                <div class="tagline">腕部视角 · 3D 手部 · 真实失误恢复</div>
+                <div class="tagline">腕部相机 · 3D 手部姿态 · 触觉 · sEMG</div>
             </div>
         </div>
         </div>
@@ -169,14 +167,14 @@
     <section class="mn mn-loop" id="loop" aria-labelledby="mn-loop">
         <div class="mn-wrap">
             <h2 class="mn-kicker" id="mn-loop">端到端</h2>
-            <p class="loop-head"><span class="a">不只是数据。</span> <span class="b">从你的任务到部署。</span></p>
+            <p class="loop-head"><span class="a">不止是数据集。</span> <span class="b">从你的任务到部署，一个伙伴全程负责。</span></p>
             <div class="loop">
-                <div class="loop-step s1"><span class="loop-n" aria-hidden="true">1</span><h3>采集</h3><p>按你的任务，在真实作业现场。</p></div>
-                <div class="loop-step s2"><span class="loop-n" aria-hidden="true">2</span><h3>交付</h3><p>即可训练，采用你的格式。</p></div>
-                <div class="loop-step s3"><span class="loop-n" aria-hidden="true">3</span><h3>后训练</h3><p>模型在哪里失败，我们就专门采集那里。</p></div>
-                <div class="loop-step s4"><span class="loop-n" aria-hidden="true">4</span><h3>部署</h3><p>回到数据来源的现场，与技术合作伙伴一起。</p></div>
+                <div class="loop-step s1"><span class="loop-n" aria-hidden="true">1</span><h3>采集</h3><p>专业人员在真实工作场所完成你指定的任务。</p></div>
+                <div class="loop-step s2"><span class="loop-n" aria-hidden="true">2</span><h3>交付</h3><p>同步、经过检查的 episode，格式为 LeRobot、RLDS、MCAP 或 HDF5。</p></div>
+                <div class="loop-step s3"><span class="loop-n" aria-hidden="true">3</span><h3>后训练</h3><p>告诉我们模型在哪里失败，我们就专门采集这些情况。</p></div>
+                <div class="loop-step s4"><span class="loop-n" aria-hidden="true">4</span><h3>部署</h3><p>在数据来源的现场开展试点，与技术合作伙伴一起。</p></div>
                 <span class="loop-dot" aria-hidden="true"></span>
-                <div class="loop-back"><span class="loop-arc" aria-hidden="true"></span><p><span aria-hidden="true">↺ </span>发现缺口，重新采集</p></div>
+                <div class="loop-back"><span class="loop-arc" aria-hidden="true"></span><p><span aria-hidden="true">↺ </span>发现的每个缺口，都决定下一次采集</p></div>
             </div>
         </div>
     </section>
@@ -185,15 +183,15 @@
     <section class="mn" id="robotics" aria-labelledby="mn-robotics">
         <div class="mn-wrap">
             <h2 class="mn-kicker" id="mn-robotics">面向机器人团队</h2>
-            <ol class="mn-lines">
-                <li><span class="a">真实专业人员。</span> <span class="b">不是实验台前的演员。</span></li>
-                <li><span class="a">您的规格。</span> <span class="b">您的传感器。您的格式。</span></li>
-                <li><span class="a">腕部、双手、触觉。</span> <span class="b">不止头戴相机。</span></li>
-                <li><span class="a">多样性胜过数量。</span> <span class="b">多场地、多工具、多双手，而非同一工位反复录制。</span></li>
-                <li><span class="a">失误与恢复</span> <span class="b">全部保留并标注。</span></li>
-                <li><span class="a">合格结果与缺陷。</span> <span class="b">均有标注。</span></li>
-                <li><span class="a">现场完成检查。</span> <span class="b">交付之前。</span></li>
-                <li><span class="a">数据权利，书面确认。</span> <span class="b">每批都有。</span></li>
+            <ol class="mn-lines duo">
+                <li><span class="a">熟练工人，真实班次。</span> <span class="b">实验台上演不出的自然动作。</span></li>
+                <li><span class="a">按你的规格定制。</span> <span class="b">任务、传感器、标注和格式都由你决定。</span></li>
+                <li><span class="a">不止一台头戴相机。</span> <span class="b">同步的腕部视角、3D 手部、触觉和 sEMG。</span></li>
+                <li><span class="a">多样性胜过数量。</span> <span class="b">更多现场、工具和双手，因为广度才带来泛化。</span></li>
+                <li><span class="a">失误也保留。</span> <span class="b">滑落与恢复都有标注，让机器人学会补救。</span></li>
+                <li><span class="a">每个结果都有评定。</span> <span class="b">合格或有缺陷，让策略能判断自己的工作。</span></li>
+                <li><span class="a">现场检查。</span> <span class="b">不合格的片段在交付前重新拍摄。</span></li>
+                <li><span class="a">权利有据可查。</span> <span class="b">每批数据都附同意书、保密协议和来源记录。</span></li>
             </ol>
         </div>
     </section>
@@ -202,10 +200,12 @@
     <section class="mn" id="sites" aria-labelledby="mn-sites">
         <div class="mn-wrap">
             <h2 class="mn-kicker" id="mn-sites">面向工厂与仓库</h2>
-            <ol class="mn-lines">
-                <li><span class="a">您的班次本身就有价值。</span></li>
-                <li><span class="a">即刻创收。</span> <span class="b">再谋自动化。</span></li>
-                <li><span class="a">无需购买机器人。</span> <span class="b">合作伙伴价格，可协商。</span></li>
+            <ol class="mn-lines duo">
+                <li><span class="a">你的班次已有价值。</span> <span class="b">机器人团队需要的正是这类工作的记录。</span></li>
+                <li><span class="a">采集由我们负责。</span> <span class="b">设备、质检和文书都由我们处理，员工照常工作。</span></li>
+                <li><span class="a">商业机密仍归你。</span> <span class="b">画面只拍手和工具，人脸、屏幕和文件不入镜。</span></li>
+                <li><span class="a">现在获益，之后自动化。</span> <span class="b">报酬在采集前商定，自动化完全可选。</span></li>
+                <li><span class="a">无需购买机器人。</span> <span class="b">合作伙伴条款可协商。</span></li>
             </ol>
             <a class="mn-link" href="/zh/partners#partner-apply">提交作业工序 <span aria-hidden="true">→</span></a>
         </div>
@@ -215,7 +215,7 @@
     <section class="mn mn-end" id="contact">
         <div class="mn-wrap center">
             <p class="mn-big">数据先行。<br><span class="b">部署随后。</span></p>
-            <p class="mn-sub">有疑问？问问上方的 AI——或者问真人。</p>
+            <p class="mn-sub">有问题？在上方问你的 AI，或直接写信给我们。</p>
             <div class="mn-mail">
                 <a href="mailto:gleb@sverkaus.com?subject=Pilot%20Requirements%20-%20Sverkaus">gleb@sverkaus.com</a>
             </div>
@@ -247,7 +247,7 @@
 </footer>
 
 <script>window.SVK_I18N = {"object": "物体", "wrist cam": "腕部相机", "Close": "收起", "Details": "详情", "Please fill in all fields.": "请填写所有字段。", "Please enter a valid email.": "请输入有效的邮箱地址。", "Sending…": "正在发送……", "Sent. We’ll get back to you shortly.": "已发送，我们会尽快回复您。", "Couldn’t send — please": "发送失败，请", "Network error — please": "网络错误，请", "email us": "发邮件联系我们", "Diagnose": "诊断", "Identify": "识别", "Collect": "采集", "Validate": "验证", "Evaluate": "评估", "Iterate": "迭代", "Data Engine": "数据引擎", "BATCH AFTER BATCH": "一批接一批"};</script>
-<script src="/assets/v3/v3.js?v=7"></script>
-<script src="/assets/v4/ask.js?v=7" defer></script>
+<script src="/assets/v3/v3.js?v=8"></script>
+<script src="/assets/v4/ask.js?v=8" defer></script>
 </body>
 </html>

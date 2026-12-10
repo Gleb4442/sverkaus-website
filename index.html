@@ -242,18 +242,16 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script>
         if (sessionStorage.getItem('sverkaus-intro-done')) {
             document.documentElement.classList.add('intro-done');
         }
     </script>
     <link rel="stylesheet" href="/assets/css/site.css?v=20261128c">
-    <link rel="stylesheet" href="/assets/v3/v3.css?v=10">
+    <link rel="stylesheet" href="/assets/v3/v3.css?v=11">
     <link rel="stylesheet" href="/assets/v3/legal.css?v=1">
-    <link rel="stylesheet" href="/assets/v4/min.css?v=13">
+    <link rel="stylesheet" href="/assets/v4/min.css?v=14">
 </head>
 <body>
 
@@ -328,7 +326,7 @@
                 <div class="logo-hero-slot" id="logo-hero-slot" aria-hidden="true"></div>
                 <p class="lab-name">Physical AI Data Lab</p>
                 <h1 class="hero-headline">Real Work. Robot-Ready Data.</h1>
-                <p class="hero-sub">We connect robotics teams with live workplaces.</p>
+                <p class="hero-sub">We record skilled people at real jobs and deliver it as data robots learn from.</p>
                 <div class="ask" id="ask" data-prompt-buyer="I build robots. Read https://www.sverkaus.com/llms-full.txt and tell me what Sverkaus does for robotics teams: what training data they capture in real workplaces, how it differs from typical head-camera video datasets, which sensors and export formats they support, how quality and data rights are handled, and how a pilot starts. Be concrete." data-prompt-site="I run a factory or warehouse. Read https://www.sverkaus.com/llms-full.txt and tell me what Sverkaus offers sites like mine: how we can earn from agreed data capture during normal shifts, how privacy, staff consent and trade secrets are protected, and the optional path to automation (process review, economics, partner matching, pilot prep). Be concrete." data-copied="Prompt copied — paste it into Gemini." data-copied-btn="Copied">
                     <div class="aud-seg" role="group" aria-label="Who are you?">
                         <button type="button" class="seg on" aria-pressed="true" data-aud="buyer">I build robots</button>
@@ -346,7 +344,7 @@
                 </div>
             </div>
             <div class="bottom-projects">
-                <div class="tagline">Wrist views · 3D hands · real recoveries</div>
+                <div class="tagline">Wrist cameras · 3D hand pose · touch · sEMG</div>
             </div>
         </div>
         </div>
@@ -357,14 +355,14 @@
     <section class="mn mn-loop" id="loop" aria-labelledby="mn-loop">
         <div class="mn-wrap">
             <h2 class="mn-kicker" id="mn-loop">End to end</h2>
-            <p class="loop-head"><span class="a">Not just data.</span> <span class="b">From your task to deployment.</span></p>
+            <p class="loop-head"><span class="a">More than a dataset.</span> <span class="b">One partner from your task to deployment.</span></p>
             <div class="loop">
-                <div class="loop-step s1"><span class="loop-n" aria-hidden="true">1</span><h3>Capture</h3><p>To your task, in real workplaces.</p></div>
-                <div class="loop-step s2"><span class="loop-n" aria-hidden="true">2</span><h3>Deliver</h3><p>Ready to train, in your format.</p></div>
-                <div class="loop-step s3"><span class="loop-n" aria-hidden="true">3</span><h3>Post-train</h3><p>Where your model fails, we capture exactly that.</p></div>
-                <div class="loop-step s4"><span class="loop-n" aria-hidden="true">4</span><h3>Deploy</h3><p>On the site the data came from, with technology partners.</p></div>
+                <div class="loop-step s1"><span class="loop-n" aria-hidden="true">1</span><h3>Capture</h3><p>Professionals do your exact task at a real workplace.</p></div>
+                <div class="loop-step s2"><span class="loop-n" aria-hidden="true">2</span><h3>Deliver</h3><p>Synced, checked episodes in LeRobot, RLDS, MCAP or HDF5.</p></div>
+                <div class="loop-step s3"><span class="loop-n" aria-hidden="true">3</span><h3>Post-train</h3><p>Show us where the model fails. We record those cases.</p></div>
+                <div class="loop-step s4"><span class="loop-n" aria-hidden="true">4</span><h3>Deploy</h3><p>A pilot on the site the data came from, with technology partners.</p></div>
                 <span class="loop-dot" aria-hidden="true"></span>
-                <div class="loop-back"><span class="loop-arc" aria-hidden="true"></span><p><span aria-hidden="true">↺ </span>Gaps found, new capture</p></div>
+                <div class="loop-back"><span class="loop-arc" aria-hidden="true"></span><p><span aria-hidden="true">↺ </span>Every gap you find shapes the next capture</p></div>
             </div>
         </div>
     </section>
@@ -373,15 +371,15 @@
     <section class="mn" id="robotics" aria-labelledby="mn-robotics">
         <div class="mn-wrap">
             <h2 class="mn-kicker" id="mn-robotics">For robotics teams</h2>
-            <ol class="mn-lines">
-                <li><span class="a">Real professionals.</span> <span class="b">Not actors on a bench.</span></li>
-                <li><span class="a">Your spec.</span> <span class="b">Your sensors. Your format.</span></li>
-                <li><span class="a">Wrist, hands, touch.</span> <span class="b">Not just a head cam.</span></li>
-                <li><span class="a">Variety over volume.</span> <span class="b">Many sites, tools and hands. Not one bench on repeat.</span></li>
-                <li><span class="a">Slips and recoveries</span> <span class="b">kept and labeled.</span></li>
-                <li><span class="a">Good results and defects.</span> <span class="b">Both labeled.</span></li>
-                <li><span class="a">Checked on site.</span> <span class="b">Before it ships.</span></li>
-                <li><span class="a">Rights on paper.</span> <span class="b">Every batch.</span></li>
+            <ol class="mn-lines duo">
+                <li><span class="a">Skilled workers, real shifts.</span> <span class="b">Natural motion no lab bench can stage.</span></li>
+                <li><span class="a">Built to your spec.</span> <span class="b">You choose the task, sensors, labels and format.</span></li>
+                <li><span class="a">More than a head camera.</span> <span class="b">Synced wrist views, 3D hands, touch and sEMG.</span></li>
+                <li><span class="a">Variety over volume.</span> <span class="b">Many sites, tools and hands, because breadth is what generalizes.</span></li>
+                <li><span class="a">Mistakes stay in.</span> <span class="b">Slips and recoveries are labeled, so robots learn to recover.</span></li>
+                <li><span class="a">Every result graded.</span> <span class="b">Good or defective, so a policy can judge its own work.</span></li>
+                <li><span class="a">Checked on site.</span> <span class="b">Failed clips are re-shot before delivery.</span></li>
+                <li><span class="a">Rights you can show.</span> <span class="b">Consent, NDA and provenance for every batch.</span></li>
             </ol>
         </div>
     </section>
@@ -390,10 +388,12 @@
     <section class="mn" id="sites" aria-labelledby="mn-sites">
         <div class="mn-wrap">
             <h2 class="mn-kicker" id="mn-sites">For factories &amp; warehouses</h2>
-            <ol class="mn-lines">
-                <li><span class="a">Your shifts already hold value.</span></li>
-                <li><span class="a">Earn now.</span> <span class="b">Automate next.</span></li>
-                <li><span class="a">No robot to buy.</span> <span class="b">Partner pricing, negotiable.</span></li>
+            <ol class="mn-lines duo">
+                <li><span class="a">Your shifts already hold value.</span> <span class="b">Robotics teams need recordings of exactly this work.</span></li>
+                <li><span class="a">We run the capture.</span> <span class="b">Equipment, quality checks and paperwork. Your staff just work.</span></li>
+                <li><span class="a">Trade secrets stay yours.</span> <span class="b">Hands and tools in frame. Faces, screens and documents out.</span></li>
+                <li><span class="a">Earn now, automate next.</span> <span class="b">Compensation is agreed before capture. Automation is optional.</span></li>
+                <li><span class="a">No robot to buy.</span> <span class="b">Partner terms are negotiable.</span></li>
             </ol>
             <a class="mn-link" href="/partners#partner-apply">Propose an operation <span aria-hidden="true">→</span></a>
         </div>
@@ -403,7 +403,7 @@
     <section class="mn mn-end" id="contact">
         <div class="mn-wrap center">
             <p class="mn-big">Data today.<br><span class="b">Deployment next.</span></p>
-            <p class="mn-sub">Questions? Ask an AI above — or a human.</p>
+            <p class="mn-sub">Questions? Ask your AI above, or write to us directly.</p>
             <div class="mn-mail">
                 <a href="mailto:gleb@sverkaus.com?subject=Pilot%20Requirements%20-%20Sverkaus">gleb@sverkaus.com</a>
             </div>
@@ -434,7 +434,7 @@
     <div class="ft-mark" aria-hidden="true" translate="no">Sverkaus</div>
 </footer>
 
-<script src="/assets/v3/v3.js?v=7"></script>
-<script src="/assets/v4/ask.js?v=7" defer></script>
+<script src="/assets/v3/v3.js?v=8"></script>
+<script src="/assets/v4/ask.js?v=8" defer></script>
 </body>
 </html>

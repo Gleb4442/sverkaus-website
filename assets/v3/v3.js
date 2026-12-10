@@ -555,8 +555,8 @@
             ghost.remove();
         }
         measureDocked();
-        if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { measureDocked(); render(); });
-        window.addEventListener('resize', () => requestAnimationFrame(() => { measureDocked(); render(); }));
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { measureDocked(); lastE = -1; render(); });
+        window.addEventListener('resize', () => requestAnimationFrame(() => { measureDocked(); lastE = -1; render(); }));
 
         /* Scroll-linked morph. On the Overview the hero is a short pinned
            scene (#hero-scene): scroll progress across it drives both the
@@ -578,16 +578,27 @@
         const wordEl = bar.querySelector('.brand-word');
         const slotEl = bar.querySelector('.brand-slot');
         const glassEl = bar.querySelector('.glass');
-        const tagEl = scene ? scene.querySelector('.bottom-projects') : null;
+        // fade the inner line: .bottom-projects has opacity:1 !important after the intro
+        const tagEl = scene ? (scene.querySelector('.bottom-projects .tagline') || scene.querySelector('.bottom-projects')) : null;
         const smooth = t => t * t * (3 - 2 * t);
         const lerpN = (a, b, t) => a + (b - a) * t;
         const clamp01 = v => Math.min(1, Math.max(0, v));
         let target = 0, cur = 0, morphRaf = 0, lastT = 0;
         let docked = false, onDark = false;
         const darkSections = Array.from(document.querySelectorAll('.pilot-dark-band, .dark'));
+        let darkSpans = [];
+        const measureDark = () => {
+            const y = window.scrollY;
+            darkSpans = darkSections.map(sec => { const r = sec.getBoundingClientRect(); return [r.top + y, r.bottom + y]; });
+        };
+        measureDark();
+        window.addEventListener('load', measureDark);
+        let lastE = -1, lastDockStar = null;
         window.__svkSceneP = () => cur;
 
         function render() {
+            if (cur === lastE) { checkDark(); return; }   // scene settled: only the dark probe can change
+            lastE = cur;
             const e = smooth(clamp01(cur / HDR_END));
             const gutter = Math.min(30, Math.max(18, window.innerWidth * 0.03));
             const expW = hdr.clientWidth - 2 * gutter;
@@ -609,11 +620,16 @@
 
             const nowDocked = e > 0.5;
             if (nowDocked !== docked) { docked = nowDocked; hdr.classList.toggle('docked', docked); }
-            const probe = 40;
-            const dark = darkSections.some(sec => { const r = sec.getBoundingClientRect(); return r.top <= probe && r.bottom >= probe; });
-            if (dark !== onDark) { onDark = dark; hdr.classList.toggle('on-dark', dark); }
-            document.documentElement.classList.toggle('on-dark-star', dark && docked);
+            checkDark();
             if (window.__svkDockFrame) window.__svkDockFrame();
+        }
+        function checkDark() {
+            if (!darkSpans.length) return;
+            const probe = window.scrollY + 40;
+            const dark = darkSpans.some(([t, b]) => t <= probe && b >= probe);
+            if (dark !== onDark) { onDark = dark; hdr.classList.toggle('on-dark', dark); }
+            const ds = dark && docked;
+            if (ds !== lastDockStar) { lastDockStar = ds; document.documentElement.classList.toggle('on-dark-star', ds); }
         }
 
         function step(now) {
@@ -633,7 +649,7 @@
             if (!morphRaf) morphRaf = requestAnimationFrame(step);
         }
         window.addEventListener('scroll', onScroll, { passive: true });
-        window.addEventListener('resize', () => { measureScene(); target = cur = readTarget(); render(); });
+        window.addEventListener('resize', () => { measureScene(); measureDark(); lastE = -1; target = cur = readTarget(); render(); });
         target = cur = readTarget();
         render();
 
@@ -643,18 +659,31 @@
             const glass = bar.querySelector('.glass');
             if (feImg && glass && 'ResizeObserver' in window) {
                 document.documentElement.classList.add('lg-refract');
-                let lastW = 0, lastH = 0, pending = false;
+                // Building a map is a per-pixel pass plus a PNG encode, so never
+                // do it per scroll frame: while the pill morphs the last map is
+                // stretched to fit (preserveAspectRatio="none"), and a fresh one
+                // is built once the size has been still for a moment. Maps are
+                // cached by size, so the two resting shapes are built only once.
+                const maps = new Map();
+                let lastW = 0, lastH = 0, timer = 0;
                 const update = () => {
-                    pending = false;
-                    const r = glass.getBoundingClientRect();
-                    const W = Math.round(r.width), H = Math.round(r.height);
-                    if (W < 8 || H < 8 || (Math.abs(W - lastW) < 4 && Math.abs(H - lastH) < 2)) return;
+                    timer = 0;
+                    const W = Math.round(glass.offsetWidth), H = Math.round(glass.offsetHeight);
+                    if (W < 8 || H < 8 || (W === lastW && H === lastH)) return;
                     lastW = W; lastH = H;
-                    feImg.setAttribute('href', buildGlassMap(W, H));
-                    feImg.setAttribute('width', W);
-                    feImg.setAttribute('height', H);
+                    const key = W + 'x' + H;
+                    let url = maps.get(key);
+                    if (!url) { url = buildGlassMap(W, H); if (maps.size > 6) maps.clear(); maps.set(key, url); }
+                    feImg.setAttribute('href', url);
                 };
-                new ResizeObserver(() => { if (!pending) { pending = true; requestAnimationFrame(update); } }).observe(glass);
+                let fw = 0, fh = 0;
+                const fit = () => {          // cheap: stretch the current map to the live size
+                    const W = Math.round(glass.offsetWidth), H = Math.round(glass.offsetHeight);
+                    if (W !== fw) { fw = W; feImg.setAttribute('width', W); }
+                    if (H !== fh) { fh = H; feImg.setAttribute('height', H); }
+                };
+                new ResizeObserver(() => { fit(); clearTimeout(timer); timer = setTimeout(update, 140); }).observe(glass);
+                fit();
                 update();
             }
         }
@@ -734,7 +763,6 @@
         window.__svkDockKick = () => kick(900);
 
         measure(); frame(); kick(1200);
-        window.addEventListener('scroll', () => kick(900), { passive: true });
         window.addEventListener('resize', () => { measure(); kick(900); });
         if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { measure(); kick(900); });
 

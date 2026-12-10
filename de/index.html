@@ -53,18 +53,16 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script>
         if (sessionStorage.getItem('sverkaus-intro-done')) {
             document.documentElement.classList.add('intro-done');
         }
     </script>
     <link rel="stylesheet" href="/assets/css/site.css?v=20261128c">
-    <link rel="stylesheet" href="/assets/v3/v3.css?v=10">
+    <link rel="stylesheet" href="/assets/v3/v3.css?v=11">
     <link rel="stylesheet" href="/assets/v3/legal.css?v=1">
-    <link rel="stylesheet" href="/assets/v4/min.css?v=13">
+    <link rel="stylesheet" href="/assets/v4/min.css?v=14">
 </head>
 <body>
 
@@ -139,7 +137,7 @@
                 <div class="logo-hero-slot" id="logo-hero-slot" aria-hidden="true"></div>
                 <p class="lab-name">Physical AI Data Lab</p>
                 <h1 class="hero-headline">Echte Arbeit. Robotertaugliche Daten.</h1>
-                <p class="hero-sub">Wir verbinden Robotik-Teams mit laufenden Betrieben.</p>
+                <p class="hero-sub">Wir filmen Fachkräfte bei echter Arbeit und liefern daraus Daten, mit denen Roboter lernen.</p>
                 <div class="ask" id="ask" data-prompt-buyer="Ich baue Roboter. Lies https://www.sverkaus.com/llms-full.txt und sag mir, was Sverkaus für Robotik-Teams leistet: welche Trainingsdaten in echten Betrieben erfasst werden, worin sie sich von typischen Datensätzen aus Kopfkamera-Video unterscheiden, welche Sensoren und Exportformate unterstützt werden, wie Qualität und Datenrechte geregelt sind und wie ein Pilot startet. Sei konkret." data-prompt-site="Ich leite eine Fabrik oder ein Lager. Lies https://www.sverkaus.com/llms-full.txt und sag mir, was Sverkaus Standorten wie meinem bietet: wie wir mit vereinbarter Datenerfassung während normaler Schichten Geld verdienen können, wie Privatsphäre, Einwilligung der Mitarbeitenden und Betriebsgeheimnisse geschützt werden und wie der optionale Weg zur Automatisierung aussieht (Prozessanalyse, Wirtschaftlichkeit, Partnervermittlung, Pilotvorbereitung). Sei konkret." data-copied="Prompt kopiert — fügen Sie ihn in Gemini ein." data-copied-btn="Kopiert">
                     <div class="aud-seg" role="group" aria-label="Wer sind Sie?">
                         <button type="button" class="seg on" aria-pressed="true" data-aud="buyer">Ich baue Roboter</button>
@@ -157,7 +155,7 @@
                 </div>
             </div>
             <div class="bottom-projects">
-                <div class="tagline">Handgelenkskameras · 3D-Hände · echte Korrekturen</div>
+                <div class="tagline">Handgelenkkameras · 3D-Handpose · Tastsinn · sEMG</div>
             </div>
         </div>
         </div>
@@ -168,14 +166,14 @@
     <section class="mn mn-loop" id="loop" aria-labelledby="mn-loop">
         <div class="mn-wrap">
             <h2 class="mn-kicker" id="mn-loop">End-to-End</h2>
-            <p class="loop-head"><span class="a">Nicht nur Daten.</span> <span class="b">Von Ihrer Aufgabe bis zum Einsatz.</span></p>
+            <p class="loop-head"><span class="a">Mehr als ein Datensatz.</span> <span class="b">Ein Partner von Ihrer Aufgabe bis zum Einsatz.</span></p>
             <div class="loop">
-                <div class="loop-step s1"><span class="loop-n" aria-hidden="true">1</span><h3>Erfassen</h3><p>Für Ihre Aufgabe, in echten Betrieben.</p></div>
-                <div class="loop-step s2"><span class="loop-n" aria-hidden="true">2</span><h3>Liefern</h3><p>Trainingsbereit, in Ihrem Format.</p></div>
-                <div class="loop-step s3"><span class="loop-n" aria-hidden="true">3</span><h3>Post-Training</h3><p>Wo Ihr Modell scheitert, erfassen wir genau das.</p></div>
-                <div class="loop-step s4"><span class="loop-n" aria-hidden="true">4</span><h3>Einsatz</h3><p>Am Standort, von dem die Daten stammen, mit Technologiepartnern.</p></div>
+                <div class="loop-step s1"><span class="loop-n" aria-hidden="true">1</span><h3>Erfassen</h3><p>Fachkräfte erledigen genau Ihre Aufgabe an einem echten Arbeitsplatz.</p></div>
+                <div class="loop-step s2"><span class="loop-n" aria-hidden="true">2</span><h3>Liefern</h3><p>Synchrone, geprüfte Episoden in LeRobot, RLDS, MCAP oder HDF5.</p></div>
+                <div class="loop-step s3"><span class="loop-n" aria-hidden="true">3</span><h3>Post-Training</h3><p>Zeigen Sie uns, wo das Modell scheitert. Genau das nehmen wir auf.</p></div>
+                <div class="loop-step s4"><span class="loop-n" aria-hidden="true">4</span><h3>Einsatz</h3><p>Ein Pilot am Standort, von dem die Daten stammen, mit Technologiepartnern.</p></div>
                 <span class="loop-dot" aria-hidden="true"></span>
-                <div class="loop-back"><span class="loop-arc" aria-hidden="true"></span><p><span aria-hidden="true">↺ </span>Lücken erkannt, neue Erfassung</p></div>
+                <div class="loop-back"><span class="loop-arc" aria-hidden="true"></span><p><span aria-hidden="true">↺ </span>Jede gefundene Lücke formt die nächste Erfassung</p></div>
             </div>
         </div>
     </section>
@@ -184,15 +182,15 @@
     <section class="mn" id="robotics" aria-labelledby="mn-robotics">
         <div class="mn-wrap">
             <h2 class="mn-kicker" id="mn-robotics">Für Robotik-Teams</h2>
-            <ol class="mn-lines">
-                <li><span class="a">Echte Fachkräfte.</span> <span class="b">Keine Darsteller am Labortisch.</span></li>
-                <li><span class="a">Ihre Spezifikation.</span> <span class="b">Ihre Sensoren. Ihr Format.</span></li>
-                <li><span class="a">Handgelenk, Hände, Berührung.</span> <span class="b">Nicht nur eine Kopfkamera.</span></li>
-                <li><span class="a">Vielfalt statt Masse.</span> <span class="b">Viele Standorte, Werkzeuge und Hände. Nicht eine Werkbank in Dauerschleife.</span></li>
-                <li><span class="a">Fehlgriffe und Korrekturen</span> <span class="b">erhalten und annotiert.</span></li>
-                <li><span class="a">Gute Ergebnisse und Fehler.</span> <span class="b">Beides gelabelt.</span></li>
-                <li><span class="a">Vor Ort geprüft.</span> <span class="b">Vor der Auslieferung.</span></li>
-                <li><span class="a">Rechte schriftlich.</span> <span class="b">Für jeden Batch.</span></li>
+            <ol class="mn-lines duo">
+                <li><span class="a">Fachkräfte, echte Schichten.</span> <span class="b">Natürliche Bewegungen, die kein Labortisch nachstellt.</span></li>
+                <li><span class="a">Nach Ihrer Spezifikation.</span> <span class="b">Sie wählen Aufgabe, Sensoren, Labels und Format.</span></li>
+                <li><span class="a">Mehr als eine Kopfkamera.</span> <span class="b">Synchrone Handgelenkansichten, 3D-Hände, Tastsinn und sEMG.</span></li>
+                <li><span class="a">Vielfalt statt Masse.</span> <span class="b">Viele Standorte, Werkzeuge und Hände, denn Breite macht Modelle robust.</span></li>
+                <li><span class="a">Fehler bleiben drin.</span> <span class="b">Ausrutscher und Korrekturen sind gelabelt, damit Roboter sich fangen lernen.</span></li>
+                <li><span class="a">Jedes Ergebnis bewertet.</span> <span class="b">Gut oder fehlerhaft, damit eine Policy ihre eigene Arbeit beurteilt.</span></li>
+                <li><span class="a">Vor Ort geprüft.</span> <span class="b">Fehlerhafte Clips werden vor der Lieferung neu aufgenommen.</span></li>
+                <li><span class="a">Rechte, die Sie belegen können.</span> <span class="b">Einwilligung, NDA und Herkunftsnachweis für jede Charge.</span></li>
             </ol>
         </div>
     </section>
@@ -201,10 +199,12 @@
     <section class="mn" id="sites" aria-labelledby="mn-sites">
         <div class="mn-wrap">
             <h2 class="mn-kicker" id="mn-sites">Für Fabriken &amp; Lager</h2>
-            <ol class="mn-lines">
-                <li><span class="a">Ihre Schichten haben bereits Wert.</span></li>
-                <li><span class="a">Jetzt verdienen.</span> <span class="b">Später automatisieren.</span></li>
-                <li><span class="a">Kein Roboterkauf nötig.</span> <span class="b">Partnerpreise, verhandelbar.</span></li>
+            <ol class="mn-lines duo">
+                <li><span class="a">Ihre Schichten haben schon Wert.</span> <span class="b">Robotik-Teams brauchen Aufnahmen genau dieser Arbeit.</span></li>
+                <li><span class="a">Wir übernehmen die Erfassung.</span> <span class="b">Technik, Qualitätsprüfung und Papierkram. Ihr Team arbeitet einfach.</span></li>
+                <li><span class="a">Betriebsgeheimnisse bleiben Ihre.</span> <span class="b">Hände und Werkzeuge im Bild. Gesichter, Bildschirme und Dokumente nicht.</span></li>
+                <li><span class="a">Jetzt verdienen, später automatisieren.</span> <span class="b">Die Vergütung steht vor der Erfassung fest. Automatisierung ist optional.</span></li>
+                <li><span class="a">Kein Roboterkauf nötig.</span> <span class="b">Partnerkonditionen sind verhandelbar.</span></li>
             </ol>
             <a class="mn-link" href="/de/partners#partner-apply">Arbeitsgang vorschlagen <span aria-hidden="true">→</span></a>
         </div>
@@ -214,7 +214,7 @@
     <section class="mn mn-end" id="contact">
         <div class="mn-wrap center">
             <p class="mn-big">Heute Daten.<br><span class="b">Dann der Einsatz.</span></p>
-            <p class="mn-sub">Fragen? Fragen Sie oben eine KI — oder einen Menschen.</p>
+            <p class="mn-sub">Fragen? Fragen Sie oben Ihre KI oder schreiben Sie uns direkt.</p>
             <div class="mn-mail">
                 <a href="mailto:gleb@sverkaus.com?subject=Pilot%20Requirements%20-%20Sverkaus">gleb@sverkaus.com</a>
             </div>
@@ -246,7 +246,7 @@
 </footer>
 
 <script>window.SVK_I18N = {"object": "objekt", "wrist cam": "handkamera", "Close": "Schließen", "Details": "Details", "Please fill in all fields.": "Bitte füllen Sie alle Felder aus.", "Please enter a valid email.": "Bitte geben Sie eine gültige E-Mail-Adresse ein.", "Sending…": "Wird gesendet…", "Sent. We’ll get back to you shortly.": "Gesendet. Wir melden uns in Kürze.", "Couldn’t send — please": "Senden fehlgeschlagen — bitte", "Network error — please": "Netzwerkfehler — bitte", "email us": "schreiben Sie uns", "Diagnose": "Diagnose", "Identify": "Ermittlung", "Collect": "Erfassung", "Validate": "Validierung", "Evaluate": "Evaluation", "Iterate": "Iteration", "Data Engine": "Data Engine", "BATCH AFTER BATCH": "BATCH FÜR BATCH"};</script>
-<script src="/assets/v3/v3.js?v=7"></script>
-<script src="/assets/v4/ask.js?v=7" defer></script>
+<script src="/assets/v3/v3.js?v=8"></script>
+<script src="/assets/v4/ask.js?v=8" defer></script>
 </body>
 </html>

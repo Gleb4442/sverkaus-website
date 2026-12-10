@@ -131,25 +131,10 @@
     <link rel="stylesheet" href="/assets/css/site.css?v=20261128c">
     <link rel="stylesheet" href="/assets/v3/v3.css?v=11">
     <link rel="stylesheet" href="/assets/v3/legal.css?v=1">
-    <link rel="stylesheet" href="/assets/v4/min.css?v=15">
+    <link rel="stylesheet" href="/assets/v4/min.css?v=16">
 </head>
 <body>
 
-<!-- Liquid-glass refraction filter (Chromium); map is generated to the pill's size -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <filter id="lg-refract" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
-        <feGaussianBlur in="SourceGraphic" stdDeviation="0.35" result="soft"/>
-        <feImage id="lg-map" x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="map"/>
-        <feDisplacementMap in="soft" in2="map" scale="100" xChannelSelector="R" yChannelSelector="G" result="dR"/>
-        <feColorMatrix in="dR" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="cR"/>
-        <feDisplacementMap in="soft" in2="map" scale="97" xChannelSelector="R" yChannelSelector="G" result="dG"/>
-        <feColorMatrix in="dG" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="cG"/>
-        <feDisplacementMap in="soft" in2="map" scale="94" xChannelSelector="R" yChannelSelector="G" result="dB"/>
-        <feColorMatrix in="dB" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="cB"/>
-        <feBlend in="cR" in2="cG" mode="screen" result="rg"/>
-        <feBlend in="rg" in2="cB" mode="screen"/>
-    </filter>
-</svg>
 
 <header class="hdr" id="hdr">
     <div class="bar" id="bar">
@@ -378,7 +363,7 @@
     </div>
     <div class="ft-mark" aria-hidden="true" translate="no">Sverkaus</div>
 </footer>
-<script src="/assets/v3/v3.js?v=9"></script>
+<script src="/assets/v3/v3.js?v=10"></script>
 <script src="/assets/v4/ask.js?v=8" defer></script>
 <script src="/assets/v3/sites.js?v=1" defer></script>
 </body>

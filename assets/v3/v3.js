@@ -471,6 +471,92 @@
     }
 
     /* ------------------------------------------------------------------
+       Glass lens for the header pill (Chromium: SVG backdrop filter).
+       The centre stays clear; inside a rim band along the edge the backdrop
+       is magnified toward the edge and softly blurred, like the rounded
+       edge of real glass. The sample depth is monotonic in the distance
+       from the edge, so nothing is ever mirrored, and there is no colour
+       split. R/G hold the offset, B holds the rim mask.
+    ------------------------------------------------------------------ */
+    const LENS_SCALE = 20;   // feDisplacementMap scale; |offset| <= LENS_SCALE / 2
+    function buildLensMap(W, H) {
+        const c = document.createElement('canvas');
+        c.width = W; c.height = H;
+        const ctx = c.getContext('2d');
+        const img = ctx.createImageData(W, H);
+        const d = img.data;
+        const r = H / 2;
+        const rim = Math.min(18, r * 0.62);           // width of the bending band
+        const A = Math.min(LENS_SCALE / 2 - 0.5, rim * 0.44); // offset at the very edge (< rim / 2: monotonic)
+        for (let y = 0; y < H; y++) {
+            for (let x = 0; x < W; x++) {
+                const px = x + 0.5, py = y + 0.5;
+                const cx = Math.min(Math.max(px, r), W - r);
+                const dx = px - cx, dy = py - r;
+                const dist = Math.hypot(dx, dy);
+                const k = Math.max(0, r - dist);         // distance inside the edge
+                let vx = 0, vy = 0, m = 0;
+                if (k < rim && dist > 0.001) {
+                    const u = 1 - k / rim;               // 1 at the edge, 0 on the inner line
+                    const off = A * u * u;               // smooth start, strongest at the edge
+                    vx = -dx / dist * off;               // sample further inside: magnified edge
+                    vy = -dy / dist * off;
+                    m = u * u * (3 - 2 * u);             // rim mask, soft toward the centre
+                }
+                const i = (y * W + x) * 4;
+                d[i] = Math.round((0.5 + vx / LENS_SCALE) * 255);
+                d[i + 1] = Math.round((0.5 + vy / LENS_SCALE) * 255);
+                d[i + 2] = Math.round(m * 255);
+                d[i + 3] = 255;
+            }
+        }
+        ctx.putImageData(img, 0, 0);
+        return c.toDataURL('image/png');
+    }
+
+    function initLens(glass) {
+        const ua = navigator.userAgent;
+        const chromium = /Chrome\/|Chromium\/|Edg\//.test(ua) && !/CriOS|FxiOS|EdgiOS/.test(ua);
+        if (!glass || !chromium || !window.CSS || !CSS.supports('backdrop-filter', 'url(#a)') || !('ResizeObserver' in window)) return;
+        const NS = SVGNS, svg = document.createElementNS(NS, 'svg');
+        svg.setAttribute('width', '0'); svg.setAttribute('height', '0'); svg.setAttribute('aria-hidden', 'true');
+        svg.style.position = 'absolute';
+        svg.innerHTML =
+            '<filter id="lg-lens" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">' +
+            '<feImage x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="map"/>' +
+            '<feGaussianBlur in="SourceGraphic" stdDeviation="1.4" result="soft"/>' +
+            '<feDisplacementMap in="soft" in2="map" scale="' + LENS_SCALE + '" xChannelSelector="R" yChannelSelector="G" result="bent"/>' +
+            '<feColorMatrix in="map" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 1 0 0" result="rim"/>' +
+            '<feComposite in="bent" in2="rim" operator="in" result="edge"/>' +
+            '<feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="edge"/></feMerge>' +
+            '</filter>';
+        document.body.appendChild(svg);
+        const feImg = svg.querySelector('feImage');
+        // a map is a per-pixel pass plus a PNG encode: while the pill morphs the
+        // last one is stretched to fit, a fresh one is built once it settles
+        const maps = new Map();
+        let lastW = 0, lastH = 0, fw = 0, fh = 0, timer = 0;
+        const build = () => {
+            timer = 0;
+            const W = Math.round(glass.offsetWidth), H = Math.round(glass.offsetHeight);
+            if (W < 8 || H < 8 || (W === lastW && H === lastH)) return;
+            lastW = W; lastH = H;
+            const key = W + 'x' + H;
+            let url = maps.get(key);
+            if (!url) { url = buildLensMap(W, H); if (maps.size > 6) maps.clear(); maps.set(key, url); }
+            feImg.setAttribute('href', url);
+        };
+        const fit = () => {
+            const W = Math.round(glass.offsetWidth), H = Math.round(glass.offsetHeight);
+            if (W !== fw) { fw = W; feImg.setAttribute('width', W); }
+            if (H !== fh) { fh = H; feImg.setAttribute('height', H); }
+        };
+        new ResizeObserver(() => { fit(); clearTimeout(timer); timer = setTimeout(build, 140); }).observe(glass);
+        fit(); build();
+        document.documentElement.classList.add('lg-lens');
+    }
+
+    /* ------------------------------------------------------------------
        UI: header, menu, reveal, gate bar, form
     ------------------------------------------------------------------ */
     function initHeader() {
@@ -593,6 +679,8 @@
         window.addEventListener('resize', () => { measureScene(); measureDark(); lastE = -1; target = cur = readTarget(); render(); });
         target = cur = readTarget();
         render();
+
+        if (!reduceMotion) initLens(glassEl);
 
         if (btn) {
             btn.addEventListener('click', () => {

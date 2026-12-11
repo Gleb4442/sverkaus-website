@@ -524,9 +524,8 @@
         svg.innerHTML =
             '<filter id="lg-lens" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">' +
             '<feImage x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="map"/>' +
-            '<feGaussianBlur in="SourceGraphic" stdDeviation="4.5" edgeMode="duplicate" result="frost"/>' +
-            '<feGaussianBlur in="SourceGraphic" stdDeviation="1.1" edgeMode="duplicate" result="soft"/>' +
-            '<feDisplacementMap in="soft" in2="map" scale="' + LENS_SCALE + '" xChannelSelector="R" yChannelSelector="G" result="bent"/>' +
+            '<feGaussianBlur in="SourceGraphic" stdDeviation="9" edgeMode="duplicate" result="frost"/>' +
+            '<feDisplacementMap in="frost" in2="map" scale="' + LENS_SCALE + '" xChannelSelector="R" yChannelSelector="G" result="bent"/>' +
             '<feColorMatrix in="map" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 1 0 0" result="rim"/>' +
             '<feComposite in="bent" in2="rim" operator="in" result="edge"/>' +
             '<feMerge><feMergeNode in="frost"/><feMergeNode in="edge"/></feMerge>' +

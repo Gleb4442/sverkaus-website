@@ -18,11 +18,12 @@ from extract import extract  # noqa: E402
 
 BASE = 'https://www.sverkaus.com'
 PAGES = ['index', 'methodology', 'compare', 'domains', 'formats', 'privacy', 'partners']
-LANGS = ['de', 'pl', 'uk', 'zh', 'ko']
-LABEL = {'en': 'EN', 'de': 'DE', 'pl': 'PL', 'uk': 'UA', 'zh': '中文', 'ko': '한국어'}
-OG_LOCALE = {'en': 'en_US', 'de': 'de_DE', 'pl': 'pl_PL', 'uk': 'uk_UA', 'zh': 'zh_CN', 'ko': 'ko_KR'}
+LANGS = ['de', 'pl', 'uk', 'ru', 'zh', 'ko']
+LABEL = {'en': 'EN', 'de': 'DE', 'pl': 'PL', 'uk': 'UA', 'ru': 'RU', 'zh': '中文', 'ko': '한국어'}
+OG_LOCALE = {'en': 'en_US', 'de': 'de_DE', 'pl': 'pl_PL', 'uk': 'uk_UA', 'ru': 'ru_RU', 'zh': 'zh_CN', 'ko': 'ko_KR'}
 FONTS = {
     'uk': 'https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap',
+    'ru': 'https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap',
     'zh': 'https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap',
     'ko': 'https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap',
 }
@@ -51,9 +52,9 @@ def set_hreflang(head, page):
                         hreflang_block(page) + '    <link rel="alternate" type="text/plain" href="/llms.txt"', 1)
 
 
-CODE = {'en': 'EN', 'de': 'DE', 'pl': 'PL', 'uk': 'UA', 'zh': '中文', 'ko': '한국어'}
-NATIVE = {'en': 'English', 'de': 'Deutsch', 'pl': 'Polski', 'uk': 'Українська', 'zh': '中文', 'ko': '한국어'}
-LANG_WORD = {'en': 'Language', 'de': 'Sprache', 'pl': 'Język', 'uk': 'Мова', 'zh': '语言', 'ko': '언어'}
+CODE = {'en': 'EN', 'de': 'DE', 'pl': 'PL', 'uk': 'UA', 'ru': 'RU', 'zh': '中文', 'ko': '한국어'}
+NATIVE = {'en': 'English', 'de': 'Deutsch', 'pl': 'Polski', 'uk': 'Українська', 'ru': 'Русский', 'zh': '中文', 'ko': '한국어'}
+LANG_WORD = {'en': 'Language', 'de': 'Sprache', 'pl': 'Język', 'uk': 'Мова', 'ru': 'Язык', 'zh': '语言', 'ko': '언어'}
 
 
 def lang_row(lang, page):

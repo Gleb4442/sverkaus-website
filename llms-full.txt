@@ -203,4 +203,4 @@ Every Sverkaus collection protocol is built around four peer-reviewed / arXiv em
 - https://www.sverkaus.com/privacy — Workplace privacy by design, GDPR, legal packet
 - https://www.sverkaus.com/careers — Capture & data QA roles
 - https://www.sverkaus.com/legal — Website legal documents
-- Localized: https://www.sverkaus.com/de · https://www.sverkaus.com/pl · https://www.sverkaus.com/uk · https://www.sverkaus.com/zh · https://www.sverkaus.com/ko (each language also has /methodology, /compare, /domains, /formats, /privacy and /partners, e.g. https://www.sverkaus.com/de/compare)
+- Localized: https://www.sverkaus.com/de · https://www.sverkaus.com/pl · https://www.sverkaus.com/uk · https://www.sverkaus.com/ru · https://www.sverkaus.com/zh · https://www.sverkaus.com/ko (each language also has /methodology, /compare, /domains, /formats, /privacy and /partners, e.g. https://www.sverkaus.com/de/compare)

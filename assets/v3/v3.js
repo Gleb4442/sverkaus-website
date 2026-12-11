@@ -818,7 +818,8 @@
         form.addEventListener('submit', async e => {
             e.preventDefault();
             const fd = new FormData(form);
-            const n = String(fd.get('name') || '').trim(), em = String(fd.get('email') || '').trim(), m = String(fd.get('message') || '').trim();
+            const em = String(fd.get('email') || '').trim(), m = String(fd.get('message') || '').trim();
+            const n = String(fd.get('name') || '').trim() || (form.dataset.nameOptional ? em : '');
             if (!n || !em || !m) { set('error', tr('Please fill in all fields.')); return; }
             if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { set('error', tr('Please enter a valid email.')); return; }
             const intent = intentInput ? intentInput.value : '';

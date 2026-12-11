@@ -48,7 +48,7 @@ The complete, current description (short answers by audience, research, privacy,
 - [Legal hub](https://www.sverkaus.com/legal): Index of the website's legal documents.
 - [Privacy Policy](https://www.sverkaus.com/legal/privacy-policy): How personal data from the website, inquiry forms, job applications and email is handled (GDPR Art. 13/14). Workplace and participant recording is governed separately (see /privacy).
 - [Terms of Use](https://www.sverkaus.com/legal/terms): Website terms; the site is informational and forms no contract.
-- [Cookie & Storage Notice](https://www.sverkaus.com/legal/cookies): No cookies, no analytics; two first-party browser-storage entries.
+- [Cookie & Storage Notice](https://www.sverkaus.com/legal/cookies): No analytics or tracking; one first-party language cookie and two browser-storage entries.
 
 ## Contact
 

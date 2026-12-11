@@ -422,3 +422,9 @@ html.js-mn .mn-lines li.lit { opacity: 1; }
     html.js-mn .mn-lines li, .loop.js-loop .loop-step, .loop.js-loop .loop-back { opacity: 1 !important; filter: none !important; transform: none !important; }
     .lab-name, .hero-headline, .hero-sub, .hero-cta-pills, .ask, .bottom-projects { opacity: 1 !important; animation: none !important; }
 }
+
+/* Home: question form in the closing section (the header "Scope a Pilot" button lands here) */
+.mn-end .mn-ask-form { max-width: 640px; margin: 36px auto 0; text-align: left; }
+.mn-end .mn-or { margin-top: 28px; font-size: 16px; }
+.mn-end .mn-or a { font-weight: 700; color: var(--text-color); }
+.mn-end .mn-ask-form + .mn-or + .mn-link { margin-top: 18px; }

@@ -252,7 +252,6 @@
   "en": "<a href=\"mailto:gleb@sverkaus.com?subject=Pilot%20Requirements%20-%20Sverkaus\">gleb@sverkaus.com</a>",
   "kind": "html",
   "where": [
-   "index:body",
    "methodology:body",
    "compare:body",
    "domains:body",
@@ -1092,6 +1091,7 @@
   "en": "Your name &amp; company",
   "kind": "attr",
   "where": [
+   "index:body",
    "partners:body"
   ]
  },
@@ -1108,6 +1108,7 @@
   "en": "you@company.com",
   "kind": "attr",
   "where": [
+   "index:body",
    "methodology:body",
    "partners:body"
   ]
@@ -1133,6 +1134,7 @@
   "en": "Send",
   "kind": "html",
   "where": [
+   "index:body",
    "methodology:body",
    "partners:body"
   ]
@@ -1142,6 +1144,7 @@
   "en": "We use your details only to respond to your inquiry. See our <a href=\"/legal/privacy-policy\">Privacy Policy</a>.",
   "kind": "html",
   "where": [
+   "index:body",
    "methodology:body",
    "partners:body"
   ]
@@ -2680,7 +2683,6 @@
   "en": "Questions? Ask your AI above, or write to us directly.",
   "kind": "html",
   "where": [
-   "index:body",
    "methodology:body",
    "compare:body",
    "domains:body",
@@ -2934,6 +2936,158 @@
   "kind": "html",
   "where": [
    "partners:body"
+  ]
+ },
+ {
+  "id": "s381",
+  "en": "Questions",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s382",
+  "en": "What does Sverkaus do?",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s383",
+  "en": "Sverkaus records skilled professionals doing their normal jobs in live workplaces with multi-sensor rigs and delivers robot-training datasets captured to each robotics team's spec. It connects robotics companies that need real-world manipulation data with sites whose everyday operations hold that data. <a href=\"/llms-full.txt\">Full description</a>.",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s384",
+  "en": "What do robotics teams get from Sverkaus?",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s385",
+  "en": "Access to real professional operations instead of staged benches; capture to their spec (task, views, sensors, rate, format; Sverkaus rig, UMI-style grippers matched to the robot, or the client's own rig); natural slips, re-grasps and recoveries kept and labeled; head, chest and wrist cameras, 3D hands, tactile gloves, sEMG and optional thermal; quality control on site; and documented data rights (site agreement, NDA, voluntary consent, DPA, licensing, provenance manifest). Formats: LeRobot, RLDS, MCAP / Rerun, HDF5 / Zarr.",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s386",
+  "en": "How is this different from head-camera (egocentric) video datasets?",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s387",
+  "en": "A head camera alone misses the grasp. Sverkaus adds wrist and chest views, 3D hand keypoints, touch and muscle-effort signals, records real professionals in varied live workplaces rather than one repeated bench task, keeps and labels errors and recoveries, and checks quality before delivery. Research shows variety matters: cutting 25% of task variety hurt as much as cutting 49% of data (RT-1, <a href=\"https://arxiv.org/abs/2212.06817\" target=\"_blank\" rel=\"noopener\">arXiv:2212.06817</a>).",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s388",
+  "en": "What do factories and warehouses get?",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s389",
+  "en": "They earn from agreed data capture during normal shifts, and can optionally explore automation: a process review of manual operations, an economics estimate, matching with robotics or technology partners and pilot preparation. Partner pricing on deployment is open to negotiation. No robot purchase is needed to start.",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s390",
+  "en": "How are privacy and trade secrets protected at a site?",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s391",
+  "en": "A site agreement, NDA and voluntary participant consent are signed first. Capture is offline with no audio by default, framed on hands, tools and the bench; bystanders' faces, screens, documents and security systems are excluded or redacted; a site lead can stop recording at any time. EU sites follow GDPR.",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s392",
+  "en": "Where does Sverkaus operate and how do I start?",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s393",
+  "en": "Base in Ukraine; Germany and Poland per project; other countries on request. Robotics teams: send the task, robot morphology, sensors and data format with the form below or a <a href=\"/methodology#brief\">pilot brief</a>. Sites: <a href=\"/partners#partner-apply\">propose an operation</a> or ask with the form below.",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s394",
+  "en": "Ask a question here. It goes straight to Gleb Gosha, founder, who replies by email.",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s395",
+  "en": "Your email",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s396",
+  "en": "Name and company (optional)",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s397",
+  "en": "Your question",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s398",
+  "en": "What would you like to know?",
+  "kind": "attr",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s399",
+  "en": "Prefer email? <a href=\"mailto:gleb@sverkaus.com?subject=Pilot%20Requirements%20-%20Sverkaus\">gleb@sverkaus.com</a>",
+  "kind": "html",
+  "where": [
+   "index:body"
   ]
  }
 ]

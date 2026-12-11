@@ -7,7 +7,7 @@ src = json.load(open(os.path.join(D, 'strings.en.json')))
 tr = json.load(open(os.path.join(D, f'{lang}.json')))
 errs, warns = [], []
 tag = re.compile(r'<[^>]+>')
-SCRIPT = {'uk': r'[Ѐ-ӿ]', 'zh': r'[一-鿿]', 'ko': r'[가-힯]'}
+SCRIPT = {'uk': r'[Ѐ-ӿ]', 'ru': r'[Ѐ-ӿ]', 'zh': r'[一-鿿]', 'ko': r'[가-힯]'}
 for it in src:
     i, en = it['id'], it['en']
     if i not in tr: errs.append(f'{i}: missing'); continue

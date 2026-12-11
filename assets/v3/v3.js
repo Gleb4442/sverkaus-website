@@ -953,6 +953,13 @@
 
     window.__svkHand = { project, POSES, createHandRenderer, el };
 
+    // Remember an explicit language choice so the Accept-Language redirect (vercel.json) never overrides it.
+    document.addEventListener('click', (e) => {
+        const a = e.target.closest && e.target.closest('a[hreflang]');
+        if (!a || !a.closest('.lang-row')) return;
+        document.cookie = 'svk_lang=' + a.getAttribute('hreflang') + '; path=/; max-age=31536000; SameSite=Lax';
+    }, true);
+
     function boot() {
         initHeader();
         initMascot();

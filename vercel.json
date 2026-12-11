@@ -44,14 +44,256 @@
     }
   ],
   "redirects": [
-    { "source": "/terms", "destination": "/any/terms", "permanent": true },
-    { "source": "/refund", "destination": "/any/refund", "permanent": true },
-    { "source": "/v3", "destination": "/", "permanent": false },
-    { "source": "/v3-specs", "destination": "/methodology", "permanent": false },
-    { "source": "/v3-partners", "destination": "/partners", "permanent": false }
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept-language",
+          "value": "^\\s*de(?:[-_][^,;]*)?(?:[,;].*)?$"
+        }
+      ],
+      "missing": [
+        {
+          "type": "cookie",
+          "key": "svk_lang"
+        }
+      ],
+      "destination": "/de",
+      "permanent": false
+    },
+    {
+      "source": "/:page(methodology|compare|domains|formats|privacy|partners)",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept-language",
+          "value": "^\\s*de(?:[-_][^,;]*)?(?:[,;].*)?$"
+        }
+      ],
+      "missing": [
+        {
+          "type": "cookie",
+          "key": "svk_lang"
+        }
+      ],
+      "destination": "/de/:page",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept-language",
+          "value": "^\\s*pl(?:[-_][^,;]*)?(?:[,;].*)?$"
+        }
+      ],
+      "missing": [
+        {
+          "type": "cookie",
+          "key": "svk_lang"
+        }
+      ],
+      "destination": "/pl",
+      "permanent": false
+    },
+    {
+      "source": "/:page(methodology|compare|domains|formats|privacy|partners)",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept-language",
+          "value": "^\\s*pl(?:[-_][^,;]*)?(?:[,;].*)?$"
+        }
+      ],
+      "missing": [
+        {
+          "type": "cookie",
+          "key": "svk_lang"
+        }
+      ],
+      "destination": "/pl/:page",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept-language",
+          "value": "^\\s*uk(?:[-_][^,;]*)?(?:[,;].*)?$"
+        }
+      ],
+      "missing": [
+        {
+          "type": "cookie",
+          "key": "svk_lang"
+        }
+      ],
+      "destination": "/uk",
+      "permanent": false
+    },
+    {
+      "source": "/:page(methodology|compare|domains|formats|privacy|partners)",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept-language",
+          "value": "^\\s*uk(?:[-_][^,;]*)?(?:[,;].*)?$"
+        }
+      ],
+      "missing": [
+        {
+          "type": "cookie",
+          "key": "svk_lang"
+        }
+      ],
+      "destination": "/uk/:page",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept-language",
+          "value": "^\\s*ru(?:[-_][^,;]*)?(?:[,;].*)?$"
+        }
+      ],
+      "missing": [
+        {
+          "type": "cookie",
+          "key": "svk_lang"
+        }
+      ],
+      "destination": "/ru",
+      "permanent": false
+    },
+    {
+      "source": "/:page(methodology|compare|domains|formats|privacy|partners)",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept-language",
+          "value": "^\\s*ru(?:[-_][^,;]*)?(?:[,;].*)?$"
+        }
+      ],
+      "missing": [
+        {
+          "type": "cookie",
+          "key": "svk_lang"
+        }
+      ],
+      "destination": "/ru/:page",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept-language",
+          "value": "^\\s*zh(?:[-_][^,;]*)?(?:[,;].*)?$"
+        }
+      ],
+      "missing": [
+        {
+          "type": "cookie",
+          "key": "svk_lang"
+        }
+      ],
+      "destination": "/zh",
+      "permanent": false
+    },
+    {
+      "source": "/:page(methodology|compare|domains|formats|privacy|partners)",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept-language",
+          "value": "^\\s*zh(?:[-_][^,;]*)?(?:[,;].*)?$"
+        }
+      ],
+      "missing": [
+        {
+          "type": "cookie",
+          "key": "svk_lang"
+        }
+      ],
+      "destination": "/zh/:page",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept-language",
+          "value": "^\\s*ko(?:[-_][^,;]*)?(?:[,;].*)?$"
+        }
+      ],
+      "missing": [
+        {
+          "type": "cookie",
+          "key": "svk_lang"
+        }
+      ],
+      "destination": "/ko",
+      "permanent": false
+    },
+    {
+      "source": "/:page(methodology|compare|domains|formats|privacy|partners)",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept-language",
+          "value": "^\\s*ko(?:[-_][^,;]*)?(?:[,;].*)?$"
+        }
+      ],
+      "missing": [
+        {
+          "type": "cookie",
+          "key": "svk_lang"
+        }
+      ],
+      "destination": "/ko/:page",
+      "permanent": false
+    },
+    {
+      "source": "/terms",
+      "destination": "/any/terms",
+      "permanent": true
+    },
+    {
+      "source": "/refund",
+      "destination": "/any/refund",
+      "permanent": true
+    },
+    {
+      "source": "/v3",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/v3-specs",
+      "destination": "/methodology",
+      "permanent": false
+    },
+    {
+      "source": "/v3-partners",
+      "destination": "/partners",
+      "permanent": false
+    }
   ],
   "rewrites": [
-    { "source": "/any/privacy", "destination": "/any/privacy.html" },
-    { "source": "/any/help", "destination": "/any/help.html" }
+    {
+      "source": "/any/privacy",
+      "destination": "/any/privacy.html"
+    },
+    {
+      "source": "/any/help",
+      "destination": "/any/help.html"
+    }
   ]
 }

@@ -240,23 +240,35 @@ html.js-mn .mn-lines li.lit { opacity: 1; }
 }
 .mnav .lang-row a { font-size: 14px; font-weight: 800; letter-spacing: .02em; padding: 8px 11px; }
 
-/* ---------- header glass where SVG refraction is unavailable (Safari, Firefox) ----------
-   Clear pane, light blur, bright rims top and bottom so the edges catch light like glass. */
-html:not(.lg-refract) .hdr .glass {
-    background: linear-gradient(180deg, rgba(255,255,255,0.30) 0%, rgba(255,255,255,0.10) 55%, rgba(255,255,255,0.20) 100%);
-    -webkit-backdrop-filter: blur(3px) saturate(185%) brightness(1.04);
-    backdrop-filter: blur(3px) saturate(185%) brightness(1.04);
+/* ---------- header glass: clear, borderless, a lens along the edge ----------
+   The centre is see-through (no blur, almost no tint). Along the rim the page
+   behind is bent and softly blurred, like the rounded edge of real glass:
+   Chromium does it with the SVG lens (html.lg-lens, built in v3.js); other
+   browsers get a soft blurred rim. Thin light glints, a faint blue glow. */
+.hdr .glass {
+    background: linear-gradient(180deg, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0.05) 100%);
+    -webkit-backdrop-filter: none; backdrop-filter: none;
     box-shadow:
-        inset 0 1.5px 0 rgba(255,255,255,0.95),
+        inset 0 1px 0 rgba(255,255,255,0.9),
         inset 0 -1px 0 rgba(255,255,255,0.75),
-        inset 0 10px 14px -10px rgba(255,255,255,0.85),
-        inset 0 -10px 14px -10px rgba(147,197,253,0.45),
-        inset 8px 0 14px -12px rgba(244,114,182,0.18),
-        inset -8px 0 14px -12px rgba(96,165,250,0.22),
-        0 10px 30px -14px rgba(15,23,42,0.20);
+        0 1px 2px rgba(15,23,42,0.05),
+        0 10px 26px -14px rgba(59,130,246,0.30);
 }
-html:not(.lg-refract) .hdr .glass::before { background: rgba(246,248,251,0.14); }
-html:not(.lg-refract) .hdr.docked .nav a { text-shadow: 0 0 2px #f6f8fb, 0 0 6px rgba(246,248,251,0.9); }
+.hdr .glass::before {
+    display: block; content: ""; position: absolute; inset: 0; border-radius: inherit; background: none; filter: none; pointer-events: none;
+    -webkit-backdrop-filter: blur(4px) saturate(150%); backdrop-filter: blur(4px) saturate(150%);
+    -webkit-mask-image: linear-gradient(180deg, #000 0, transparent 13px, transparent calc(100% - 13px), #000 100%), linear-gradient(90deg, #000 0, transparent 24px, transparent calc(100% - 24px), #000 100%);
+    mask-image: linear-gradient(180deg, #000 0, transparent 13px, transparent calc(100% - 13px), #000 100%), linear-gradient(90deg, #000 0, transparent 24px, transparent calc(100% - 24px), #000 100%);
+}
+.lg-lens .hdr .glass { -webkit-backdrop-filter: url(#lg-lens) saturate(135%); backdrop-filter: url(#lg-lens) saturate(135%); }
+.lg-lens .hdr .glass::before { display: none; }
+/* clear glass: labels carry a soft halo so they stay readable over text */
+.hdr.docked .nav a { text-shadow: 0 0 2px #f6f8fb, 0 0 5px rgba(246,248,251,0.95), 0 0 12px rgba(246,248,251,0.85); }
+.hdr.docked.on-dark .nav a { text-shadow: 0 0 2px #0b1120, 0 0 5px rgba(11,17,32,0.9), 0 0 12px rgba(11,17,32,0.7); }
+.hdr.docked.on-dark .glass {
+    background: linear-gradient(180deg, rgba(30,36,50,0.30) 0%, rgba(20,24,33,0.18) 100%);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.16), inset 0 -1px 0 rgba(255,255,255,0.08), 0 10px 28px -14px rgba(0,0,0,0.5);
+}
 
 /* ---------- audience toggle: no frame, thumb matches the header button ---------- */
 .aud-seg { background: rgba(100,116,139,0.07); box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }

@@ -478,7 +478,7 @@
        from the edge, so nothing is ever mirrored, and there is no colour
        split. R/G hold the offset, B holds the rim mask.
     ------------------------------------------------------------------ */
-    const LENS_SCALE = 20;   // feDisplacementMap scale; |offset| <= LENS_SCALE / 2
+    const LENS_SCALE = 30;   // feDisplacementMap scale; |offset| <= LENS_SCALE / 2
     function buildLensMap(W, H) {
         const c = document.createElement('canvas');
         c.width = W; c.height = H;
@@ -486,8 +486,8 @@
         const img = ctx.createImageData(W, H);
         const d = img.data;
         const r = H / 2;
-        const rim = Math.min(18, r * 0.62);           // width of the bending band
-        const A = Math.min(LENS_SCALE / 2 - 0.5, rim * 0.44); // offset at the very edge (< rim / 2: monotonic)
+        const rim = Math.min(26, r * 0.86);           // width of the bending band
+        const A = Math.min(LENS_SCALE / 2 - 0.5, rim * 0.47); // offset at the very edge (< rim / 2: monotonic)
         for (let y = 0; y < H; y++) {
             for (let x = 0; x < W; x++) {
                 const px = x + 0.5, py = y + 0.5;
@@ -501,7 +501,7 @@
                     const off = A * u * u;               // smooth start, strongest at the edge
                     vx = -dx / dist * off;               // sample further inside: magnified edge
                     vy = -dy / dist * off;
-                    m = u * u * (3 - 2 * u);             // rim mask, soft toward the centre
+                    m = Math.min(1, u * 1.6);             // rim mask: full on the outer band, fading inward
                 }
                 const i = (y * W + x) * 4;
                 d[i] = Math.round((0.5 + vx / LENS_SCALE) * 255);
@@ -524,11 +524,12 @@
         svg.innerHTML =
             '<filter id="lg-lens" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">' +
             '<feImage x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="map"/>' +
-            '<feGaussianBlur in="SourceGraphic" stdDeviation="1.4" result="soft"/>' +
+            '<feGaussianBlur in="SourceGraphic" stdDeviation="4.5" edgeMode="duplicate" result="frost"/>' +
+            '<feGaussianBlur in="SourceGraphic" stdDeviation="1.1" edgeMode="duplicate" result="soft"/>' +
             '<feDisplacementMap in="soft" in2="map" scale="' + LENS_SCALE + '" xChannelSelector="R" yChannelSelector="G" result="bent"/>' +
             '<feColorMatrix in="map" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 1 0 0" result="rim"/>' +
             '<feComposite in="bent" in2="rim" operator="in" result="edge"/>' +
-            '<feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="edge"/></feMerge>' +
+            '<feMerge><feMergeNode in="frost"/><feMergeNode in="edge"/></feMerge>' +
             '</filter>';
         document.body.appendChild(svg);
         const feImg = svg.querySelector('feImage');

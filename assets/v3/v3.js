@@ -611,7 +611,7 @@
         const lerpN = (a, b, t) => a + (b - a) * t;
         const clamp01 = v => Math.min(1, Math.max(0, v));
         let target = 0, cur = 0, morphRaf = 0, lastT = 0;
-        let docked = false, onDark = false;
+        let docked = false, landed = false, onDark = false;
         const darkSections = Array.from(document.querySelectorAll('.pilot-dark-band, .dark'));
         let darkSpans = [];
         const measureDark = () => {
@@ -647,6 +647,8 @@
 
             const nowDocked = e > 0.5;
             if (nowDocked !== docked) { docked = nowDocked; hdr.classList.toggle('docked', docked); }
+            const nowLanded = e > 0.985;
+            if (nowLanded !== landed) { landed = nowLanded; hdr.classList.toggle('landed', landed); }
             checkDark();
             if (window.__svkDockFrame) window.__svkDockFrame();
         }

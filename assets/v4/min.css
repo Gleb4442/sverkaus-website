@@ -233,8 +233,52 @@ html.js-mn .mn-lines li.lit { opacity: 1; }
 .lang-row a[aria-current] { color: var(--text-color); background: rgba(37,99,235,0.08); }
 /* Solid panel: iOS Safari drops backdrop-filter while the panel animates, which let page text show through */
 .mnav { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; }
-.hdr.open .mnav { animation-name: mnavSlide; }
-@keyframes mnavSlide { from { transform: translateY(-8px) scale(.98); } to { transform: none; } }
+
+/* ---------- mobile menu: open / close motion ---------- */
+@media (max-width: 900px) {
+    /* panel grows out of the menu button and folds back into it on close */
+    .mnav, .hdr.open .mnav {
+        display: flex; animation: none;
+        transform-origin: calc(100% - 26px) -14px;
+    }
+    .mnav {
+        visibility: hidden; opacity: 0; pointer-events: none;
+        transform: translateY(-6px) scale(.94);
+        transition: opacity .24s ease .04s, transform .3s cubic-bezier(.4,0,.6,1), visibility 0s linear .3s;
+    }
+    .hdr.open .mnav {
+        visibility: visible; opacity: 1; pointer-events: auto; transform: none;
+        transition: opacity .22s ease, transform .5s cubic-bezier(.16,1,.3,1), visibility 0s;
+    }
+    /* contents follow the panel with a short stagger */
+    .mnav-links a, .mnav .lang-row { opacity: 0; transform: translateY(-4px); transition: opacity .12s ease, transform .12s ease; }
+    .hdr.open .mnav-links a, .hdr.open .mnav .lang-row { opacity: 1; transform: none; transition: opacity .32s ease, transform .45s cubic-bezier(.16,1,.3,1); }
+    .hdr.open .mnav-links a:nth-child(1) { transition-delay: .05s; }
+    .hdr.open .mnav-links a:nth-child(2) { transition-delay: .09s; }
+    .hdr.open .mnav-links a:nth-child(3) { transition-delay: .13s; }
+    .hdr.open .mnav-links a:nth-child(4) { transition-delay: .17s; }
+    .hdr.open .mnav .lang-row { transition-delay: .21s; }
+}
+
+/* burger -> cross: bars meet in the middle, then rotate (reverse on close) */
+.hdr .menu-btn span { transition: background-color .12s linear .12s; }
+.hdr.open .menu-btn span { background-color: transparent; transition-delay: 0s; }
+.hdr .menu-btn span::before, .hdr .menu-btn span::after {
+    transform: none;
+    transition: top .16s cubic-bezier(.4,0,.2,1) .14s, transform .16s cubic-bezier(.4,0,.2,1) 0s, background-color .35s;
+}
+.hdr.open .menu-btn span::before, .hdr.open .menu-btn span::after {
+    top: 0;
+    transition: top .16s cubic-bezier(.4,0,.2,1) 0s, transform .2s cubic-bezier(.34,1.4,.64,1) .14s, background-color .35s;
+}
+.hdr.open .menu-btn span::before { transform: rotate(45deg); }
+.hdr.open .menu-btn span::after { transform: rotate(-45deg); }
+.hdr .menu-btn:active { transform: scale(.92); }
+.hdr .menu-btn { transition: transform .15s ease, background-color .35s; }
+
+@media (prefers-reduced-motion: reduce) {
+    .mnav, .hdr.open .mnav, .mnav-links a, .mnav .lang-row, .hdr .menu-btn span, .hdr .menu-btn span::before, .hdr .menu-btn span::after { transition: none !important; }
+}
 .mnav-links { display: flex; flex-direction: column; gap: 2px; }
 .mnav .lang-row { padding: 10px 8px 4px; margin-top: 4px; }
 @media (max-width: 640px) {

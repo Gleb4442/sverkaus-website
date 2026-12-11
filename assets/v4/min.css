@@ -395,3 +395,7 @@ html.js-mn .mn-lines li.lit { opacity: 1; }
     .loop.js-loop .loop-step::after { left: 22px; width: 180px; height: 130px; transform: translate(-30%, -45%); }
     .loop.js-loop .loop-dot { top: 0; left: 22px; transform: translateY(calc(var(--a) + var(--len) * var(--fill))); }
 }
+
+/* While the mascot is still in the hero (not yet in the pill), the open menu would sit under it: fade it out */
+.logo-dock-carrier { transition: opacity .2s ease; }
+.hdr.open:not(.landed) ~ .logo-dock-carrier { opacity: 0 !important; pointer-events: none; }

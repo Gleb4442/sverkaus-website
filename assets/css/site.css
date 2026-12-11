@@ -3352,6 +3352,14 @@ html.intro-done .star-eye-wink { opacity: 0 !important; }
     transition: color 0.18s ease;
 }
 
+/* Each question is a real H3 heading inside <summary>; it keeps the summary's look */
+.geo-faq-item summary .faq-q {
+    margin: 0;
+    font: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+}
+
 .geo-faq-item summary::-webkit-details-marker {
     display: none;
 }

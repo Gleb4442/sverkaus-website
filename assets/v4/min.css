@@ -61,7 +61,7 @@ html.intro-done .ask { opacity: 1 !important; animation: none !important; }
 .mn-lines.duo .a { display: block; }
 .mn-lines.duo .b { display: block; margin-top: 10px; max-width: 34em; font-family: var(--font-body, inherit); font-size: clamp(16px, 1.35vw, 19px); font-weight: 500; line-height: 1.5; letter-spacing: 0; color: var(--dim-color); text-wrap: pretty; }
 @media (max-width: 760px) { .mn-lines.duo { grid-template-columns: 1fr; gap: 30px; } .mn-lines.duo .b { margin-top: 8px; } }
-html.js-mn .mn-lines li { opacity: 0.16; }
+html.js-mn .mn-lines li { opacity: 0.35; }
 html.js-mn .mn-lines li.lit { opacity: 1; }
 .mn-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 40px; font-family: var(--font-display); font-size: 18px; font-weight: 700; color: var(--accent-color); text-decoration: none; }
 .mn-link span { transition: transform .2s; }
@@ -79,6 +79,12 @@ html.js-mn .mn-lines li.lit { opacity: 1; }
 .mn-about { max-width: 640px; margin: 56px auto 0; font-size: 13px; line-height: 1.65; color: #94a3b8; }
 .mn-about a { color: var(--dim-color); text-decoration: underline; text-decoration-color: rgba(100,116,139,0.35); text-underline-offset: 3px; }
 .mn-about a:hover { color: var(--accent-color); }
+
+/* one plain definition paragraph near the top of every page (names the company, readable on its own) */
+.page-def { max-width: 640px; margin: 0; font-size: 15px; line-height: 1.6; color: var(--dim-color); text-wrap: pretty; }
+.sp-hero .page-def { margin: 18px auto 0; }
+.mn-loop .page-def { margin: 0 0 44px; }
+@media (max-width: 640px) { .page-def { font-size: 14px; } .mn-loop .page-def { margin-bottom: 32px; } }
 
 /* ---------- inner pages: same strict voice ---------- */
 .main-wrapper { overflow-x: clip; }
@@ -356,7 +362,7 @@ html.js-mn .mn-lines li.lit { opacity: 1; }
 
 /* scroll reveal, step 1 -> 4: steps come out of a soft blur; the current one glows */
 .loop-dot { display: none; }
-.loop.js-loop .loop-step { opacity: .18; filter: blur(6px); transform: translateY(14px) scale(.97);
+.loop.js-loop .loop-step { opacity: .35; filter: blur(3px); transform: translateY(14px) scale(.97);
     transition: opacity .8s cubic-bezier(.22,1,.36,1), filter .8s cubic-bezier(.22,1,.36,1), transform .8s cubic-bezier(.22,1,.36,1); }
 .loop.js-loop .loop-step.on { opacity: 1; filter: none; transform: none; }
 .loop.js-loop .loop-step:not(.cur).on .loop-n { box-shadow: inset 0 1px 0 rgba(255,255,255,.45), inset 0 -2px 4px rgba(20,60,170,.25), 0 0 0 6px var(--bg-color), 0 8px 18px -10px rgba(37,99,235,.5); }
@@ -394,4 +400,21 @@ html.js-mn .mn-lines li.lit { opacity: 1; }
     .loop.js-loop .loop-step.on { transform: none; }
     .loop.js-loop .loop-step::after { left: 22px; width: 180px; height: 130px; transform: translate(-30%, -45%); }
     .loop.js-loop .loop-dot { top: 0; left: 22px; transform: translateY(calc(var(--a) + var(--len) * var(--fill))); }
+}
+
+/* First visit: the headline and the rest of the first screen appear within about half a second
+   (they used to wait ~2 s for the mascot intro, so the first screen looked empty) */
+.brand-link, .nav-tabs, .header-right { animation-delay: .1s; }
+.lab-name { animation-delay: .2s; }
+.hero-headline { animation-delay: .3s; }
+.hero-sub { animation-delay: .4s; }
+.hero-cta-pills, .ask, .aud-pick { animation-delay: .5s; }
+.bottom-projects { animation-delay: .6s; }
+@media (prefers-reduced-motion: reduce) {
+    .brand-link, .nav-tabs, .header-right, .lab-name, .hero-headline, .hero-sub, .hero-cta-pills, .ask, .aud-pick, .bottom-projects { opacity: 1; animation: none; }
+}
+/* Print and full-page captures: every section at full strength, nothing waiting for a scroll */
+@media print {
+    html.js-mn .mn-lines li, .loop.js-loop .loop-step, .loop.js-loop .loop-back { opacity: 1 !important; filter: none !important; transform: none !important; }
+    .lab-name, .hero-headline, .hero-sub, .hero-cta-pills, .ask, .bottom-projects { opacity: 1 !important; animation: none !important; }
 }

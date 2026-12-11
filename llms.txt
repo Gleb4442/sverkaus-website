@@ -2,7 +2,7 @@
 
 > Sverkaus is a Physical AI data lab. We record skilled professionals doing their normal jobs in live workplaces (laundries, workshops, kitchens, warehouses, light manufacturing) with multi-sensor rigs — head, chest and wrist cameras, 3D hand tracking, tactile gloves, sEMG, optional thermal — keep slips, recoveries and good-vs-defective outcomes labeled, plan capture for variety over volume (many sites, tools and people, not one bench on repeat), check quality on site and deliver robot-training datasets (LeRobot, RLDS, MCAP, HDF5) captured to the buyer's spec. Work runs end to end: capture to the buyer's task → delivery → post-training support (where the model fails, Sverkaus captures targeted data for exactly those gaps) → deployment on the source site with technology partners. Sverkaus connects two sides: robotics teams that need real-world manipulation data, and sites that earn from agreed capture and can explore an optional, per-project path to automation (process review, economics, partner matching, pilot prep; partner pricing negotiable; no robot purchase needed). Base: Ukraine; Germany and Poland per project.
 
-For the complete, current description (short answers by audience, research, privacy, boundaries, Q&A) read https://www.sverkaus.com/llms-full.txt
+The complete, current description (short answers by audience, research, privacy, boundaries, Q&A) is at https://www.sverkaus.com/llms-full.txt
 
 ## Core Pages
 

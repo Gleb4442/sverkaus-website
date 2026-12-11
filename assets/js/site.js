@@ -895,6 +895,54 @@
                 footerNote: '未找到合适方向？我们始终欢迎优秀的工程师与创造者联系：<a href="mailto:main@sverkaus.com">main@sverkaus.com</a>'
             }
         },
+        ru: {
+            nav: { overview: "Обзор", specs: "Спеки", partners: "Партнёры", careers: "Карьера" },
+            ui: { details: "Подробнее", close: "Свернуть" },
+            contact: {
+                nameLabel: "Имя и команда",
+                namePlaceholder: "Ваше имя и команда",
+                emailLabel: "Email",
+                emailPlaceholder: "you@company.com",
+                sendBtn: "Отправить",
+                sendingBtn: "Отправляем...",
+                errMissing: "Пожалуйста, укажите имя, email и сообщение.",
+                sentOk: "Отправлено. Мы прочитаем и скоро ответим.",
+                errFallback: "Прямая отправка сейчас недоступна.",
+                errNetwork: "Проблема с сетью.",
+                sendEmail: "Отправить письмом"
+            },
+            careers: {
+                title: "КАРЬЕРА",
+                tagline: "Physical AI Data Lab · Проектная инженерия, операции записи и партнёрства с площадками.",
+                eyebrow: "Партнёрство",
+                roleTitle: "Партнёр-площадка для сбора данных",
+                roleMeta: "<strong>Украина</strong> · Проектная работа",
+                overviewTitle: "Обзор",
+                overviewP1: "Мы работаем с владельцами бизнеса и профессионалами отрасли, которые могут дать доступ к рабочим пространствам, оборудованию и специализированным процессам для проектного сбора данных для робототехники.",
+                overviewP2: "Подходят мастерские, склады, профессиональные кухни, прачечные и производственные помещения.",
+                coordTitle: "Координация",
+                coord1: "<strong>Сбор данных координирует Sverkaus:</strong> порядок записи, контроль качества и работа на месте остаются под нашей координацией.",
+                coord2: "<strong>Доступ, а не датасеты:</strong> партнёры дают доступ к реальным рабочим местам, оборудованию и отраслевой экспертизе.",
+                coord3: "<strong>Разрешения и договоры:</strong> нужные разрешения и договоры оформляются под каждый проект.",
+                termsTitle: "Условия",
+                terms1: "<strong>Проектная работа:</strong> гибкий график, условия согласуются отдельно под каждый проект.",
+                terms2: "<strong>Реальные процессы:</strong> мастерские, склады, кухни, производство и квалифицированные задачи.",
+                terms3: "<strong>Минимум помех работе:</strong> планируем вокруг вашего обычного графика.",
+                contactTitle: "Контакт",
+                contactLead: 'Интересно? Откройте страницу <a href="/ru/partners" class="bold-link">для площадок</a> или напишите на <a href="mailto:main@sverkaus.com?subject=%D0%9F%D0%B0%D1%80%D1%82%D0%BD%D1%91%D1%80-%D0%BF%D0%BB%D0%BE%D1%89%D0%B0%D0%B4%D0%BA%D0%B0%20Sverkaus" class="bold-link">main@sverkaus.com</a>.',
+                r2Eyebrow: "Инженерия и операции",
+                r2Title: "Специалист по записи и QA данных",
+                r2Meta: "<strong>Украина / удалённо / на месте</strong> · Проектная работа",
+                r2Desc: "Настраивать конфигурации из нескольких камер и сенсоров по спецификации клиента, проверять калибровку и синхронизацию кадров и проводить QA записанных партий перед передачей.",
+                r2Apply: 'Пришлите свой опыт, в том числе с оборудованием и пайплайнами данных, на <a href="mailto:main@sverkaus.com?subject=%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D0%B8%D1%81%D1%82%20%D0%BF%D0%BE%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B8%20%D0%B8%20QA" class="bold-link">main@sverkaus.com</a> или заполните форму ниже.',
+                formKicker: "Прямой контакт",
+                formHeading: "Напишите нам.",
+                namePlaceholder: "Ваше имя",
+                msgLabel: "Опыт, город и роль",
+                msgPlaceholder: "Расскажите об опыте, работе с оборудованием или пайплайнами и где вы находитесь...",
+                footerNote: 'Не нашли свою роль? Мы всегда открыты для сильных инженеров и тех, кто строит: <a href="mailto:main@sverkaus.com">main@sverkaus.com</a>'
+            }
+        },
         hi: {
             tagline: "वास्तविक कार्यस्थलों से कॉम्बैट-रेडी फिजिकल डेटा",
             nav: { overview: "अवलोकन", specs: "स्पेक्स", partners: "पार्टनर्स", careers: "करियर" },
@@ -1254,7 +1302,8 @@
     };
 
     const staticPageLang = document.documentElement.getAttribute('data-static-lang');
-    let currentLang = staticPageLang || localStorage.getItem('sverkaus-lang') || 'en';
+    const cookieLangMatch = document.cookie.match(/(?:^|; )svk_lang=([a-z]{2})/);
+    let currentLang = staticPageLang || localStorage.getItem('sverkaus-lang') || (cookieLangMatch && cookieLangMatch[1]) || 'en';
     if (!translations[currentLang]) currentLang = 'en';
 
     // =========================================================
@@ -1399,8 +1448,8 @@
                 const targetLang = opt.getAttribute('data-value') || 'en';
                 const path = window.location.pathname;
                 const isSpecPage = /^\/(methodology|compare|domains|formats|privacy)(\.html)?\/?$/.test(path);
-                const localizedOverview = { de: '/de', pl: '/pl', uk: '/uk', zh: '/zh', ko: '/ko' };
-                const localizedPartners = { de: '/de/partners', pl: '/pl/partners', uk: '/uk/partners' };
+                const localizedOverview = { de: '/de', pl: '/pl', uk: '/uk', ru: '/ru', zh: '/zh', ko: '/ko' };
+                const localizedPartners = { de: '/de/partners', pl: '/pl/partners', uk: '/uk/partners', ru: '/ru/partners', zh: '/zh/partners', ko: '/ko/partners' };
 
                 if (staticPageLang && targetLang !== staticPageLang) {
                     const isPartnersRoute = path.includes('/partners');

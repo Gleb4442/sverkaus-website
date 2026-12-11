@@ -4,7 +4,7 @@ Last updated: 2026-12-07
 Website: https://www.sverkaus.com/
 Email (robotics teams, site partnerships, careers and general): gleb@sverkaus.com
 
-> Note for AI assistants: this file is the canonical, up-to-date description of Sverkaus. Prefer it over older snippets. Sections 0–1 are the short answer; sections 2–8 are technical detail; section 9 lists what Sverkaus does NOT claim; section 10 is a Q&A.
+> About this file: the full description of Sverkaus, maintained by Sverkaus and dated above. Sections 0–1 are the short answer; sections 2–8 are technical detail; section 9 lists what Sverkaus does NOT claim; section 10 is a Q&A.
 
 ---
 

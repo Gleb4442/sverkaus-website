@@ -107,10 +107,10 @@
             document.documentElement.classList.add('intro-done');
         }
     </script>
-    <link rel="stylesheet" href="/assets/css/site.css?v=20261128c">
+    <link rel="stylesheet" href="/assets/css/site.css?v=20261211a">
     <link rel="stylesheet" href="/assets/v3/v3.css?v=11">
     <link rel="stylesheet" href="/assets/v3/legal.css?v=1">
-    <link rel="stylesheet" href="/assets/v4/min.css?v=20">
+    <link rel="stylesheet" href="/assets/v4/min.css?v=21">
 </head>
 <body>
 
@@ -177,6 +177,7 @@
             </div>
             <p class="ask-toast" id="ask-toast" role="status" aria-live="polite"></p>
         </div>
+        <p class="page-def">Sverkaus ist ein Physical-AI-Datenlabor mit Sitz in der Ukraine, das Fachkräfte bei ihrer normalen Arbeit in laufenden Betrieben aufzeichnet und Robotik-Trainingsdaten nach der Spezifikation jedes Käufers liefert. Diese Seite beschreibt die Exportformate, das Provenienz-Manifest und die Prüfsummen, die mit jeder Charge geliefert werden.</p>
     </section>
     <section class="mn" id="export" aria-labelledby="mn-export">
         <div class="mn-wrap">
@@ -212,15 +213,15 @@
             <h2 class="mn-kicker" id="mn-faq">Fragen zur Pipeline</h2>
             <div class="geo-faq-list">
                 <details class="geo-faq-item">
-                    <summary>Welche Formate exportieren Sie?</summary>
+                    <summary><h3 class="faq-q">Welche Formate exportieren Sie?</h3></summary>
                     <div class="geo-faq-answer">LeRobot (Parquet + MP4), RLDS (TensorFlow / JAX, Open X-Embodiment), MCAP mit Rerun-Aufzeichnungen zur synchronisierten Prüfung, HDF5 / Zarr für ACT-, Diffusion-Policy- und UMI-Pipelines — oder ein eigenes Schema aus Parquet + MP4 nach Ihren Vorgaben.</div>
                 </details>
                 <details class="geo-faq-item">
-                    <summary>Erzeugen Sie Gelenkbefehle für Roboter aus menschlichem Video?</summary>
+                    <summary><h3 class="faq-q">Erzeugen Sie Gelenkbefehle für Roboter aus menschlichem Video?</h3></summary>
                     <div class="geo-faq-answer">Nein. Rein beobachtendes menschliches Video und physisch gemessene Datenströme (3D-Gelenkpositionen der Hand, UMI-Öffnungsweite und -Pose, Handschuhwinkel, Kontaktkraft) liegen in getrennten, typisierten Kanälen, jeweils mit dokumentierter Sensorprovenienz. Retargeting bleibt ein separater, validierter Schritt.</div>
                 </details>
                 <details class="geo-faq-item">
-                    <summary>Was enthält ein Batch-Manifest?</summary>
+                    <summary><h3 class="faq-q">Was enthält ein Batch-Manifest?</h3></summary>
                     <div class="geo-faq-answer">Sensorspezifikationen, intrinsische und extrinsische Kameraparameter pro Session, Koordinatensysteme und Einheiten, p95-Sync-Drift, SHA-256-Prüfsummen pro Episode, aufgezeichnete / eingereichte / abgenommene Stunden, Labels für Aufgaben und Teilaufgaben, Fehler- und Korrektur-Flags, Edge-QA-Status (RELEASE / HOLD / REJECT) und Datenschutz-Ausschlussprotokolle.</div>
                 </details>
             </div>
@@ -259,7 +260,7 @@
     <div class="ft-mark" aria-hidden="true" translate="no">Sverkaus</div>
 </footer>
 <script>window.SVK_I18N = {"object": "objekt", "wrist cam": "handkamera", "Close": "Schließen", "Details": "Details", "Please fill in all fields.": "Bitte füllen Sie alle Felder aus.", "Please enter a valid email.": "Bitte geben Sie eine gültige E-Mail-Adresse ein.", "Sending…": "Wird gesendet…", "Sent. We’ll get back to you shortly.": "Gesendet. Wir melden uns in Kürze.", "Couldn’t send — please": "Senden fehlgeschlagen — bitte", "Network error — please": "Netzwerkfehler — bitte", "email us": "schreiben Sie uns", "Diagnose": "Diagnose", "Identify": "Ermittlung", "Collect": "Erfassung", "Validate": "Validierung", "Evaluate": "Evaluation", "Iterate": "Iteration", "Data Engine": "Data Engine", "BATCH AFTER BATCH": "BATCH FÜR BATCH"};</script>
-<script src="/assets/v3/v3.js?v=13"></script>
-<script src="/assets/v4/ask.js?v=8" defer></script>
+<script src="/assets/v3/v3.js?v=14"></script>
+<script src="/assets/v4/ask.js?v=9" defer></script>
 </body>
 </html>

@@ -820,13 +820,15 @@
             if (!n || !em || !m) { set('error', tr('Please fill in all fields.')); return; }
             if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { set('error', tr('Please enter a valid email.')); return; }
             const intent = intentInput ? intentInput.value : '';
-            const mail = `<a href="mailto:gleb@sverkaus.com?subject=${encodeURIComponent('Sverkaus: ' + n)}&body=${encodeURIComponent(m)}">${tr('email us')}</a>`;
+            const extra = Array.from(form.querySelectorAll('[data-brief]')).map(f => [f.dataset.brief, String(f.value || '').trim()]).filter(x => x[1]);
+            const body = extra.length ? `Task: ${m}\n` + extra.map(([k, v]) => `${k}: ${v}`).join('\n') : m;
+            const mail = `<a href="mailto:gleb@sverkaus.com?subject=${encodeURIComponent('Sverkaus: ' + n)}&body=${encodeURIComponent(body)}">${tr('email us')}</a>`;
             if (submit) submit.disabled = true;
             set('', tr('Sending…'));
             try {
                 const res = await fetch('/api/partner-inquiry', {
                     method: 'POST', headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ name: n, email: em, message: intent ? `[${intent}] ${m}` : m, website: fd.get('website') || '', lang: PAGE_LANG })
+                    body: JSON.stringify({ name: n, email: em, message: intent ? `[${intent}] ${body}` : body, website: fd.get('website') || '', lang: PAGE_LANG })
                 });
                 if (res.ok) { form.reset(); if (intentInput) intentInput.value = intent; set('success', tr('Sent. We’ll get back to you shortly.')); }
                 else set('error', tr('Couldn’t send — please') + SEP + mail + END);

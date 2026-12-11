@@ -123,10 +123,10 @@
             document.documentElement.classList.add('intro-done');
         }
     </script>
-    <link rel="stylesheet" href="/assets/css/site.css?v=20261128c">
+    <link rel="stylesheet" href="/assets/css/site.css?v=20261211a">
     <link rel="stylesheet" href="/assets/v3/v3.css?v=11">
     <link rel="stylesheet" href="/assets/v3/legal.css?v=1">
-    <link rel="stylesheet" href="/assets/v4/min.css?v=20">
+    <link rel="stylesheet" href="/assets/v4/min.css?v=21">
 </head>
 <body>
 
@@ -145,7 +145,7 @@
             <a href="/careers">Kariera</a>
         </nav>
         <div class="hdr-cta">
-            <a href="/pl#contact" class="pill-btn primary">Zaplanuj pilotaż</a>
+            <a href="#brief" class="pill-btn primary">Zaplanuj pilotaż</a>
             <button class="menu-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="mnav"><span></span></button>
         </div>
     </div>
@@ -193,14 +193,15 @@
             </div>
             <p class="ask-toast" id="ask-toast" role="status" aria-live="polite"></p>
         </div>
+        <p class="page-def">Sverkaus to laboratorium danych Physical AI z siedzibą w Ukrainie, które nagrywa wykwalifikowanych pracowników przy ich zwykłej pracy w działających zakładach i dostarcza dane do trenowania robotów zgodnie ze specyfikacją każdego klienta. Ta strona wyjaśnia, jak ustala się zakres nagrania, jak jakość jest sprawdzana na miejscu i jak zwalniana jest każda partia.</p>
     </section>
     <section class="mn" id="tracks" aria-labelledby="mn-tracks">
         <div class="mn-wrap">
             <h2 class="mn-kicker" id="mn-tracks">Ścieżki nagrań</h2>
             <ol class="mn-lines">
-                <li><span class="a">Obraz.</span> <span class="b">Widok z głowy i nadgarstka dla VLA i Real2Sim.</span></li>
-                <li><span class="a">Siła i dotyk.</span> <span class="b">Dłonie 3D, rękawice dotykowe, sEMG.</span></li>
-                <li><span class="a">Twój sprzęt.</span> <span class="b">UMI, egzoszkielet lub własny, w działających obiektach.</span></li>
+                <li><span class="a">Track A. Obraz.</span> <span class="b">Widok z głowy i nadgarstka dla VLA i Real2Sim.</span></li>
+                <li><span class="a">Track B. Siła i dotyk.</span> <span class="b">Dłonie 3D, rękawice dotykowe, sEMG.</span></li>
+                <li><span class="a">Track C. Twój sprzęt.</span> <span class="b">UMI, egzoszkielet lub własny, w działających obiektach.</span></li>
             </ol>
         </div>
     </section>
@@ -219,7 +220,7 @@
         <div class="mn-wrap">
             <h2 class="mn-kicker" id="mn-gates">Dwie bramki</h2>
             <ol class="mn-lines">
-                <li><span class="a">Dopuszczenie obiektu</span> <span class="b">przed nagraniem.</span></li>
+                <li><span class="a">Dopuszczenie bezpieczeństwa obiektu</span> <span class="b">przed nagraniem: go, hold lub no go.</span></li>
                 <li><span class="a">Zwolnienie partii</span> <span class="b">przed dostawą.</span></li>
             </ol>
         </div>
@@ -228,7 +229,7 @@
         <div class="mn-wrap">
             <h2 class="mn-kicker" id="mn-engine">Silnik danych</h2>
             <ol class="mn-lines">
-                <li><span class="a">Diagnoza. Zbieranie.</span> <span class="b">Walidacja. Iteracja.</span></li>
+                <li><span class="a">Diagnoza. Identyfikacja. Zbieranie.</span> <span class="b">Walidacja. Ewaluacja. Iteracja.</span></li>
                 <li><span class="a">Każda partia celuje</span> <span class="b">w to, czego nie zaliczyła Twoja ewaluacja.</span></li>
             </ol>
         </div>
@@ -247,28 +248,85 @@
             <h2 class="mn-kicker" id="mn-faq">Pytania inżynierskie</h2>
             <div class="geo-faq-list">
                 <details class="geo-faq-item">
-                    <summary>Dlaczego polityki uczone na danych z laboratorium osiągają plateau?</summary>
+                    <summary><h3 class="faq-q">Dlaczego polityki uczone na danych z laboratorium osiągają plateau?</h3></summary>
                     <div class="geo-faq-answer">Badania nad skalowaniem (<a href="https://arxiv.org/abs/2410.18647" target="_blank" rel="noopener">arXiv:2410.18647</a>) pokazują, że polityki uczone przez naśladowanie osiągają plateau po około 50 demonstracjach w jednym układzie scena–obiekt, a generalizacja rośnie wraz z liczbą różnych rzeczywistych środowisk i obiektów. Działające miejsca pracy w naturalny sposób wnoszą różnorodność oświetlenia, nieporządku, zużycia i tarcia.</div>
                 </details>
                 <details class="geo-faq-item">
-                    <summary>Dlaczego kamery nadgarstkowe, dłonie 3D i czujniki dotyku?</summary>
+                    <summary><h3 class="faq-q">Dlaczego kamery nadgarstkowe, dłonie 3D i czujniki dotyku?</h3></summary>
                     <div class="geo-faq-answer">Wideo z kamery nagłownej gubi punkt kontaktu z powodu samoprzesłonięcia i nie pozwala odtworzyć siły. Badania nad transferem (<a href="https://arxiv.org/abs/2512.22414" target="_blank" rel="noopener">arXiv:2512.22414</a>) pokazują, że widok z nadgarstka w połączeniu ze śledzeniem dłoni 3D wyraźnie poprawia transfer z człowieka na robota; zadania z intensywnym kontaktem wymagają strumieni dotykowych, siłowych lub sEMG (<a href="https://arxiv.org/abs/2506.01944" target="_blank" rel="noopener">arXiv:2506.01944</a>).</div>
                 </details>
                 <details class="geo-faq-item">
-                    <summary>Co sprawdza Edge QA?</summary>
+                    <summary><h3 class="faq-q">Co sprawdza Edge QA?</h3></summary>
                     <div class="geo-faq-answer">Utracone klatki, dryf synchronizacji między strumieniami, kalibrację kamer, widoczność dłoni i narzędzi, rozmycie i oświetlenie, kompletność epizodów, kadrowanie pod kątem prywatności oraz osiągalność dla Twojego robota. Przed dostawą każdy epizod otrzymuje status RELEASE, HOLD lub REJECT; godziny nagrane, przekazane i zaakceptowane ewidencjonujemy osobno.</div>
                 </details>
                 <details class="geo-faq-item">
-                    <summary>Po co zachowywać błędy i korekty?</summary>
+                    <summary><h3 class="faq-q">Po co zachowywać błędy i korekty?</h3></summary>
                     <div class="geo-faq-answer">Polityki trenowane wyłącznie na idealnych demonstracjach nigdy nie widziały złego stanu, więc nie radzą sobie z zaczepieniem, poślizgiem czy źle ułożoną częścią. Zachowujemy naturalne błędy i korekty wykonywane przez ludzi (nigdy nie inscenizujemy niebezpiecznych) i oznaczamy je jako zdarzenia do RL i uczenia korekt.</div>
                 </details>
                 <details class="geo-faq-item">
-                    <summary>Czy fabrykujecie akcje robota na podstawie wideo?</summary>
+                    <summary><h3 class="faq-q">Czy fabrykujecie akcje robota na podstawie wideo?</h3></summary>
                     <div class="geo-faq-answer">Nie. Strumienie obserwacji człowieka i zmierzone dane z czujników są przechowywane w oddzielnych, typowanych kanałach. Nic nie jest po cichu przekształcane (retargeting) w komendy przegubów robota.</div>
                 </details>
             </div>
         </div>
     </section>
+    <section class="mn" id="pilot" aria-labelledby="mn-pilot">
+        <div class="mn-wrap">
+            <h2 class="mn-kicker" id="mn-pilot">Jak zaczyna się pilotaż</h2>
+            <ol class="mn-lines duo">
+                <li><span class="a">Ustalenie zadania i sprzętu.</span> <span class="b">Ty wybierasz zadanie, robota, czujniki, etykiety, format eksportu i to, co liczy się jako zaakceptowana godzina.</span></li>
+                <li><span class="a">Dopuszczenie obiektu, potem test.</span> <span class="b">Najpierw umowa z obiektem, NDA i zgody pracowników. 10–20-minutowy test kalibracyjny sprawdza kadr, widoczność dłoni, synchronizację i import do Twojego formatu.</span></li>
+                <li><span class="a">Nagranie partii na żywo.</span> <span class="b">Edge QA oznacza każdy epizod jako RELEASE, HOLD lub REJECT, a partia trafia do Ciebie z manifestem pochodzenia. Ewaluacja Twojego modelu wyznacza kolejną partię.</span></li>
+            </ol>
+        </div>
+    </section>
+
+    <section class="mn mn-apply" id="brief" aria-labelledby="mn-brief">
+        <div class="mn-wrap">
+            <h2 class="mn-big" id="mn-brief">Wyślij brief pilotażu.</h2>
+            <p class="mn-sub">Na początek wystarczy kilka zdań. Pola, których jeszcze nie ustalono, można zostawić puste.</p>
+            <form id="partner-form" class="partner-panel mn-form" novalidate>
+                <input type="hidden" id="partner-intent" name="intent" value="Pilot brief">
+                <div class="partner-fields-row">
+                    <div class="partner-group">
+                        <label class="partner-label" for="partner-name">Imię i zespół</label>
+                        <input class="partner-input" id="partner-name" name="name" type="text" maxlength="160" placeholder="Twoje imię i zespół robotyczny" required>
+                    </div>
+                    <div class="partner-group">
+                        <label class="partner-label" for="partner-email">Służbowy e-mail</label>
+                        <input class="partner-input" id="partner-email" name="email" type="email" maxlength="160" placeholder="ty@firma.pl" required>
+                    </div>
+                </div>
+                <div class="partner-group">
+                    <label class="partner-label" for="partner-message">Zadanie do nagrania</label>
+                    <textarea class="partner-textarea" id="partner-message" name="message" maxlength="900" placeholder="Zadanie, rodzaj miejsca pracy i robot, dla którego jest przeznaczone…" required></textarea>
+                </div>
+                <div class="partner-fields-row">
+                    <div class="partner-group">
+                        <label class="partner-label" for="brief-sensors">Czujniki i widoki</label>
+                        <input class="partner-input" id="brief-sensors" name="sensors" type="text" maxlength="160" data-brief="Sensors" placeholder="Głowa, nadgarstek, dłonie 3D, dotyk, sEMG lub Twój sprzęt">
+                    </div>
+                    <div class="partner-group">
+                        <label class="partner-label" for="brief-format">Format eksportu</label>
+                        <input class="partner-input" id="brief-format" name="format" type="text" maxlength="160" data-brief="Format" placeholder="LeRobot, RLDS, MCAP, HDF5…">
+                    </div>
+                </div>
+                <div class="partner-group">
+                    <label class="partner-label" for="brief-volume">Wolumen i termin</label>
+                    <input class="partner-input" id="brief-volume" name="volume" type="text" maxlength="160" data-brief="Volume" placeholder="Godziny lub epizody i termin, w którym są potrzebne">
+                </div>
+
+                <input class="partner-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+                <div class="partner-submit-row">
+                    <button type="submit" class="partner-submit-btn" id="partner-submit-btn">Wyślij</button>
+                    <span class="partner-status" id="partner-status" aria-live="polite"></span>
+                </div>
+                <p class="form-privacy-note">Twoje dane wykorzystujemy wyłącznie do odpowiedzi na Twoje zapytanie. Więcej w naszej <a href="/legal/privacy-policy">Polityce prywatności</a>.</p>
+            </form>
+        </div>
+    </section>
+
     <section class="mn mn-end" id="next">
         <div class="mn-wrap center">
             <p class="mn-big">Zaplanuj pilotaż.</p>
@@ -302,7 +360,7 @@
     <div class="ft-mark" aria-hidden="true" translate="no">Sverkaus</div>
 </footer>
 <script>window.SVK_I18N = {"object": "przedmiot", "wrist cam": "kamera na ręce", "Close": "Zamknij", "Details": "Szczegóły", "Please fill in all fields.": "Wypełnij wszystkie pola.", "Please enter a valid email.": "Podaj prawidłowy adres e-mail.", "Sending…": "Wysyłanie…", "Sent. We’ll get back to you shortly.": "Wysłano. Wkrótce się odezwiemy.", "Couldn’t send — please": "Nie udało się wysłać —", "Network error — please": "Błąd sieci —", "email us": "napisz do nas", "Diagnose": "Diagnoza", "Identify": "Identyfikacja", "Collect": "Zbieranie", "Validate": "Walidacja", "Evaluate": "Ewaluacja", "Iterate": "Iteracja", "Data Engine": "Silnik danych", "BATCH AFTER BATCH": "PARTIA ZA PARTIĄ"};</script>
-<script src="/assets/v3/v3.js?v=13"></script>
-<script src="/assets/v4/ask.js?v=8" defer></script>
+<script src="/assets/v3/v3.js?v=14"></script>
+<script src="/assets/v4/ask.js?v=9" defer></script>
 </body>
 </html>

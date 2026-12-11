@@ -95,7 +95,9 @@
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         document.documentElement.classList.add('js-mn');
         const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('lit'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -25% 0px', threshold: 0.5 });
-        lines.forEach(l => io.observe(l));
+        // lines already above the reading line (e.g. after a jump to an anchor) start lit
+        const edge = window.innerHeight * 0.75;
+        lines.forEach(l => { if (l.getBoundingClientRect().top < edge) l.classList.add('lit'); else io.observe(l); });
     }
 
     // End-to-end loop: steps light up 1 -> 4 as the section scrolls into view

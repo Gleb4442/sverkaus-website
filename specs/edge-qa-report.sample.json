@@ -1,7 +1,7 @@
 {
   "$schema": "https://www.sverkaus.com/specs/edge-qa-report.sample.json",
   "schema_version": "1.2.0",
-  "notice": "Illustrative reference structure of a Sverkaus Edge QA validation report generated at the capture station prior to batch release. Thresholds are configured per buyer technical specification.",
+  "notice": "Illustrative reference structure of a Sverkaus Edge QA validation report generated at the capture station prior to batch release. Thresholds are configured per buyer technical specification. All values in this sample are placeholders that show the format; they are not measurements from a real batch.",
   "batch_id": "SVK-SAMPLE-2026-001",
   "qa_protocol_version": "edge-qa-v1.2",
   "site_clearance_status": "GO",
@@ -43,7 +43,8 @@
       "hand_visibility_ratio": 0.98,
       "kinematic_reachability_pass": true,
       "privacy_fov_pass": true,
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": null,
+      "sha256_note": "Placeholder. In a real report this is the SHA-256 of the released episode file; this sample has no episode file.",
       "gate_status": "RELEASE"
     },
     {
@@ -56,6 +57,8 @@
       "hand_visibility_ratio": 0.61,
       "kinematic_reachability_pass": true,
       "privacy_fov_pass": true,
+      "sha256": null,
+      "sha256_note": "Placeholder. In a real report this is the SHA-256 of the episode file; this sample has no episode file.",
       "gate_status": "REJECT",
       "reject_reason": "hand_or_tool_occlusion_over_threshold"
     }

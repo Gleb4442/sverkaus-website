@@ -148,10 +148,10 @@
             document.documentElement.classList.add('intro-done');
         }
     </script>
-    <link rel="stylesheet" href="/assets/css/site.css?v=20261128c">
+    <link rel="stylesheet" href="/assets/css/site.css?v=20261211a">
     <link rel="stylesheet" href="/assets/v3/v3.css?v=11">
     <link rel="stylesheet" href="/assets/v3/legal.css?v=1">
-    <link rel="stylesheet" href="/assets/v4/min.css?v=20">
+    <link rel="stylesheet" href="/assets/v4/min.css?v=21">
 </head>
 <body>
 
@@ -218,6 +218,7 @@
             </div>
             <p class="ask-toast" id="ask-toast" role="status" aria-live="polite"></p>
         </div>
+        <p class="page-def">Sverkaus is a Physical AI data lab based in Ukraine that records skilled professionals doing their normal jobs in live workplaces and delivers robot-training data captured to each buyer’s spec. This page covers the export formats, provenance manifest and checksums delivered with each batch.</p>
     </section>
     <section class="mn" id="export" aria-labelledby="mn-export">
         <div class="mn-wrap">
@@ -253,15 +254,15 @@
             <h2 class="mn-kicker" id="mn-faq">Pipeline questions</h2>
             <div class="geo-faq-list">
                 <details class="geo-faq-item">
-                    <summary>Which formats do you export?</summary>
+                    <summary><h3 class="faq-q">Which formats do you export?</h3></summary>
                     <div class="geo-faq-answer">LeRobot (Parquet + MP4), RLDS (TensorFlow / JAX, Open X-Embodiment), MCAP with Rerun recordings for synchronized inspection, HDF5 / Zarr for ACT, Diffusion Policy and UMI pipelines — or a custom Parquet + MP4 schema you specify.</div>
                 </details>
                 <details class="geo-faq-item">
-                    <summary>Do you generate robot joint commands from human video?</summary>
+                    <summary><h3 class="faq-q">Do you generate robot joint commands from human video?</h3></summary>
                     <div class="geo-faq-answer">No. Observation-only human video and physically measured streams (3D hand joints, UMI aperture and pose, glove angles, contact force) live in separate typed channels, each with documented sensor provenance. Retargeting stays a separate, validated step.</div>
                 </details>
                 <details class="geo-faq-item">
-                    <summary>What is in a batch manifest?</summary>
+                    <summary><h3 class="faq-q">What is in a batch manifest?</h3></summary>
                     <div class="geo-faq-answer">Sensor specs, per-session camera intrinsics and extrinsics, coordinate frames and units, p95 sync drift, per-episode SHA-256 checksums, recorded / submitted / accepted hours, task and subtask labels, failure and recovery flags, Edge QA status (RELEASE / HOLD / REJECT) and privacy exclusion logs.</div>
                 </details>
             </div>
@@ -299,7 +300,7 @@
     </div>
     <div class="ft-mark" aria-hidden="true" translate="no">Sverkaus</div>
 </footer>
-<script src="/assets/v3/v3.js?v=13"></script>
-<script src="/assets/v4/ask.js?v=8" defer></script>
+<script src="/assets/v3/v3.js?v=14"></script>
+<script src="/assets/v4/ask.js?v=9" defer></script>
 </body>
 </html>

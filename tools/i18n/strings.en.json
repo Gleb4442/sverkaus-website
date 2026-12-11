@@ -397,30 +397,6 @@
   ]
  },
  {
-  "id": "s057",
-  "en": "<span class=\"a\">Visual.</span> <span class=\"b\">Head and wrist views for VLA and Real2Sim.</span>",
-  "kind": "html",
-  "where": [
-   "methodology:body"
-  ]
- },
- {
-  "id": "s058",
-  "en": "<span class=\"a\">Force and touch.</span> <span class=\"b\">3D hands, tactile gloves, sEMG.</span>",
-  "kind": "html",
-  "where": [
-   "methodology:body"
-  ]
- },
- {
-  "id": "s059",
-  "en": "<span class=\"a\">Your rig.</span> <span class=\"b\">UMI, exoskeleton or your own, on live sites.</span>",
-  "kind": "html",
-  "where": [
-   "methodology:body"
-  ]
- },
- {
   "id": "s060",
   "en": "Edge QA",
   "kind": "html",
@@ -470,14 +446,6 @@
   ]
  },
  {
-  "id": "s066",
-  "en": "<span class=\"a\">Site clearance</span> <span class=\"b\">before recording.</span>",
-  "kind": "html",
-  "where": [
-   "methodology:body"
-  ]
- },
- {
   "id": "s067",
   "en": "<span class=\"a\">Batch release</span> <span class=\"b\">before delivery.</span>",
   "kind": "html",
@@ -488,14 +456,6 @@
  {
   "id": "s068",
   "en": "Data engine",
-  "kind": "html",
-  "where": [
-   "methodology:body"
-  ]
- },
- {
-  "id": "s069",
-  "en": "<span class=\"a\">Diagnose. Collect.</span> <span class=\"b\">Validate. Iterate.</span>",
   "kind": "html",
   "where": [
    "methodology:body"
@@ -1148,6 +1108,7 @@
   "en": "you@company.com",
   "kind": "attr",
   "where": [
+   "methodology:body",
    "partners:body"
   ]
  },
@@ -1172,6 +1133,7 @@
   "en": "Send",
   "kind": "html",
   "where": [
+   "methodology:body",
    "partners:body"
   ]
  },
@@ -1180,6 +1142,7 @@
   "en": "We use your details only to respond to your inquiry. See our <a href=\"/legal/privacy-policy\">Privacy Policy</a>.",
   "kind": "html",
   "where": [
+   "methodology:body",
    "partners:body"
   ]
  },
@@ -2731,6 +2694,246 @@
   "kind": "html",
   "where": [
    "index:body"
+  ]
+ },
+ {
+  "id": "s351",
+  "en": "Sverkaus is a Physical AI data lab based in Ukraine that records skilled professionals doing their normal jobs in live workplaces and delivers robot-training data captured to each buyer’s spec. Sites earn from agreed capture and can explore an optional path to automation.",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s352",
+  "en": "Send a pilot brief <span aria-hidden=\"true\">→</span>",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s353",
+  "en": "Sverkaus is a Physical AI data lab based in Ukraine that records skilled professionals doing their normal jobs in live workplaces and delivers robot-training data captured to each buyer’s spec. This page explains how a capture is scoped, how quality is checked on site and how each batch is released.",
+  "kind": "html",
+  "where": [
+   "methodology:body"
+  ]
+ },
+ {
+  "id": "s354",
+  "en": "<span class=\"a\">Track A. Visual.</span> <span class=\"b\">Head and wrist views for VLA and Real2Sim.</span>",
+  "kind": "html",
+  "where": [
+   "methodology:body"
+  ]
+ },
+ {
+  "id": "s355",
+  "en": "<span class=\"a\">Track B. Force and touch.</span> <span class=\"b\">3D hands, tactile gloves, sEMG.</span>",
+  "kind": "html",
+  "where": [
+   "methodology:body"
+  ]
+ },
+ {
+  "id": "s356",
+  "en": "<span class=\"a\">Track C. Your rig.</span> <span class=\"b\">UMI, exoskeleton or your own, on live sites.</span>",
+  "kind": "html",
+  "where": [
+   "methodology:body"
+  ]
+ },
+ {
+  "id": "s357",
+  "en": "<span class=\"a\">Site security clearance</span> <span class=\"b\">before recording: go, hold or no go.</span>",
+  "kind": "html",
+  "where": [
+   "methodology:body"
+  ]
+ },
+ {
+  "id": "s358",
+  "en": "<span class=\"a\">Diagnose. Identify. Collect.</span> <span class=\"b\">Validate. Evaluate. Iterate.</span>",
+  "kind": "html",
+  "where": [
+   "methodology:body"
+  ]
+ },
+ {
+  "id": "s359",
+  "en": "How a pilot starts",
+  "kind": "html",
+  "where": [
+   "methodology:body"
+  ]
+ },
+ {
+  "id": "s360",
+  "en": "<span class=\"a\">Agree the task and the rig.</span> <span class=\"b\">You set the task, robot, sensors, labels, export format and what counts as an accepted hour.</span>",
+  "kind": "html",
+  "where": [
+   "methodology:body"
+  ]
+ },
+ {
+  "id": "s361",
+  "en": "<span class=\"a\">Clear the site, then test.</span> <span class=\"b\">Site agreement, NDA and staff consent come first. A 10–20 minute calibration test checks framing, hand visibility, sync and import into your format.</span>",
+  "kind": "html",
+  "where": [
+   "methodology:body"
+  ]
+ },
+ {
+  "id": "s362",
+  "en": "<span class=\"a\">Record a live batch.</span> <span class=\"b\">Edge QA marks every episode RELEASE, HOLD or REJECT, and the batch ships with a provenance manifest. Your model evaluation shapes the next batch.</span>",
+  "kind": "html",
+  "where": [
+   "methodology:body"
+  ]
+ },
+ {
+  "id": "s363",
+  "en": "Send a pilot brief.",
+  "kind": "html",
+  "where": [
+   "methodology:body"
+  ]
+ },
+ {
+  "id": "s364",
+  "en": "A few lines are enough to start. Leave blank anything you haven't decided yet.",
+  "kind": "html",
+  "where": [
+   "methodology:body"
+  ]
+ },
+ {
+  "id": "s365",
+  "en": "Name &amp; team",
+  "kind": "html",
+  "where": [
+   "methodology:body"
+  ]
+ },
+ {
+  "id": "s366",
+  "en": "Your name &amp; robotics team",
+  "kind": "attr",
+  "where": [
+   "methodology:body"
+  ]
+ },
+ {
+  "id": "s367",
+  "en": "Work email",
+  "kind": "html",
+  "where": [
+   "methodology:body"
+  ]
+ },
+ {
+  "id": "s368",
+  "en": "Task to capture",
+  "kind": "html",
+  "where": [
+   "methodology:body"
+  ]
+ },
+ {
+  "id": "s369",
+  "en": "The task, the kind of workplace and the robot it's for…",
+  "kind": "attr",
+  "where": [
+   "methodology:body"
+  ]
+ },
+ {
+  "id": "s370",
+  "en": "Sensors &amp; views",
+  "kind": "html",
+  "where": [
+   "methodology:body"
+  ]
+ },
+ {
+  "id": "s371",
+  "en": "Head, wrist, 3D hands, touch, sEMG or your rig",
+  "kind": "attr",
+  "where": [
+   "methodology:body"
+  ]
+ },
+ {
+  "id": "s372",
+  "en": "Export format",
+  "kind": "html",
+  "where": [
+   "methodology:body"
+  ]
+ },
+ {
+  "id": "s373",
+  "en": "LeRobot, RLDS, MCAP, HDF5…",
+  "kind": "attr",
+  "where": [
+   "methodology:body"
+  ]
+ },
+ {
+  "id": "s374",
+  "en": "Volume &amp; timing",
+  "kind": "html",
+  "where": [
+   "methodology:body"
+  ]
+ },
+ {
+  "id": "s375",
+  "en": "Hours or episodes, and when you need them",
+  "kind": "attr",
+  "where": [
+   "methodology:body"
+  ]
+ },
+ {
+  "id": "s376",
+  "en": "Sverkaus is a Physical AI data lab based in Ukraine that records skilled professionals doing their normal jobs in live workplaces and delivers robot-training data captured to each buyer’s spec. This page compares four ways robotics teams source manipulation data and where each one stalls.",
+  "kind": "html",
+  "where": [
+   "compare:body"
+  ]
+ },
+ {
+  "id": "s377",
+  "en": "Sverkaus is a Physical AI data lab based in Ukraine that records skilled professionals doing their normal jobs in live workplaces and delivers robot-training data captured to each buyer’s spec. This page maps the workplaces where Sverkaus records to the sensors each task needs.",
+  "kind": "html",
+  "where": [
+   "domains:body"
+  ]
+ },
+ {
+  "id": "s378",
+  "en": "Sverkaus is a Physical AI data lab based in Ukraine that records skilled professionals doing their normal jobs in live workplaces and delivers robot-training data captured to each buyer’s spec. This page covers the export formats, provenance manifest and checksums delivered with each batch.",
+  "kind": "html",
+  "where": [
+   "formats:body"
+  ]
+ },
+ {
+  "id": "s379",
+  "en": "Sverkaus is a Physical AI data lab based in Ukraine that records skilled professionals doing their normal jobs in live workplaces and delivers robot-training data captured to each buyer’s spec. This page covers the agreements, consent and on-site privacy rules that apply before, during and after capture.",
+  "kind": "html",
+  "where": [
+   "privacy:body"
+  ]
+ },
+ {
+  "id": "s380",
+  "en": "Sverkaus is a Physical AI data lab based in Ukraine that records skilled professionals doing their normal jobs in live workplaces for robotics teams. Sites that open an operation earn from agreed capture and can explore an optional, per-project path to automation.",
+  "kind": "html",
+  "where": [
+   "partners:body"
   ]
  }
 ]

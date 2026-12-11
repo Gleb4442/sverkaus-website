@@ -108,10 +108,10 @@
             document.documentElement.classList.add('intro-done');
         }
     </script>
-    <link rel="stylesheet" href="/assets/css/site.css?v=20261128c">
+    <link rel="stylesheet" href="/assets/css/site.css?v=20261211a">
     <link rel="stylesheet" href="/assets/v3/v3.css?v=11">
     <link rel="stylesheet" href="/assets/v3/legal.css?v=1">
-    <link rel="stylesheet" href="/assets/v4/min.css?v=20">
+    <link rel="stylesheet" href="/assets/v4/min.css?v=21">
 </head>
 <body>
 
@@ -178,6 +178,7 @@
             </div>
             <p class="ask-toast" id="ask-toast" role="status" aria-live="polite"></p>
         </div>
+        <p class="page-def">Sverkaus 是一家总部位于乌克兰的 Physical AI 数据实验室，在真实工作场所记录技术熟练的专业人员完成日常工作，并按每位买方的规格交付机器人训练数据。本页介绍每个批次随附的导出格式、溯源清单和校验和。</p>
     </section>
     <section class="mn" id="export" aria-labelledby="mn-export">
         <div class="mn-wrap">
@@ -213,15 +214,15 @@
             <h2 class="mn-kicker" id="mn-faq">数据管线问题</h2>
             <div class="geo-faq-list">
                 <details class="geo-faq-item">
-                    <summary>你们导出哪些格式？</summary>
+                    <summary><h3 class="faq-q">你们导出哪些格式？</h3></summary>
                     <div class="geo-faq-answer">LeRobot（Parquet + MP4）、RLDS（TensorFlow / JAX，Open X-Embodiment）、带 Rerun 录制文件的 MCAP（用于同步查看）、适用于 ACT、Diffusion Policy 与 UMI 管线的 HDF5 / Zarr——或您指定的自定义 Parquet + MP4 schema。</div>
                 </details>
                 <details class="geo-faq-item">
-                    <summary>你们会根据人类视频生成机器人关节指令吗？</summary>
+                    <summary><h3 class="faq-q">你们会根据人类视频生成机器人关节指令吗？</h3></summary>
                     <div class="geo-faq-answer">不会。纯观测的人类视频与物理实测数据流（3D 手部关节、UMI 开合度与位姿、手套角度、接触力）存放在相互独立、类型明确的通道中，每个通道都附有记录在案的传感器溯源信息。重定向始终是一个单独且经过验证的步骤。</div>
                 </details>
                 <details class="geo-faq-item">
-                    <summary>批次清单包含哪些内容？</summary>
+                    <summary><h3 class="faq-q">批次清单包含哪些内容？</h3></summary>
                     <div class="geo-faq-answer">传感器规格、每个会话的相机内参与外参、坐标系与单位、p95 同步漂移、每个片段的 SHA-256 校验和、录制 / 提交 / 验收时长、任务与子任务标签、失败与恢复标记、Edge QA 状态（RELEASE / HOLD / REJECT）以及隐私排除日志。</div>
                 </details>
             </div>
@@ -260,7 +261,7 @@
     <div class="ft-mark" aria-hidden="true" translate="no">Sverkaus</div>
 </footer>
 <script>window.SVK_I18N = {"object": "物体", "wrist cam": "腕部相机", "Close": "收起", "Details": "详情", "Please fill in all fields.": "请填写所有字段。", "Please enter a valid email.": "请输入有效的邮箱地址。", "Sending…": "正在发送……", "Sent. We’ll get back to you shortly.": "已发送，我们会尽快回复您。", "Couldn’t send — please": "发送失败，请", "Network error — please": "网络错误，请", "email us": "发邮件联系我们", "Diagnose": "诊断", "Identify": "识别", "Collect": "采集", "Validate": "验证", "Evaluate": "评估", "Iterate": "迭代", "Data Engine": "数据引擎", "BATCH AFTER BATCH": "一批接一批"};</script>
-<script src="/assets/v3/v3.js?v=13"></script>
-<script src="/assets/v4/ask.js?v=8" defer></script>
+<script src="/assets/v3/v3.js?v=14"></script>
+<script src="/assets/v4/ask.js?v=9" defer></script>
 </body>
 </html>

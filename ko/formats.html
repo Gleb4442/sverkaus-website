@@ -108,10 +108,10 @@
             document.documentElement.classList.add('intro-done');
         }
     </script>
-    <link rel="stylesheet" href="/assets/css/site.css?v=20261128c">
+    <link rel="stylesheet" href="/assets/css/site.css?v=20261211a">
     <link rel="stylesheet" href="/assets/v3/v3.css?v=11">
     <link rel="stylesheet" href="/assets/v3/legal.css?v=1">
-    <link rel="stylesheet" href="/assets/v4/min.css?v=20">
+    <link rel="stylesheet" href="/assets/v4/min.css?v=21">
 </head>
 <body>
 
@@ -178,6 +178,7 @@
             </div>
             <p class="ask-toast" id="ask-toast" role="status" aria-live="polite"></p>
         </div>
+        <p class="page-def">Sverkaus는 우크라이나에 기반을 둔 Physical AI 데이터 랩으로, 숙련된 전문가가 실제 작업 현장에서 평소 업무를 하는 모습을 기록하고 각 구매자의 사양에 맞춰 로봇 학습 데이터를 제공합니다. 이 페이지는 각 배치와 함께 제공되는 내보내기 형식, 출처 매니페스트, 체크섬을 다룹니다.</p>
     </section>
     <section class="mn" id="export" aria-labelledby="mn-export">
         <div class="mn-wrap">
@@ -213,15 +214,15 @@
             <h2 class="mn-kicker" id="mn-faq">파이프라인 질문</h2>
             <div class="geo-faq-list">
                 <details class="geo-faq-item">
-                    <summary>어떤 포맷으로 내보내나요?</summary>
+                    <summary><h3 class="faq-q">어떤 포맷으로 내보내나요?</h3></summary>
                     <div class="geo-faq-answer">LeRobot(Parquet + MP4), RLDS(TensorFlow / JAX, Open X-Embodiment), 동기화 상태를 검사할 수 있는 Rerun 레코딩 포함 MCAP, ACT·Diffusion Policy·UMI 파이프라인용 HDF5 / Zarr — 또는 귀사가 지정하는 맞춤형 Parquet + MP4 스키마.</div>
                 </details>
                 <details class="geo-faq-item">
-                    <summary>사람 영상에서 로봇 관절 명령을 생성하나요?</summary>
+                    <summary><h3 class="faq-q">사람 영상에서 로봇 관절 명령을 생성하나요?</h3></summary>
                     <div class="geo-faq-answer">아니요. 관측 전용 사람 영상과 물리적으로 실측한 스트림(3D 손 관절, UMI 개폐 폭과 자세, 장갑 각도, 접촉력)은 타입이 구분된 별도 채널에 저장되며, 각 채널의 센서 출처는 문서화되어 있습니다. 리타기팅은 검증을 거치는 별도 단계로 유지됩니다.</div>
                 </details>
                 <details class="geo-faq-item">
-                    <summary>배치 매니페스트에는 무엇이 들어 있나요?</summary>
+                    <summary><h3 class="faq-q">배치 매니페스트에는 무엇이 들어 있나요?</h3></summary>
                     <div class="geo-faq-answer">센서 사양, 세션별 카메라 내부·외부 파라미터, 좌표계와 단위, p95 동기화 드리프트, 에피소드별 SHA-256 체크섬, 녹화 / 제출 / 승인 시간, 작업 및 하위 작업 라벨, 실패·복구 플래그, Edge QA 상태(RELEASE / HOLD / REJECT), 프라이버시 제외 로그.</div>
                 </details>
             </div>
@@ -260,7 +261,7 @@
     <div class="ft-mark" aria-hidden="true" translate="no">Sverkaus</div>
 </footer>
 <script>window.SVK_I18N = {"object": "물체", "wrist cam": "손목 캠", "Close": "닫기", "Details": "자세히", "Please fill in all fields.": "모든 항목을 입력해 주세요.", "Please enter a valid email.": "올바른 이메일 주소를 입력해 주세요.", "Sending…": "전송 중…", "Sent. We’ll get back to you shortly.": "전송되었습니다. 곧 연락드리겠습니다.", "Couldn’t send — please": "전송하지 못했습니다 —", "Network error — please": "네트워크 오류 —", "email us": "이메일로 문의해 주세요", "Diagnose": "진단", "Identify": "식별", "Collect": "수집", "Validate": "검증", "Evaluate": "평가", "Iterate": "반복", "Data Engine": "데이터 엔진", "BATCH AFTER BATCH": "배치마다 반복"};</script>
-<script src="/assets/v3/v3.js?v=13"></script>
-<script src="/assets/v4/ask.js?v=8" defer></script>
+<script src="/assets/v3/v3.js?v=14"></script>
+<script src="/assets/v4/ask.js?v=9" defer></script>
 </body>
 </html>

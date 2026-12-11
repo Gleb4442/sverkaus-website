@@ -402,6 +402,10 @@ html.js-mn .mn-lines li.lit { opacity: 1; }
     .loop.js-loop .loop-dot { top: 0; left: 22px; transform: translateY(calc(var(--a) + var(--len) * var(--fill))); }
 }
 
+/* While the mascot is still in the hero (not yet in the pill), the open menu would sit under it: fade it out */
+.logo-dock-carrier { transition: opacity .2s ease; }
+.hdr.open:not(.landed) ~ .logo-dock-carrier { opacity: 0 !important; pointer-events: none; }
+
 /* First visit: the headline and the rest of the first screen appear within about half a second
    (they used to wait ~2 s for the mascot intro, so the first screen looked empty) */
 .brand-link, .nav-tabs, .header-right { animation-delay: .1s; }

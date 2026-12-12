@@ -1303,7 +1303,7 @@
 
     const staticPageLang = document.documentElement.getAttribute('data-static-lang');
     const cookieLangMatch = document.cookie.match(/(?:^|; )svk_lang=([a-z]{2})/);
-    let currentLang = staticPageLang || localStorage.getItem('sverkaus-lang') || (cookieLangMatch && cookieLangMatch[1]) || 'en';
+    let currentLang = staticPageLang || (cookieLangMatch && cookieLangMatch[1]) || localStorage.getItem('sverkaus-lang') || 'en';
     if (!translations[currentLang]) currentLang = 'en';
 
     // =========================================================
@@ -1446,6 +1446,8 @@
             const chooseLang = (e) => {
                 e.stopPropagation();
                 const targetLang = opt.getAttribute('data-value') || 'en';
+                // Same cookie as the language rows on the rest of the site, so the latest choice wins everywhere.
+                document.cookie = 'svk_lang=' + targetLang + '; path=/; max-age=31536000; SameSite=Lax';
                 const path = window.location.pathname;
                 const isSpecPage = /^\/(methodology|compare|domains|formats|privacy)(\.html)?\/?$/.test(path);
                 const localizedOverview = { de: '/de', pl: '/pl', uk: '/uk', ru: '/ru', zh: '/zh', ko: '/ko' };

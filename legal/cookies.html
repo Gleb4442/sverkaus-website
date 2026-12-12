@@ -174,7 +174,7 @@
 
         <h2 id="summary"><span class="n">01</span>Summary</h2>
 <ul>
-            <li>We set <strong>one cookie</strong>, <code>svk_lang</code>, only when you pick a language in the footer. It remembers that language and nothing else.</li>
+            <li>We set <strong>one cookie</strong>, <code>svk_lang</code>, only when you pick a language in one of the site’s language rows (in the menu or the footer) or in the Careers language menu. It records that language and nothing else.</li>
             <li>We use <strong>no analytics, advertising pixels, social media plugins or other tracking</strong>.</li>
             <li>The site also stores <strong>two small entries</strong> in your browser’s storage, which never leave your device and are not used to recognise you.</li>
             <li>Our pages load fonts from <strong>Google Fonts</strong>, which means Google receives your IP address (see section 05).</li>
@@ -189,14 +189,14 @@
             <table>
                 <thead><tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Where</th><th scope="col">Purpose</th><th scope="col">Duration</th><th scope="col">Value</th></tr></thead>
                 <tbody>
-                <tr><td><code>svk_lang</code></td><td>Cookie, first-party</td><td>Set when you choose a language in the footer language row; read by our host when you open the home page or a main page</td><td>Remembers the language you chose, so you are sent to that language version next time</td><td>1 year, or until you delete it</td><td>A language code, e.g. <code>de</code></td></tr>
+                <tr><td><code>svk_lang</code></td><td>Cookie, first-party</td><td>Set when you choose a language in a site language row or the Careers language menu; sent to our host with page requests, and read by the Careers page script when that page has no stored language</td><td>Records that you chose a language yourself, so the home page no longer sends you to a language version based on your browser’s language settings; the Careers page opens in the saved language</td><td>1 year, or until you delete it</td><td>A language code, e.g. <code>de</code></td></tr>
                 <tr><td><code>sverkaus-intro-done</code></td><td>Session storage, first-party</td><td>Read on all main pages; written after the intro animation plays</td><td>Remembers that the intro animation has already played in this tab, so it is not replayed on every page</td><td>Until you close the tab or window</td><td><code>true</code></td></tr>
                 <tr><td><code>sverkaus-lang</code></td><td>Local storage, first-party</td><td>Careers page</td><td>Remembers the language selected in the language menu on that page</td><td>Until you clear your browser’s site data</td><td>A language code, e.g. <code>en</code></td></tr>
                 </tbody>
             </table>
         </div>
         <p class="legal-table-hint">Swipe the table sideways to see all columns →</p>
-        <p>On the localized pages (for example <a href="/de">/de</a>) the language is also part of the web address. The <code>svk_lang</code> cookie only matters when you later open an address without a language, such as the home page.</p>
+        <p>On the localized pages (for example <a href="/de">/de</a>) the language is also part of the web address. The <code>svk_lang</code> cookie only matters when you later open an address without a language, such as the home page: it stops the automatic choice by browser language, and the page opens in English unless you pick another language.</p>
 
         <h2 id="not-used"><span class="n">04</span>What we do not use</h2>
 <ul>

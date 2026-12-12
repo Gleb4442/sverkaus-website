@@ -166,9 +166,13 @@ def build(lang, table, trans, by_en):
 FAQ_RE = re.compile(r'<details class="geo-faq-item">\s*<summary>(.*?)</summary>\s*<div class="geo-faq-answer">(.*?)</div>', re.S)
 
 
+# A closing sentence that is only a link ("Full description.") reads as a fragment in plain text.
+LINK_TAIL_RE = re.compile(r'\s*<a\b[^>]*>[^<]*</a>\s*[.。]?\s*$')
+
+
 def faq_entities(body):
     return [{'@type': 'Question', 'name': plain(q).strip(),
-             'acceptedAnswer': {'@type': 'Answer', 'text': re.sub(r'\s+', ' ', plain(a)).strip()}}
+             'acceptedAnswer': {'@type': 'Answer', 'text': re.sub(r'\s+', ' ', plain(LINK_TAIL_RE.sub('', a.strip()))).strip()}}
             for q, a in FAQ_RE.findall(body)]
 
 

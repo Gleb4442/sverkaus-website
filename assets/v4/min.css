@@ -420,7 +420,8 @@ html.js-mn .mn-lines li.lit { opacity: 1; }
 /* Print and full-page captures: every section at full strength, nothing waiting for a scroll */
 @media print {
     html.js-mn .mn-lines li, .loop.js-loop .loop-step, .loop.js-loop .loop-back { opacity: 1 !important; filter: none !important; transform: none !important; }
-    .lab-name, .hero-headline, .hero-sub, .hero-cta-pills, .ask, .bottom-projects { opacity: 1 !important; animation: none !important; }
+    .loop.js-loop .loop-back .loop-arc { clip-path: none !important; }
+    .brand-link, .nav-tabs, .header-right, .lab-name, .hero-headline, .hero-sub, .hero-cta-pills, .ask, .aud-pick, .bottom-projects { opacity: 1 !important; animation: none !important; }
 }
 
 /* Home: question form in the closing section (the header "Scope a Pilot" button lands here) */

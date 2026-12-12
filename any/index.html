@@ -24,7 +24,7 @@
       <a class="nav-link" href="#how" data-t="nav.how">Как работает</a>
       <a class="nav-link" href="#agent" data-t="nav.agent">Агент</a>
       <a class="nav-link" href="#apps" data-t="nav.apps">Приложения</a>
-      <a class="nav-link" href="#price" data-t="nav.price">Цены</a>
+      <a class="nav-link" href="#price" data-t="nav.price">Бесплатно</a>
     </nav>
     <button class="lang" id="lang" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="lang-menu" aria-label="Язык" data-ta="lang"><span id="lang-code">RU</span></button>
     <a class="btn btn-sm dl-btn" href="https://github.com/Gleb4442/any-releases/releases/download/v2.1.2/any-2.1.2.dmg" data-t="nav.dl">Скачать</a>
@@ -48,7 +48,7 @@
       <h1 data-th="hero.h1">Нажмите. Скажите.<br>Готово.</h1>
       <p class="lede" data-t="hero.lede">Диктовка для Mac. Зажмите fn, говорите, отпустите — текст уже под курсором.</p>
       <a class="btn dl-btn" href="https://github.com/Gleb4442/any-releases/releases/download/v2.1.2/any-2.1.2.dmg" data-t="hero.cta">Скачать для Mac</a>
-      <p class="fine" data-t="hero.fine">30 дней бесплатно · без карты · macOS 14+ · Apple Silicon</p>
+      <p class="fine" data-t="hero.fine">Бесплатно навсегда · macOS 14+ · Apple Silicon</p>
     </div>
     <div class="stage" id="stage" data-state="idle" role="img" aria-label="Клавиша fn зажата: слова появляются в поле ввода; клавишу отпускают — текст остаётся в поле" data-ta="hero.aria">
       <div class="win-float">
@@ -111,41 +111,14 @@
   </section>
 
   <section class="price" id="price">
-    <h2 class="title" data-t="pr.title">30 дней бесплатно.</h2>
-    <p class="price-sub" data-t="pr.sub">Без карты. Потом — один из двух планов.</p>
-    <div class="buy glass" id="buy" data-plan="life" data-blur="12">
-      <div class="seg" role="tablist" aria-label="Lifetime / Monthly">
-        <span class="seg-ind" aria-hidden="true"></span>
-        <button type="button" role="tab" aria-selected="true" data-plan="life">Lifetime</button>
-        <button type="button" role="tab" aria-selected="false" data-plan="month">Monthly</button>
-      </div>
-      <div class="panes">
-        <div class="pane" data-plan="life">
-          <p class="amount">$11.99<small data-t="pr.once">один раз</small><span class="tag" data-t="pr.tag">Выгоднее</span></p>
-          <p class="anchor" data-t="pr.anchor">Как 6 месяцев подписки</p>
-          <ul class="ticks">
-            <li data-t="pr.l1">Навсегда на 1 Mac</li>
-            <li data-t="pr.l2">Все обновления включены</li>
-            <li data-t="pr.l3">Агент прямо в поле ввода</li>
-            <li data-t="pr.l4">Распознавание без интернета</li>
-            <li data-t="pr.l5">Возврат в течение 14 дней</li>
-          </ul>
-        </div>
-        <div class="pane" data-plan="month" aria-hidden="true">
-          <p class="amount">$1.99<small data-t="pr.month">/ мес</small></p>
-          <p class="anchor" data-t="pr.year">$23.88 в год</p>
-          <ul class="ticks">
-            <li data-t="pr.m1">Полный доступ на 1 Mac</li>
-            <li data-t="pr.m2">Агент прямо в поле ввода</li>
-            <li data-t="pr.m3">Распознавание без интернета</li>
-            <li data-t="pr.m4">Отмена в любой момент</li>
-            <li data-t="pr.m5">Возврат последнего платежа за 14 дней</li>
-          </ul>
-        </div>
-      </div>
-      <a class="btn dl-btn" href="https://github.com/Gleb4442/any-releases/releases/download/v2.1.2/any-2.1.2.dmg" data-t="pr.cta">Скачать бесплатно</a>
-      <p class="fine" data-t="pr.fine">Покупка внутри приложения, когда решите.</p>
+    <h2 class="title" data-t="pr.title">Сколько стоит год диктовки?</h2>
+    <div class="yr">
+      <div class="yr-row"><span>Typeless</span><span class="yr-track"><span class="yr-fill" style="--w:100%"></span></span><b>$360</b></div>
+      <div class="yr-row"><span>Wispr Flow</span><span class="yr-track"><span class="yr-fill" style="--w:50%"></span></span><b>$180</b></div>
+      <div class="yr-row"><span>Willow Voice</span><span class="yr-track"><span class="yr-fill" style="--w:50%"></span></span><b>$180</b></div>
+      <div class="yr-row yr-us"><span>any</span><span class="yr-track"><a class="yr-get dl-btn" href="https://github.com/Gleb4442/any-releases/releases/download/v2.1.2/any-2.1.2.dmg"><span data-t="pr.cta">Скачать бесплатно</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3.5 8.5 8 13l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></span><b>$0</b></div>
     </div>
+    <p class="yr-note" data-t="pr.note">При помесячной оплате, цены на 11.12.2026</p>
   </section>
 </main>
 
@@ -156,7 +129,7 @@
       <a href="#how" data-t="nav.how">Как работает</a>
       <a href="#agent" data-t="nav.agent">Агент</a>
       <a href="#apps" data-t="nav.apps">Приложения</a>
-      <a href="#price" data-t="nav.price">Цены</a>
+      <a href="#price" data-t="nav.price">Бесплатно</a>
     </nav>
     <nav class="ft-col" aria-labelledby="ft-hs">
       <h3 id="ft-hs" data-t="ft.hs">Поддержка</h3>
@@ -174,7 +147,6 @@
   </div>
   <div class="ft-base">
     <p data-t="ft.c">© 2026 Hleb Hosha, Украина</p>
-    <p data-th="ft.pay2">Платежи обрабатывает <a href="https://creem.io" target="_blank" rel="noopener">Creem</a> (Merchant of Record)</p>
   </div>
   <p class="ft-fine" data-th="ft.fine">Сексуальный контент в any запрещён (<a href='/any/terms'>Условия, §5</a>). Mac — товарный знак Apple Inc.; any не связан с Apple и другими показанными компаниями.</p>
   <div class="ft-mark" aria-hidden="true">

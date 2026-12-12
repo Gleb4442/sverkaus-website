@@ -393,6 +393,13 @@
   });
 
   /* ---------- Price: Lifetime / Monthly ---------- */
+  var yr = document.querySelector(".yr");
+  if (yr) {
+    if ("IntersectionObserver" in window) {
+      var yrObs = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { yr.classList.add("in"); yrObs.disconnect(); } }, { threshold: 0.4 });
+      yrObs.observe(yr);
+    } else yr.classList.add("in");
+  }
   var buy = $("buy");
   if (buy) qsa(".seg button", buy).forEach(function (b) {
     b.addEventListener("click", function () {

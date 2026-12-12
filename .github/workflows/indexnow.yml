@@ -1,0 +1,55 @@
+# Tells Bing and other IndexNow search engines about changed pages
+# after each push to main, once Vercel has finished deploying it.
+name: IndexNow
+
+on:
+  push:
+    branches: [main]
+    paths: ["**.html", "sitemap.xml"]
+  workflow_dispatch: # run by hand to send every page in sitemap.xml
+
+permissions:
+  contents: read
+  statuses: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Wait for the Vercel deploy of this commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 40); do
+            state=$(gh api "repos/${{ github.repository }}/commits/${{ github.sha }}/status" \
+              --jq '[.statuses[] | select(.context == "Vercel")][0].state // "missing"')
+            echo "Vercel: $state"
+            case "$state" in
+              success) exit 0 ;;
+              failure|error) echo "Deploy failed, nothing to send"; exit 1 ;;
+            esac
+            sleep 15
+          done
+          echo "Deploy did not finish in 10 minutes"; exit 1
+
+      - name: Send changed pages to IndexNow
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] \
+             || [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then
+            python3 tools/indexnow.py
+          else
+            git diff --name-only "$BEFORE" "${{ github.sha }}" > changed.txt
+            cat changed.txt
+            xargs -r -a changed.txt python3 tools/indexnow.py --files
+          fi

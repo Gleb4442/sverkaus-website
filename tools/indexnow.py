@@ -5,6 +5,11 @@ that sverkaus.com pages are new or changed.
 Run after a deploy, once the live site serves the key file:
     python3 tools/indexnow.py            # every URL in sitemap.xml
     python3 tools/indexnow.py /methodology /ru/methodology
+    python3 tools/indexnow.py --files ru/index.html careers.html
+        # changed files from the repo; only pages in sitemap.xml are sent
+
+The GitHub workflow .github/workflows/indexnow.yml runs this after each
+push to main.
 
 The key below must match the file <key>.txt in the site root.
 """
@@ -24,8 +29,26 @@ def sitemap_urls():
     return re.findall(r"<loc>([^<]+)</loc>", text)
 
 
+def file_to_url(path):
+    path = path.strip().lstrip("./")
+    if not path.endswith(".html"):
+        return None
+    path = path[: -len(".html")]
+    if path == "index":
+        return f"https://{HOST}/"
+    if path.endswith("/index"):
+        path = path[: -len("/index")]
+    return f"https://{HOST}/{path}"
+
+
 def main(args):
-    if args:
+    if args and args[0] == "--files":
+        listed = set(sitemap_urls())
+        urls = sorted({u for u in map(file_to_url, args[1:]) if u in listed})
+        if not urls:
+            print("No sitemap pages changed, nothing to send")
+            return
+    elif args:
         urls = [f"https://{HOST}{a if a.startswith('/') else '/' + a}" for a in args]
     else:
         urls = sitemap_urls()

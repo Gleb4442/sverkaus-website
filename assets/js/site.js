@@ -185,7 +185,7 @@
         },
         uk: {
             tagline: "Бойові фізичні дані з реальних робочих змін",
-            nav: { overview: "Огляд", specs: "Спеки", partners: "Партнери", careers: "Кар'єра" },
+            nav: { overview: "Огляд", specs: "Специфікації", partners: "Партнери", careers: "Кар'єра" },
             ui: { details: "Деталі", close: "Згорнути" },
             hero: {
                 labName: "Physical AI Дата-лабораторія",
@@ -896,7 +896,7 @@
             }
         },
         ru: {
-            nav: { overview: "Обзор", specs: "Спеки", partners: "Партнёры", careers: "Карьера" },
+            nav: { overview: "Обзор", specs: "Спецификации", partners: "Партнёры", careers: "Карьера" },
             ui: { details: "Подробнее", close: "Свернуть" },
             contact: {
                 nameLabel: "Имя и команда",

@@ -3532,3 +3532,12 @@ html.intro-done .star-eye-wink { opacity: 0 !important; }
     margin-top: 28px;
     border-left-color: #0f172a;
 }
+
+/* Cyrillic (UA/RU): Outfit and Plus Jakarta Sans have no Cyrillic glyphs.
+   Fall back to Montserrat / Manrope, same as v3.css does for the localized pages. */
+html[lang="uk"], html[lang="ru"] {
+    --font-display: 'Outfit', 'Montserrat', sans-serif;
+    --font-body: 'Plus Jakarta Sans', 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+html[lang="uk"] :is(.select-option, .pill-btn, .pilot-step-title, .vacancy-title, .partner-submit-btn, .careers-title),
+html[lang="ru"] :is(.select-option, .pill-btn, .pilot-step-title, .vacancy-title, .partner-submit-btn, .careers-title) { font-family: var(--font-display); }

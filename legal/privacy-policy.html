@@ -32,7 +32,7 @@
           "name": "Privacy Policy — Sverkaus",
           "description": "How Sverkaus handles personal data on sverkaus.com and in inquiries and job applications: what we collect, why, legal bases, processors, transfers, retention and your GDPR rights.",
           "inLanguage": "en",
-          "dateModified": "2026-12-04",
+          "dateModified": "2026-12-12",
           "isPartOf": {
             "@id": "https://www.sverkaus.com/#website"
           },
@@ -81,7 +81,7 @@
             document.documentElement.classList.add('intro-done');
         }
     </script>
-    <link rel="stylesheet" href="/assets/css/site.css?v=20261128c">
+    <link rel="stylesheet" href="/assets/css/site.css?v=20261212a">
     <link rel="stylesheet" href="/assets/v3/v3.css?v=8">
     <link rel="stylesheet" href="/assets/v3/legal.css?v=1">
 </head>
@@ -152,11 +152,11 @@
         <p class="lab-name">Legal · Privacy</p>
         <h1 class="hero-headline">Privacy Policy.</h1>
         <p class="hero-sub">How we handle personal data on this website and when you contact us.</p>
-        <div class="legal-meta"><span class="legal-pill">Last updated <b>4 December 2026</b></span><span class="legal-pill">English</span></div>
+        <div class="legal-meta"><span class="legal-pill">Last updated <b>12 December 2026</b></span><span class="legal-pill">English</span></div>
     </section>
 
     <article class="legal-doc">
-<div class="legal-callout"><strong>In short:</strong> we use the details you send us only to respond to your inquiry or application. No cookies, no analytics, no tracking. Workplace and participant recording is covered separately by signed site agreements and consent forms; see <a href="/privacy">Workplace Privacy &amp; GDPR</a>.</div>
+<div class="legal-callout"><strong>In short:</strong> we use the details you send us only to respond to your inquiry or application. No analytics, no tracking; one cookie only remembers the language you choose. Workplace and participant recording is covered separately by signed site agreements and consent forms; see <a href="/privacy">Workplace Privacy &amp; GDPR</a>.</div>
 
         <nav class="legal-toc" aria-label="Contents">
             <div class="legal-toc-title">Contents</div>
@@ -217,12 +217,13 @@
         <p>Whenever you open a page, your browser sends technical information that our hosting provider, Vercel, processes in order to deliver the page and protect the service: your <strong>IP address</strong>, the date and time of the request, the page or file requested, the referring page, your browser and operating system (user agent), and the response status. We do not use this data to identify you or combine it with other data.</p>
 
         <h3>Browser storage</h3>
-        <p>We set <strong>no cookies</strong> and use <strong>no analytics, advertising or tracking tools</strong>. The site stores two small entries in your browser:</p>
+        <p>We use <strong>no analytics, advertising or tracking tools</strong>. We set one cookie and store two small entries in your browser:</p>
         <ul>
+            <li><code>svk_lang</code> (cookie, 1 year): set only when you choose a language in one of the site’s language rows or the Careers language menu. It records that you chose a language yourself, so the home page no longer sends you to a language version based on your browser’s settings, and the Careers page opens in that language.</li>
             <li><code>sverkaus-intro-done</code> (session storage): remembers that the intro animation has already played in this tab. It is deleted when you close the tab.</li>
             <li><code>sverkaus-lang</code> (local storage), only on the Careers page: remembers the language selected in the language menu on that page.</li>
         </ul>
-        <p>These entries stay in your browser and are not sent to us. See the <a href="/legal/cookies">Cookie &amp; Storage Notice</a> for details.</p>
+        <p>The two storage entries stay in your browser and are not sent to us; the language cookie is sent to our host only to pick the right language version. See the <a href="/legal/cookies">Cookie &amp; Storage Notice</a> for details.</p>
 
         <h3>Fonts</h3>
         <p>Our pages load fonts from Google Fonts. To deliver them, your browser connects to Google’s servers (<code>fonts.googleapis.com</code> and <code>fonts.gstatic.com</code>), which receive your IP address and standard request data such as your user agent and the page you are on.</p>
@@ -238,7 +239,7 @@
                 <tr><td>Business relationship that follows</td><td>Performing an agreement we conclude with you or your company</td><td>Art. 6(1)(b) GDPR; for contacts at a company, Art. 6(1)(f)</td></tr>
                 <tr><td>Server logs</td><td>Delivering the website, keeping it secure and available, finding errors and preventing abuse</td><td>Art. 6(1)(f) GDPR: legitimate interest in a secure, working website</td></tr>
                 <tr><td>Anti-spam field</td><td>Filtering automated spam submissions</td><td>Art. 6(1)(f) GDPR: legitimate interest in a usable inbox</td></tr>
-                <tr><td>Browser storage</td><td>Not replaying the intro animation; remembering your language choice on some pages</td><td>Art. 6(1)(f) GDPR. Storage on your device is limited to what is technically necessary for the function you use (Art. 5(3) ePrivacy Directive; in Germany § 25(2) no. 2 TDDDG)</td></tr>
+                <tr><td>Browser storage and the language cookie</td><td>Not replaying the intro animation; remembering the language you chose</td><td>Art. 6(1)(f) GDPR. Storage on your device is limited to what is technically necessary for the function you use (Art. 5(3) ePrivacy Directive; in Germany § 25(2) no. 2 TDDDG)</td></tr>
                 <tr><td>Google Fonts</td><td>Displaying the website consistently in its typefaces</td><td>Art. 6(1)(f) GDPR: legitimate interest in a consistent, legible presentation</td></tr>
                 <tr><td>Retention records required by law</td><td>Meeting statutory commercial and tax record-keeping duties</td><td>Art. 6(1)(c) GDPR</td></tr>
                 <tr><td>Legal claims</td><td>Establishing, exercising or defending legal claims</td><td>Art. 6(1)(f) GDPR</td></tr>
@@ -284,7 +285,7 @@
                 <tr><td>Job applications not leading to an engagement</td><td>6 months after the end of the selection process, unless you agree that we keep your details longer for future roles (then up to 24 months, and you can withdraw that consent at any time)</td></tr>
                 <tr><td>Server logs</td><td>We keep no copies of our own; Vercel deletes them automatically after a short rolling period (no longer than 30 days)</td></tr>
                 <tr><td>Spam caught by the anti-spam field</td><td>Not forwarded and not stored</td></tr>
-                <tr><td>Browser storage</td><td><code>sverkaus-intro-done</code>: until you close the tab. <code>sverkaus-lang</code>: until you clear your browser’s site data</td></tr>
+                <tr><td>Browser storage</td><td><code>svk_lang</code> cookie: 1 year, or until you delete it. <code>sverkaus-intro-done</code>: until you close the tab. <code>sverkaus-lang</code>: until you clear your browser’s site data</td></tr>
                 </tbody>
             </table>
         </div>
@@ -316,7 +317,7 @@
 
         <h2 id="changes"><span class="n">12</span>Changes to this policy</h2>
 <p>We update this policy when our website, our service providers or the law change. The “Last updated” date at the top shows when it last changed; for significant changes we will also point this out on this page. Earlier versions are available on request.</p>
-        <p><strong>Last updated:</strong> 4 December 2026.</p>
+        <p><strong>Last updated:</strong> 12 December 2026.</p>
 
         <h2 id="contact"><span class="n">13</span>Contact</h2>
 <p>Questions about this policy or your data: <a href="mailto:gleb@sverkaus.com">gleb@sverkaus.com</a>.</p>
@@ -373,6 +374,6 @@
         <p class="footer-trading-note">Sverkaus Physical AI Data Lab</p>
     </div>
 </footer>
-<script src="/assets/v3/v3.js?v=14"></script>
+<script src="/assets/v3/v3.js?v=16"></script>
 </body>
 </html>

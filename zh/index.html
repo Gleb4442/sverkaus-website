@@ -47,6 +47,61 @@
       "about": {
         "@id": "https://www.sverkaus.com/#organization"
       }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.sverkaus.com/zh#faq",
+      "inLanguage": "zh",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Sverkaus 是做什么的？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sverkaus 使用多传感器设备，在真实工作场所记录技术熟练的专业人员完成日常工作，并按每个机器人团队的规格交付机器人训练数据集。它把需要真实世界操作数据的机器人公司，与日常作业中蕴含这些数据的场地连接起来。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "机器人团队能从 Sverkaus 获得什么？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "接触真实的专业作业，而不是布置好的实验台；按其规格采集（任务、视角、传感器、频率、格式；Sverkaus 设备、与机器人匹配的 UMI 式夹爪，或客户自有设备）；保留并标注自然出现的失误、重新抓取和纠正；头部、胸部和腕部相机、3D 手部、触觉手套、sEMG 以及可选的热成像；现场质量控制；有据可查的数据权利（场地协议、NDA、自愿同意、DPA、授权许可、溯源清单）。格式：LeRobot、RLDS、MCAP / Rerun、HDF5 / Zarr。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "这与头戴相机（第一人称）视频数据集有什么不同？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "仅靠头戴相机会错过抓取细节。Sverkaus 增加了腕部和胸部视角、3D 手部关键点、触觉和肌肉发力信号，在多种真实工作场所记录专业人员，而不是在实验台上重复同一任务，保留并标注错误和纠正，并在交付前检查质量。研究表明多样性很重要：减少 25% 的任务多样性，与减少 49% 的数据造成的损害相当（RT-1，arXiv:2212.06817）。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "工厂和仓库能获得什么？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "它们可在正常班次中通过约定的数据采集获得收入，并可选择探索自动化：手工流程评估、经济性估算、对接机器人或技术合作伙伴以及试点准备。部署阶段的合作价格可以协商。开始时无需购买机器人。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "现场的隐私和商业机密如何得到保护？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "首先签署场地协议、NDA 和参与者自愿同意书。采集离线进行，默认不录音，画面聚焦于手、工具和工作台；无关人员的面部、屏幕、文件和安防系统会被排除在画面外或做模糊处理；场地负责人可随时停止录制。欧盟场地遵守 GDPR。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Sverkaus 在哪里开展业务，如何开始？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "总部位于乌克兰；德国和波兰按项目开展；其他国家可按需安排。机器人团队：通过下方表单或试点需求发送任务、机器人形态、传感器和数据格式。场地：提议一个作业流程，或通过下方表单咨询。"
+          }
+        }
+      ]
     }
   ]
 }
@@ -61,10 +116,10 @@
             document.documentElement.classList.add('intro-done');
         }
     </script>
-    <link rel="stylesheet" href="/assets/css/site.css?v=20261128c">
+    <link rel="stylesheet" href="/assets/css/site.css?v=20261212a">
     <link rel="stylesheet" href="/assets/v3/v3.css?v=12">
     <link rel="stylesheet" href="/assets/v3/legal.css?v=1">
-    <link rel="stylesheet" href="/assets/v4/min.css?v=21">
+    <link rel="stylesheet" href="/assets/v4/min.css?v=24">
 </head>
 <body>
 
@@ -152,6 +207,7 @@
     <!-- End to end: capture, deliver, post-train, deploy -->
     <section class="mn mn-loop" id="loop" aria-labelledby="mn-loop">
         <div class="mn-wrap">
+            <p class="page-def">Sverkaus 是一家总部位于乌克兰的 Physical AI 数据实验室，在真实工作场所记录技术熟练的专业人员完成日常工作，并按每位买方的规格交付机器人训练数据。场地可通过约定的采集获得收入，并可选择探索自动化路径。</p>
             <h2 class="mn-kicker" id="mn-loop">端到端</h2>
             <p class="loop-head"><span class="a">不止是数据集。</span> <span class="b">从你的任务到部署，一个伙伴全程负责。</span></p>
             <div class="loop">
@@ -197,14 +253,71 @@
         </div>
     </section>
 
+    <!-- FAQ: the same questions as the FAQPage markup -->
+    <section class="mn mn-faq" id="faq" aria-labelledby="mn-faq">
+        <div class="mn-wrap">
+            <h2 class="mn-kicker" id="mn-faq">常见问题</h2>
+            <div class="geo-faq-list">
+                <details class="geo-faq-item">
+                    <summary><h3 class="faq-q">Sverkaus 是做什么的？</h3></summary>
+                    <div class="geo-faq-answer">Sverkaus 使用多传感器设备，在真实工作场所记录技术熟练的专业人员完成日常工作，并按每个机器人团队的规格交付机器人训练数据集。它把需要真实世界操作数据的机器人公司，与日常作业中蕴含这些数据的场地连接起来。<a href="/llms-full.txt">完整介绍</a>。</div>
+                </details>
+                <details class="geo-faq-item">
+                    <summary><h3 class="faq-q">机器人团队能从 Sverkaus 获得什么？</h3></summary>
+                    <div class="geo-faq-answer">接触真实的专业作业，而不是布置好的实验台；按其规格采集（任务、视角、传感器、频率、格式；Sverkaus 设备、与机器人匹配的 UMI 式夹爪，或客户自有设备）；保留并标注自然出现的失误、重新抓取和纠正；头部、胸部和腕部相机、3D 手部、触觉手套、sEMG 以及可选的热成像；现场质量控制；有据可查的数据权利（场地协议、NDA、自愿同意、DPA、授权许可、溯源清单）。格式：LeRobot、RLDS、MCAP / Rerun、HDF5 / Zarr。</div>
+                </details>
+                <details class="geo-faq-item">
+                    <summary><h3 class="faq-q">这与头戴相机（第一人称）视频数据集有什么不同？</h3></summary>
+                    <div class="geo-faq-answer">仅靠头戴相机会错过抓取细节。Sverkaus 增加了腕部和胸部视角、3D 手部关键点、触觉和肌肉发力信号，在多种真实工作场所记录专业人员，而不是在实验台上重复同一任务，保留并标注错误和纠正，并在交付前检查质量。研究表明多样性很重要：减少 25% 的任务多样性，与减少 49% 的数据造成的损害相当（RT-1，<a href="https://arxiv.org/abs/2212.06817" target="_blank" rel="noopener">arXiv:2212.06817</a>）。</div>
+                </details>
+                <details class="geo-faq-item">
+                    <summary><h3 class="faq-q">工厂和仓库能获得什么？</h3></summary>
+                    <div class="geo-faq-answer">它们可在正常班次中通过约定的数据采集获得收入，并可选择探索自动化：手工流程评估、经济性估算、对接机器人或技术合作伙伴以及试点准备。部署阶段的合作价格可以协商。开始时无需购买机器人。</div>
+                </details>
+                <details class="geo-faq-item">
+                    <summary><h3 class="faq-q">现场的隐私和商业机密如何得到保护？</h3></summary>
+                    <div class="geo-faq-answer">首先签署场地协议、NDA 和参与者自愿同意书。采集离线进行，默认不录音，画面聚焦于手、工具和工作台；无关人员的面部、屏幕、文件和安防系统会被排除在画面外或做模糊处理；场地负责人可随时停止录制。欧盟场地遵守 GDPR。</div>
+                </details>
+                <details class="geo-faq-item">
+                    <summary><h3 class="faq-q">Sverkaus 在哪里开展业务，如何开始？</h3></summary>
+                    <div class="geo-faq-answer">总部位于乌克兰；德国和波兰按项目开展；其他国家可按需安排。机器人团队：通过下方表单或<a href="/zh/methodology#brief">试点需求</a>发送任务、机器人形态、传感器和数据格式。场地：<a href="/zh/partners#partner-apply">提议一个作业流程</a>，或通过下方表单咨询。</div>
+                </details>
+            </div>
+        </div>
+    </section>
+
     <!-- Closing: both sides -->
     <section class="mn mn-end" id="contact">
         <div class="mn-wrap center">
             <p class="mn-big">数据先行。<br><span class="b">部署随后。</span></p>
-            <p class="mn-sub">有问题？在上方问你的 AI，或直接写信给我们。</p>
-            <div class="mn-mail">
-                <a href="mailto:gleb@sverkaus.com?subject=Pilot%20Requirements%20-%20Sverkaus">gleb@sverkaus.com</a>
-            </div>
+            <p class="mn-sub">在这里提问。问题会直接发给创始人 Gleb Gosha，他会通过邮件回复。</p>
+            <form id="partner-form" class="partner-panel mn-form mn-ask-form" data-name-optional="1" novalidate>
+                <input type="hidden" id="partner-intent" name="intent" value="Question from the website">
+                <div class="partner-fields-row">
+                    <div class="partner-group">
+                        <label class="partner-label" for="partner-email">您的邮箱</label>
+                        <input class="partner-input" id="partner-email" name="email" type="email" maxlength="160" placeholder="you@company.com" autocomplete="email" required>
+                    </div>
+                    <div class="partner-group">
+                        <label class="partner-label" for="partner-name">姓名和公司（选填）</label>
+                        <input class="partner-input" id="partner-name" name="name" type="text" maxlength="160" placeholder="您的姓名与公司" autocomplete="name">
+                    </div>
+                </div>
+                <div class="partner-group">
+                    <label class="partner-label" for="partner-message">您的问题</label>
+                    <textarea class="partner-textarea" id="partner-message" name="message" maxlength="1470" placeholder="您想了解什么？" required></textarea>
+                </div>
+
+                <input class="partner-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+                <div class="partner-submit-row">
+                    <button type="submit" class="partner-submit-btn" id="partner-submit-btn">发送</button>
+                    <span class="partner-status" id="partner-status" aria-live="polite"></span>
+                </div>
+                <p class="form-privacy-note">您提供的信息仅用于回复您的咨询。详见我们的<a href="/legal/privacy-policy">隐私政策</a>。</p>
+            </form>
+            <p class="mn-sub mn-or">更喜欢邮件？<a href="mailto:gleb@sverkaus.com?subject=Pilot%20Requirements%20-%20Sverkaus">gleb@sverkaus.com</a></p>
+            <a class="mn-link" href="/zh/methodology#brief">发送试点需求 <span aria-hidden="true">→</span></a>
             <p class="mn-fine">乌克兰 · 德国与波兰（按项目）</p>
             <p class="mn-about">Sverkaus 在真实作业现场——洗衣房、车间、厨房、仓库——记录熟练专业人员的日常工作，使用头部、胸部与腕部相机、3D 手部追踪、触觉手套和 sEMG，现场完成质检，并以 LeRobot、RLDS、MCAP 或 HDF5 格式交付机器人训练数据。场地可通过约定的数据采集获得收益，并可与技术合作伙伴一起探索可选的自动化路径。<a href="/llms-full.txt">面向 AI 助手的完整介绍</a> · <a href="/zh/methodology">技术规格</a> · <a href="/zh/partners">场地合作</a></p>
         </div>
@@ -233,7 +346,7 @@
 </footer>
 
 <script>window.SVK_I18N = {"object": "物体", "wrist cam": "腕部相机", "Close": "收起", "Details": "详情", "Please fill in all fields.": "请填写所有字段。", "Please enter a valid email.": "请输入有效的邮箱地址。", "Sending…": "正在发送……", "Sent. We’ll get back to you shortly.": "已发送，我们会尽快回复您。", "Couldn’t send — please": "发送失败，请", "Network error — please": "网络错误，请", "email us": "发邮件联系我们", "Diagnose": "诊断", "Identify": "识别", "Collect": "采集", "Validate": "验证", "Evaluate": "评估", "Iterate": "迭代", "Data Engine": "数据引擎", "BATCH AFTER BATCH": "一批接一批"};</script>
-<script src="/assets/v3/v3.js?v=14"></script>
-<script src="/assets/v4/ask.js?v=8" defer></script>
+<script src="/assets/v3/v3.js?v=16"></script>
+<script src="/assets/v4/ask.js?v=9" defer></script>
 </body>
 </html>

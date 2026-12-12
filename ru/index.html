@@ -47,6 +47,61 @@
       "about": {
         "@id": "https://www.sverkaus.com/#organization"
       }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.sverkaus.com/ru#faq",
+      "inLanguage": "ru",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Чем занимается Sverkaus?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sverkaus записывает квалифицированных специалистов во время их обычной работы на действующих рабочих местах с помощью мультисенсорных установок и поставляет датасеты для обучения роботов по спецификации каждой команды робототехники. Компания соединяет робототехнические компании, которым нужны данные манипуляций из реального мира, с площадками, чья ежедневная работа содержит эти данные."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Что получают команды робототехники от Sverkaus?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Доступ к настоящей профессиональной работе вместо постановочных стендов; запись по их спецификации (задача, ракурсы, сенсоры, частота, формат; установка Sverkaus, захваты типа UMI под робота или собственная установка клиента); естественные срывы, перехваты и исправления сохраняются и размечаются; камеры на голове, груди и запястье, 3D-руки, тактильные перчатки, sEMG и при необходимости тепловизор; контроль качества на месте; задокументированные права на данные (договор с площадкой, NDA, добровольное согласие, DPA, лицензия, манифест происхождения). Форматы: LeRobot, RLDS, MCAP / Rerun, HDF5 / Zarr."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Чем это отличается от датасетов видео с камеры на голове (эгоцентричных)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Одна камера на голове упускает хват. Sverkaus добавляет ракурсы с запястья и груди, 3D-точки рук, сигналы касания и мышечного усилия, записывает настоящих специалистов на разных действующих рабочих местах, а не одну повторяющуюся задачу на стенде, сохраняет и размечает ошибки и исправления и проверяет качество до передачи. Исследования показывают, что разнообразие важно: сокращение разнообразия задач на 25% навредило так же, как сокращение данных на 49% (RT-1, arXiv:2212.06817)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Что получают фабрики и склады?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Они зарабатывают на согласованном сборе данных во время обычных смен и при желании могут изучить автоматизацию: анализ ручных процессов, оценку экономики, подбор робототехнических или технологических партнёров и подготовку пилота. Партнёрские цены на внедрение обсуждаются. Покупать робота для старта не нужно."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Как защищены приватность и коммерческая тайна на площадке?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Сначала подписываются договор с площадкой, NDA и добровольное согласие участников. Запись идёт офлайн, по умолчанию без звука, в кадре руки, инструменты и рабочее место; лица посторонних, экраны, документы и системы безопасности исключаются из кадра или размываются; руководитель площадки может остановить запись в любой момент. Площадки в ЕС работают по GDPR."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Где работает Sverkaus и как начать?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "База в Украине; Германия и Польша под проекты; другие страны по запросу. Командам робототехники: отправьте задачу, морфологию робота, сенсоры и формат данных через форму ниже или бриф пилота. Площадкам: предложите процесс или спросите через форму ниже."
+          }
+        }
+      ]
     }
   ]
 }
@@ -61,10 +116,10 @@
             document.documentElement.classList.add('intro-done');
         }
     </script>
-    <link rel="stylesheet" href="/assets/css/site.css?v=20261128c">
+    <link rel="stylesheet" href="/assets/css/site.css?v=20261212a">
     <link rel="stylesheet" href="/assets/v3/v3.css?v=12">
     <link rel="stylesheet" href="/assets/v3/legal.css?v=1">
-    <link rel="stylesheet" href="/assets/v4/min.css?v=21">
+    <link rel="stylesheet" href="/assets/v4/min.css?v=24">
 </head>
 <body>
 
@@ -152,6 +207,7 @@
     <!-- End to end: capture, deliver, post-train, deploy -->
     <section class="mn mn-loop" id="loop" aria-labelledby="mn-loop">
         <div class="mn-wrap">
+            <p class="page-def">Sverkaus — лаборатория данных для Physical AI из Украины, которая записывает квалифицированных специалистов во время их обычной работы на действующих рабочих местах и поставляет данные для обучения роботов по спецификации каждого заказчика. Площадки зарабатывают на согласованной записи и при желании могут изучить путь к автоматизации.</p>
             <h2 class="mn-kicker" id="mn-loop">Полный цикл</h2>
             <p class="loop-head"><span class="a">Больше, чем датасет.</span> <span class="b">Один партнёр от вашей задачи до внедрения.</span></p>
             <div class="loop">
@@ -197,14 +253,71 @@
         </div>
     </section>
 
+    <!-- FAQ: the same questions as the FAQPage markup -->
+    <section class="mn mn-faq" id="faq" aria-labelledby="mn-faq">
+        <div class="mn-wrap">
+            <h2 class="mn-kicker" id="mn-faq">Вопросы</h2>
+            <div class="geo-faq-list">
+                <details class="geo-faq-item">
+                    <summary><h3 class="faq-q">Чем занимается Sverkaus?</h3></summary>
+                    <div class="geo-faq-answer">Sverkaus записывает квалифицированных специалистов во время их обычной работы на действующих рабочих местах с помощью мультисенсорных установок и поставляет датасеты для обучения роботов по спецификации каждой команды робототехники. Компания соединяет робототехнические компании, которым нужны данные манипуляций из реального мира, с площадками, чья ежедневная работа содержит эти данные. <a href="/llms-full.txt">Полное описание</a>.</div>
+                </details>
+                <details class="geo-faq-item">
+                    <summary><h3 class="faq-q">Что получают команды робототехники от Sverkaus?</h3></summary>
+                    <div class="geo-faq-answer">Доступ к настоящей профессиональной работе вместо постановочных стендов; запись по их спецификации (задача, ракурсы, сенсоры, частота, формат; установка Sverkaus, захваты типа UMI под робота или собственная установка клиента); естественные срывы, перехваты и исправления сохраняются и размечаются; камеры на голове, груди и запястье, 3D-руки, тактильные перчатки, sEMG и при необходимости тепловизор; контроль качества на месте; задокументированные права на данные (договор с площадкой, NDA, добровольное согласие, DPA, лицензия, манифест происхождения). Форматы: LeRobot, RLDS, MCAP / Rerun, HDF5 / Zarr.</div>
+                </details>
+                <details class="geo-faq-item">
+                    <summary><h3 class="faq-q">Чем это отличается от датасетов видео с камеры на голове (эгоцентричных)?</h3></summary>
+                    <div class="geo-faq-answer">Одна камера на голове упускает хват. Sverkaus добавляет ракурсы с запястья и груди, 3D-точки рук, сигналы касания и мышечного усилия, записывает настоящих специалистов на разных действующих рабочих местах, а не одну повторяющуюся задачу на стенде, сохраняет и размечает ошибки и исправления и проверяет качество до передачи. Исследования показывают, что разнообразие важно: сокращение разнообразия задач на 25% навредило так же, как сокращение данных на 49% (RT-1, <a href="https://arxiv.org/abs/2212.06817" target="_blank" rel="noopener">arXiv:2212.06817</a>).</div>
+                </details>
+                <details class="geo-faq-item">
+                    <summary><h3 class="faq-q">Что получают фабрики и склады?</h3></summary>
+                    <div class="geo-faq-answer">Они зарабатывают на согласованном сборе данных во время обычных смен и при желании могут изучить автоматизацию: анализ ручных процессов, оценку экономики, подбор робототехнических или технологических партнёров и подготовку пилота. Партнёрские цены на внедрение обсуждаются. Покупать робота для старта не нужно.</div>
+                </details>
+                <details class="geo-faq-item">
+                    <summary><h3 class="faq-q">Как защищены приватность и коммерческая тайна на площадке?</h3></summary>
+                    <div class="geo-faq-answer">Сначала подписываются договор с площадкой, NDA и добровольное согласие участников. Запись идёт офлайн, по умолчанию без звука, в кадре руки, инструменты и рабочее место; лица посторонних, экраны, документы и системы безопасности исключаются из кадра или размываются; руководитель площадки может остановить запись в любой момент. Площадки в ЕС работают по GDPR.</div>
+                </details>
+                <details class="geo-faq-item">
+                    <summary><h3 class="faq-q">Где работает Sverkaus и как начать?</h3></summary>
+                    <div class="geo-faq-answer">База в Украине; Германия и Польша под проекты; другие страны по запросу. Командам робототехники: отправьте задачу, морфологию робота, сенсоры и формат данных через форму ниже или <a href="/ru/methodology#brief">бриф пилота</a>. Площадкам: <a href="/ru/partners#partner-apply">предложите процесс</a> или спросите через форму ниже.</div>
+                </details>
+            </div>
+        </div>
+    </section>
+
     <!-- Closing: both sides -->
     <section class="mn mn-end" id="contact">
         <div class="mn-wrap center">
             <p class="mn-big">Данные сегодня.<br><span class="b">Дальше — внедрение.</span></p>
-            <p class="mn-sub">Есть вопросы? Спросите свой ИИ выше или напишите нам напрямую.</p>
-            <div class="mn-mail">
-                <a href="mailto:gleb@sverkaus.com?subject=Pilot%20Requirements%20-%20Sverkaus">gleb@sverkaus.com</a>
-            </div>
+            <p class="mn-sub">Задайте вопрос здесь. Он придёт сразу основателю Глебу Гоше, который ответит на почту.</p>
+            <form id="partner-form" class="partner-panel mn-form mn-ask-form" data-name-optional="1" novalidate>
+                <input type="hidden" id="partner-intent" name="intent" value="Question from the website">
+                <div class="partner-fields-row">
+                    <div class="partner-group">
+                        <label class="partner-label" for="partner-email">Ваша почта</label>
+                        <input class="partner-input" id="partner-email" name="email" type="email" maxlength="160" placeholder="you@company.com" autocomplete="email" required>
+                    </div>
+                    <div class="partner-group">
+                        <label class="partner-label" for="partner-name">Имя и компания (необязательно)</label>
+                        <input class="partner-input" id="partner-name" name="name" type="text" maxlength="160" placeholder="Ваше имя и компания" autocomplete="name">
+                    </div>
+                </div>
+                <div class="partner-group">
+                    <label class="partner-label" for="partner-message">Ваш вопрос</label>
+                    <textarea class="partner-textarea" id="partner-message" name="message" maxlength="1470" placeholder="Что вы хотите узнать?" required></textarea>
+                </div>
+
+                <input class="partner-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+                <div class="partner-submit-row">
+                    <button type="submit" class="partner-submit-btn" id="partner-submit-btn">Отправить</button>
+                    <span class="partner-status" id="partner-status" aria-live="polite"></span>
+                </div>
+                <p class="form-privacy-note">Мы используем ваши данные только для ответа на ваш запрос. Подробнее — в нашей <a href="/legal/privacy-policy">Политике конфиденциальности</a>.</p>
+            </form>
+            <p class="mn-sub mn-or">Удобнее почтой? <a href="mailto:gleb@sverkaus.com?subject=Pilot%20Requirements%20-%20Sverkaus">gleb@sverkaus.com</a></p>
+            <a class="mn-link" href="/ru/methodology#brief">Отправить бриф пилота <span aria-hidden="true">→</span></a>
             <p class="mn-fine">Украина · Германия и Польша — под проект</p>
             <p class="mn-about">Sverkaus записывает, как квалифицированные специалисты выполняют свою обычную работу на действующих рабочих местах — в прачечных, мастерских, на кухнях и складах, — с помощью камер на голове, груди и запястье, 3D-трекинга рук, тактильных перчаток и sEMG, проверяет качество на месте и поставляет данные для обучения роботов в форматах LeRobot, RLDS, MCAP или HDF5. Площадки зарабатывают на согласованном сборе данных и при желании могут изучить путь к автоматизации вместе с технологическими партнерами. <a href="/llms-full.txt">Полное описание для ИИ-ассистентов</a> · <a href="/ru/methodology">Спецификации</a> · <a href="/ru/partners">Для площадок</a></p>
         </div>
@@ -233,7 +346,7 @@
 </footer>
 
 <script>window.SVK_I18N = {"object": "предмет", "wrist cam": "камера на запястье", "Close": "Свернуть", "Details": "Подробнее", "Please fill in all fields.": "Пожалуйста, заполните все поля.", "Please enter a valid email.": "Пожалуйста, введите корректный email.", "Sending…": "Отправляем…", "Sent. We’ll get back to you shortly.": "Отправлено. Мы скоро с вами свяжемся.", "Couldn’t send — please": "Не удалось отправить — пожалуйста,", "Network error — please": "Ошибка сети — пожалуйста,", "email us": "напишите нам", "Diagnose": "Диагностика", "Identify": "Выявление", "Collect": "Сбор", "Validate": "Валидация", "Evaluate": "Оценка", "Iterate": "Итерация", "Data Engine": "Движок данных", "BATCH AFTER BATCH": "ПАРТИЯ ЗА ПАРТИЕЙ"};</script>
-<script src="/assets/v3/v3.js?v=14"></script>
-<script src="/assets/v4/ask.js?v=8" defer></script>
+<script src="/assets/v3/v3.js?v=16"></script>
+<script src="/assets/v4/ask.js?v=9" defer></script>
 </body>
 </html>

@@ -148,11 +148,9 @@ def build(lang, table, trans, by_en):
             graph.append({'@type': 'BreadcrumbList', 'itemListElement': [
                 {'@type': 'ListItem', 'position': 1, 'name': 'Sverkaus', 'item': url(lang, 'index')},
                 {'@type': 'ListItem', 'position': 2, 'name': plain(title).split(' — ')[0].split(' | ')[0], 'item': url(lang, page)}]})
-        qa = re.findall(r'<details class="geo-faq-item">\s*<summary>(.*?)</summary>\s*<div class="geo-faq-answer">(.*?)</div>', body, re.S)
+        qa = faq_entities(body)
         if qa:
-            graph.append({'@type': 'FAQPage', '@id': url(lang, page) + '#faq', 'inLanguage': lang, 'mainEntity': [
-                {'@type': 'Question', 'name': plain(q).strip(), 'acceptedAnswer': {'@type': 'Answer', 'text': re.sub(r'\s+', ' ', plain(a)).strip()}}
-                for q, a in qa]})
+            graph.append({'@type': 'FAQPage', '@id': url(lang, page) + '#faq', 'inLanguage': lang, 'mainEntity': qa})
         blocks = [{'@context': 'https://schema.org', '@graph': graph}]
         ld = ''.join('    <script type="application/ld+json">\n' + json.dumps(b, ensure_ascii=False, indent=2) + '\n    </script>\n' for b in blocks)
         head = head.replace('    <link rel="icon"', ld + '    <link rel="icon"', 1)
@@ -165,12 +163,44 @@ def build(lang, table, trans, by_en):
         print(f'{lang}/{page}.html  units={len(units)} untranslated={len(left)}')
 
 
+FAQ_RE = re.compile(r'<details class="geo-faq-item">\s*<summary>(.*?)</summary>\s*<div class="geo-faq-answer">(.*?)</div>', re.S)
+
+
+# A closing sentence that is only a link ("Full description.") reads as a fragment in plain text.
+LINK_TAIL_RE = re.compile(r'\s*<a\b[^>]*>[^<]*</a>\s*[.。]?\s*$')
+
+
+def faq_entities(body):
+    return [{'@type': 'Question', 'name': plain(q).strip(),
+             'acceptedAnswer': {'@type': 'Answer', 'text': re.sub(r'\s+', ' ', plain(LINK_TAIL_RE.sub('', a.strip()))).strip()}}
+            for q, a in FAQ_RE.findall(body)]
+
+
+def sync_faq_ld(head, body):
+    """English pages: the FAQPage node in JSON-LD repeats the visible questions and answers word for word."""
+    qa = faq_entities(body)
+    if not qa:
+        return head
+    m = re.search(r'(    <script type="application/ld\+json">\n)(.*?)(\n    </script>)', head, re.S)
+    if not m:
+        return head
+    data = json.loads(m.group(2))
+    nodes = data.get('@graph', [])
+    faq = next((n for n in nodes if n.get('@type') == 'FAQPage'), None)
+    if faq is None:
+        return head
+    if faq.get('mainEntity') == qa:
+        return head
+    faq['mainEntity'] = qa
+    return head[:m.start(2)] + json.dumps(data, ensure_ascii=False, indent=2) + head[m.end(2):]
+
+
 def refresh_english():
     for page in PAGES:
         f = os.path.join(ROOT, page + '.html')
         s = open(f).read()
         b0 = s.index('<body')
-        open(f, 'w').write(set_hreflang(s[:b0], page) + set_lang_pick(s[b0:], 'en', page))
+        open(f, 'w').write(sync_faq_ld(set_hreflang(s[:b0], page), s[b0:]) + set_lang_pick(s[b0:], 'en', page))
 
 
 if __name__ == '__main__':

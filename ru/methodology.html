@@ -124,10 +124,10 @@
             document.documentElement.classList.add('intro-done');
         }
     </script>
-    <link rel="stylesheet" href="/assets/css/site.css?v=20261128c">
+    <link rel="stylesheet" href="/assets/css/site.css?v=20261212a">
     <link rel="stylesheet" href="/assets/v3/v3.css?v=12">
     <link rel="stylesheet" href="/assets/v3/legal.css?v=1">
-    <link rel="stylesheet" href="/assets/v4/min.css?v=21">
+    <link rel="stylesheet" href="/assets/v4/min.css?v=24">
 </head>
 <body>
 
@@ -146,7 +146,7 @@
             <a href="/careers">Карьера</a>
         </nav>
         <div class="hdr-cta">
-            <a href="/ru#contact" class="pill-btn primary">Обсудить пилот</a>
+            <a href="#brief" class="pill-btn primary">Обсудить пилот</a>
             <button class="menu-btn" id="menu-btn" aria-label="Меню" aria-expanded="false" aria-controls="mnav"><span></span></button>
         </div>
     </div>
@@ -194,14 +194,15 @@
             </div>
             <p class="ask-toast" id="ask-toast" role="status" aria-live="polite"></p>
         </div>
+        <p class="page-def">Sverkaus — лаборатория данных для Physical AI из Украины, которая записывает квалифицированных специалистов во время их обычной работы на действующих рабочих местах и поставляет данные для обучения роботов по спецификации каждого заказчика. На этой странице объясняется, как определяют объём записи, как качество проверяют на месте и как выпускают каждую партию.</p>
     </section>
     <section class="mn" id="tracks" aria-labelledby="mn-tracks">
         <div class="mn-wrap">
             <h2 class="mn-kicker" id="mn-tracks">Треки сбора</h2>
             <ol class="mn-lines">
-                <li><span class="a">Визуальный.</span> <span class="b">Ракурсы с головы и запястья для VLA и Real2Sim.</span></li>
-                <li><span class="a">Усилие и касание.</span> <span class="b">3D-трекинг рук, тактильные перчатки, sEMG.</span></li>
-                <li><span class="a">Ваше оборудование.</span> <span class="b">UMI, экзоскелет или ваша собственная установка — на действующих площадках.</span></li>
+                <li><span class="a">Track A. Визуальный.</span> <span class="b">Ракурсы с головы и запястья для VLA и Real2Sim.</span></li>
+                <li><span class="a">Track B. Усилие и касание.</span> <span class="b">3D-трекинг рук, тактильные перчатки, sEMG.</span></li>
+                <li><span class="a">Track C. Ваше оборудование.</span> <span class="b">UMI, экзоскелет или ваша собственная установка — на действующих площадках.</span></li>
             </ol>
         </div>
     </section>
@@ -220,7 +221,7 @@
         <div class="mn-wrap">
             <h2 class="mn-kicker" id="mn-gates">Два контрольных этапа</h2>
             <ol class="mn-lines">
-                <li><span class="a">Допуск площадки</span> <span class="b">до записи.</span></li>
+                <li><span class="a">Допуск безопасности площадки</span> <span class="b">до записи: GO, HOLD или NO GO.</span></li>
                 <li><span class="a">Выпуск партии</span> <span class="b">до поставки.</span></li>
             </ol>
         </div>
@@ -229,7 +230,7 @@
         <div class="mn-wrap">
             <h2 class="mn-kicker" id="mn-engine">Движок данных</h2>
             <ol class="mn-lines">
-                <li><span class="a">Диагностика. Сбор.</span> <span class="b">Валидация. Итерация.</span></li>
+                <li><span class="a">Диагностика. Выявление. Сбор.</span> <span class="b">Валидация. Оценка. Итерация.</span></li>
                 <li><span class="a">Каждая партия нацелена</span> <span class="b">на то, что только что провалилось на вашей оценке.</span></li>
             </ol>
         </div>
@@ -248,28 +249,85 @@
             <h2 class="mn-kicker" id="mn-faq">Инженерные вопросы</h2>
             <div class="geo-faq-list">
                 <details class="geo-faq-item">
-                    <summary>Почему на данных с лабораторного стенда политики выходят на плато?</summary>
+                    <summary><h3 class="faq-q">Почему на данных с лабораторного стенда политики выходят на плато?</h3></summary>
                     <div class="geo-faq-answer">Исследования масштабирования (<a href="https://arxiv.org/abs/2410.18647" target="_blank" rel="noopener">arXiv:2410.18647</a>) показывают, что политики имитационного обучения выходят на плато примерно после 50 демонстраций в одной конфигурации «сцена–объект», тогда как обобщающая способность растет с числом различных реальных сред и объектов. Действующие рабочие места естественным образом добавляют разнообразие освещения, беспорядка, износа и трения.</div>
                 </details>
                 <details class="geo-faq-item">
-                    <summary>Зачем камеры на запястье, 3D-трекинг рук и тактильные сенсоры?</summary>
+                    <summary><h3 class="faq-q">Зачем камеры на запястье, 3D-трекинг рук и тактильные сенсоры?</h3></summary>
                     <div class="geo-faq-answer">Видео с камеры на голове теряет точку контакта из-за самоперекрытия и не позволяет восстановить усилие. Исследования переноса навыков (<a href="https://arxiv.org/abs/2512.22414" target="_blank" rel="noopener">arXiv:2512.22414</a>) показывают, что ракурсы с запястья вместе с 3D-трекингом рук заметно улучшают перенос от человека к роботу; задачам с интенсивным контактом нужны тактильные, силовые или sEMG-потоки (<a href="https://arxiv.org/abs/2506.01944" target="_blank" rel="noopener">arXiv:2506.01944</a>).</div>
                 </details>
                 <details class="geo-faq-item">
-                    <summary>Что проверяется при контроле качества на месте?</summary>
+                    <summary><h3 class="faq-q">Что проверяется при контроле качества на месте?</h3></summary>
                     <div class="geo-faq-answer">Пропущенные кадры, дрейф синхронизации между потоками, калибровка камер, видимость рук и инструментов, размытие и освещение, полнота эпизодов, кадрирование с учетом приватности и досягаемость для вашего робота. Каждый эпизод получает статус RELEASE, HOLD или REJECT до передачи; записанные, сданные и принятые часы учитываются отдельно.</div>
                 </details>
                 <details class="geo-faq-item">
-                    <summary>Зачем сохранять промахи и исправления?</summary>
+                    <summary><h3 class="faq-q">Зачем сохранять промахи и исправления?</h3></summary>
                     <div class="geo-faq-answer">Политики, обученные только на идеальных демонстрациях, никогда не попадали в нештатное состояние, поэтому не умеют исправить ситуацию, когда что-то зацепилось, выскользнуло или деталь стоит неровно. Мы сохраняем естественные ошибки и то, как люди их исправляют (опасные ситуации никогда не инсценируем), и размечаем их как события для RL и обучения восстановлению после ошибок.</div>
                 </details>
                 <details class="geo-faq-item">
-                    <summary>Вы выдумываете действия робота на основе видео?</summary>
+                    <summary><h3 class="faq-q">Вы выдумываете действия робота на основе видео?</h3></summary>
                     <div class="geo-faq-answer">Нет. Потоки наблюдений за человеком и измеренные сенсорные потоки хранятся в отдельных типизированных каналах. Никакого скрытого ретаргетинга в команды для суставов робота.</div>
                 </details>
             </div>
         </div>
     </section>
+    <section class="mn" id="pilot" aria-labelledby="mn-pilot">
+        <div class="mn-wrap">
+            <h2 class="mn-kicker" id="mn-pilot">Как начинается пилот</h2>
+            <ol class="mn-lines duo">
+                <li><span class="a">Согласовать задачу и оборудование.</span> <span class="b">Вы задаёте задачу, робота, сенсоры, разметку, формат экспорта и что считается принятым часом.</span></li>
+                <li><span class="a">Допуск площадки, затем тест.</span> <span class="b">Сначала договор с площадкой, NDA и согласие сотрудников. 10–20-минутный калибровочный тест проверяет кадр, видимость рук, синхронизацию и импорт в ваш формат.</span></li>
+                <li><span class="a">Записать живую партию.</span> <span class="b">Edge QA помечает каждый эпизод как RELEASE, HOLD или REJECT, а партия поставляется с манифестом происхождения. Оценка вашей модели определяет следующую партию.</span></li>
+            </ol>
+        </div>
+    </section>
+
+    <section class="mn mn-apply" id="brief" aria-labelledby="mn-brief">
+        <div class="mn-wrap">
+            <h2 class="mn-big" id="mn-brief">Отправить бриф пилота.</h2>
+            <p class="mn-sub">Для начала хватит нескольких строк. То, что ещё не решено, можно оставить пустым.</p>
+            <form id="partner-form" class="partner-panel mn-form" novalidate>
+                <input type="hidden" id="partner-intent" name="intent" value="Pilot brief">
+                <div class="partner-fields-row">
+                    <div class="partner-group">
+                        <label class="partner-label" for="partner-name">Имя и команда</label>
+                        <input class="partner-input" id="partner-name" name="name" type="text" maxlength="160" placeholder="Ваше имя и команда робототехники" required>
+                    </div>
+                    <div class="partner-group">
+                        <label class="partner-label" for="partner-email">Рабочая почта</label>
+                        <input class="partner-input" id="partner-email" name="email" type="email" maxlength="160" placeholder="you@company.com" required>
+                    </div>
+                </div>
+                <div class="partner-group">
+                    <label class="partner-label" for="partner-message">Задача для записи</label>
+                    <textarea class="partner-textarea" id="partner-message" name="message" maxlength="900" placeholder="Задача, тип рабочего места и робот, для которого она…" required></textarea>
+                </div>
+                <div class="partner-fields-row">
+                    <div class="partner-group">
+                        <label class="partner-label" for="brief-sensors">Сенсоры и ракурсы</label>
+                        <input class="partner-input" id="brief-sensors" name="sensors" type="text" maxlength="160" data-brief="Sensors" placeholder="Голова, запястье, 3D-руки, касание, sEMG или ваша установка">
+                    </div>
+                    <div class="partner-group">
+                        <label class="partner-label" for="brief-format">Формат экспорта</label>
+                        <input class="partner-input" id="brief-format" name="format" type="text" maxlength="160" data-brief="Format" placeholder="LeRobot, RLDS, MCAP, HDF5…">
+                    </div>
+                </div>
+                <div class="partner-group">
+                    <label class="partner-label" for="brief-volume">Объём и сроки</label>
+                    <input class="partner-input" id="brief-volume" name="volume" type="text" maxlength="160" data-brief="Volume" placeholder="Часы или эпизоды и когда они нужны">
+                </div>
+
+                <input class="partner-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+                <div class="partner-submit-row">
+                    <button type="submit" class="partner-submit-btn" id="partner-submit-btn">Отправить</button>
+                    <span class="partner-status" id="partner-status" aria-live="polite"></span>
+                </div>
+                <p class="form-privacy-note">Мы используем ваши данные только для ответа на ваш запрос. Подробнее — в нашей <a href="/legal/privacy-policy">Политике конфиденциальности</a>.</p>
+            </form>
+        </div>
+    </section>
+
     <section class="mn mn-end" id="next">
         <div class="mn-wrap center">
             <p class="mn-big">Обсудим пилот.</p>
@@ -303,7 +361,7 @@
     <div class="ft-mark" aria-hidden="true" translate="no">Sverkaus</div>
 </footer>
 <script>window.SVK_I18N = {"object": "предмет", "wrist cam": "камера на запястье", "Close": "Свернуть", "Details": "Подробнее", "Please fill in all fields.": "Пожалуйста, заполните все поля.", "Please enter a valid email.": "Пожалуйста, введите корректный email.", "Sending…": "Отправляем…", "Sent. We’ll get back to you shortly.": "Отправлено. Мы скоро с вами свяжемся.", "Couldn’t send — please": "Не удалось отправить — пожалуйста,", "Network error — please": "Ошибка сети — пожалуйста,", "email us": "напишите нам", "Diagnose": "Диагностика", "Identify": "Выявление", "Collect": "Сбор", "Validate": "Валидация", "Evaluate": "Оценка", "Iterate": "Итерация", "Data Engine": "Движок данных", "BATCH AFTER BATCH": "ПАРТИЯ ЗА ПАРТИЕЙ"};</script>
-<script src="/assets/v3/v3.js?v=14"></script>
-<script src="/assets/v4/ask.js?v=8" defer></script>
+<script src="/assets/v3/v3.js?v=16"></script>
+<script src="/assets/v4/ask.js?v=9" defer></script>
 </body>
 </html>

@@ -149,7 +149,7 @@
                 namePlaceholder: "Your name & workspace",
                 msgLabel: "Workspace, Equipment & City",
                 msgPlaceholder: "City, facility type, tools/workflows available...",
-                footerNote: 'Looking for roles? Visit <a href="/careers">Careers</a> or email <a href="mailto:main@sverkaus.com">main@sverkaus.com</a>.'
+                footerNote: 'Looking for roles? Visit <a href="/careers">Careers</a> or email <a href="mailto:gleb@sverkaus.com">gleb@sverkaus.com</a>.'
             },
             careers: {
                 title: "CAREERS",
@@ -169,23 +169,23 @@
                 terms2: "<strong>Practical workflows:</strong> workshops, warehouses, kitchens, manufacturing, and skilled tasks.",
                 terms3: "<strong>Low operational impact:</strong> planned around your regular schedule.",
                 contactTitle: "Contact",
-                contactLead: 'Interested? Visit <a href="/partners" class="bold-link">Site Partners</a> or email <a href="mailto:main@sverkaus.com?subject=Data%20Collection%20Site%20Partner" class="bold-link">main@sverkaus.com</a>.',
+                contactLead: 'Interested? Visit <a href="/partners" class="bold-link">Site Partners</a> or email <a href="mailto:gleb@sverkaus.com?subject=Data%20Collection%20Site%20Partner" class="bold-link">gleb@sverkaus.com</a>.',
                 r2Eyebrow: "Engineering & Operations",
                 r2Title: "Capture & Data QA Specialist",
                 r2Meta: "<strong>Ukraine / Remote / On-Site</strong> · Project-based",
                 r2Desc: "Set up multi-camera and sensor configurations per client specification, verify calibration and frame synchronization, and run pre-delivery QA checks across recorded batches.",
-                r2Apply: 'Send your background and relevant hardware/data pipeline experience to <a href="mailto:main@sverkaus.com?subject=Capture%20%26%20QA%20Specialist" class="bold-link">main@sverkaus.com</a> or use the form below.',
+                r2Apply: 'Send your background and relevant hardware/data pipeline experience to <a href="mailto:gleb@sverkaus.com?subject=Capture%20%26%20QA%20Specialist" class="bold-link">gleb@sverkaus.com</a> or use the form below.',
                 formKicker: "Direct Contact",
                 formHeading: "Get in Touch.",
                 namePlaceholder: "Your name",
                 msgLabel: "Background, Location & Role",
                 msgPlaceholder: "Share your experience, relevant hardware/pipeline work, and location...",
-                footerNote: 'Don\'t see your role? We\'re always open to exceptional engineers and builders: <a href="mailto:main@sverkaus.com">main@sverkaus.com</a>'
+                footerNote: 'Don\'t see your role? We\'re always open to exceptional engineers and builders: <a href="mailto:gleb@sverkaus.com">gleb@sverkaus.com</a>'
             }
         },
         uk: {
             tagline: "Бойові фізичні дані з реальних робочих змін",
-            nav: { overview: "Огляд", specs: "Спеки", partners: "Партнери", careers: "Кар'єра" },
+            nav: { overview: "Огляд", specs: "Специфікації", partners: "Партнери", careers: "Кар'єра" },
             ui: { details: "Деталі", close: "Згорнути" },
             hero: {
                 labName: "Physical AI Дата-лабораторія",
@@ -327,7 +327,7 @@
                 namePlaceholder: "Ваше ім'я та назва об'єкта",
                 msgLabel: "Робочий простір, обладнання та місто",
                 msgPlaceholder: "Місто, тип локації, доступні інструменти та процеси...",
-                footerNote: 'Шукаєте вакансії? Перегляньте <a href="/careers">Кар\'єру</a> або напишіть на <a href="mailto:main@sverkaus.com">main@sverkaus.com</a>.'
+                footerNote: 'Шукаєте вакансії? Перегляньте <a href="/careers">Кар\'єру</a> або напишіть на <a href="mailto:gleb@sverkaus.com">gleb@sverkaus.com</a>.'
             },
             careers: {
                 title: "КАР'ЄРА",
@@ -347,18 +347,18 @@
                 terms2: "<strong>Практичні процеси:</strong> майстерні, склади, кухні, виробництво та кваліфікована ручна праця.",
                 terms3: "<strong>Мінімальний вплив на роботу:</strong> планується навколо вашого звичного розкладу.",
                 contactTitle: "Контакт",
-                contactLead: 'Зацікавлені? Відвідайте <a href="/partners" class="bold-link">Партнери майданчиків</a> або напишіть на <a href="mailto:main@sverkaus.com?subject=Data%20Collection%20Site%20Partner" class="bold-link">main@sverkaus.com</a>.',
+                contactLead: 'Зацікавлені? Відвідайте <a href="/partners" class="bold-link">Партнери майданчиків</a> або напишіть на <a href="mailto:gleb@sverkaus.com?subject=Data%20Collection%20Site%20Partner" class="bold-link">gleb@sverkaus.com</a>.',
                 r2Eyebrow: "Інженерія та операції",
                 r2Title: "Спеціаліст зі збору та QA даних",
                 r2Meta: "<strong>Україна / Віддалено / На місці</strong> · Проєктно",
                 r2Desc: "Налаштування мультикамерних і сенсорних конфігурацій за специфікацією клієнта, перевірка калібрування та синхронізації кадрів, проведення передвідвантажувального QA.",
-                r2Apply: 'Надішліть своє резюме та досвід роботи з апаратним забезпеченням/пайплайнами на <a href="mailto:main@sverkaus.com?subject=Capture%20%26%20QA%20Specialist" class="bold-link">main@sverkaus.com</a> або скористайтеся формою нижче.',
+                r2Apply: 'Надішліть своє резюме та досвід роботи з апаратним забезпеченням/пайплайнами на <a href="mailto:gleb@sverkaus.com?subject=Capture%20%26%20QA%20Specialist" class="bold-link">gleb@sverkaus.com</a> або скористайтеся формою нижче.',
                 formKicker: "Прямий зв'язок",
                 formHeading: "Зв'язатися з нами.",
                 namePlaceholder: "Ваше ім'я",
                 msgLabel: "Досвід, локація та роль",
                 msgPlaceholder: "Розкажіть про свій досвід з обладнанням/даними та вкажіть місто...",
-                footerNote: 'Не бачите своєї ролі? Ми завжди відкриті до сильних інженерів і білдерів: <a href="mailto:main@sverkaus.com">main@sverkaus.com</a>'
+                footerNote: 'Не бачите своєї ролі? Ми завжди відкриті до сильних інженерів і білдерів: <a href="mailto:gleb@sverkaus.com">gleb@sverkaus.com</a>'
             }
         },
         de: {
@@ -505,7 +505,7 @@
                 namePlaceholder: "Ihr Name & Betrieb",
                 msgLabel: "Arbeitsbereich, Ausstattung & Stadt",
                 msgPlaceholder: "Stadt, Betriebsart, verfügbare Werkzeuge/Prozesse...",
-                footerNote: 'Offene Positionen gesucht? Besuchen Sie <a href="/careers">Karriere</a> oder schreiben Sie an <a href="mailto:main@sverkaus.com">main@sverkaus.com</a>.'
+                footerNote: 'Offene Positionen gesucht? Besuchen Sie <a href="/careers">Karriere</a> oder schreiben Sie an <a href="mailto:gleb@sverkaus.com">gleb@sverkaus.com</a>.'
             },
             careers: {
                 title: "KARRIERE",
@@ -525,18 +525,18 @@
                 terms2: "<strong>Praxisfokus:</strong> Werkstätten, Lager, Küchen, Produktion und qualifizierte Arbeitsabläufe.",
                 terms3: "<strong>Geringer Aufwand:</strong> Planung passend zu Ihrem regulären Betriebsablauf.",
                 contactTitle: "Kontakt",
-                contactLead: 'Interessiert? Besuchen Sie <a href="/partners" class="bold-link">Standort-Partner</a> oder schreiben Sie an <a href="mailto:main@sverkaus.com?subject=Data%20Collection%20Site%20Partner" class="bold-link">main@sverkaus.com</a>.',
+                contactLead: 'Interessiert? Besuchen Sie <a href="/partners" class="bold-link">Standort-Partner</a> oder schreiben Sie an <a href="mailto:gleb@sverkaus.com?subject=Data%20Collection%20Site%20Partner" class="bold-link">gleb@sverkaus.com</a>.',
                 r2Eyebrow: "Engineering & Operations",
                 r2Title: "Capture & Data QA Specialist",
                 r2Meta: "<strong>Ukraine / Remote / Vor Ort</strong> · Projektbasiert",
                 r2Desc: "Aufbau von Multi-Kamera- und Sensor-Setups nach Kundenspezifikation, Prüfung von Kalibrierung und Sync sowie Durchführung von Pre-Delivery-QA-Checks.",
-                r2Apply: 'Senden Sie Ihr Profil an <a href="mailto:main@sverkaus.com?subject=Capture%20%26%20QA%20Specialist" class="bold-link">main@sverkaus.com</a> oder nutzen Sie das Formular unten.',
+                r2Apply: 'Senden Sie Ihr Profil an <a href="mailto:gleb@sverkaus.com?subject=Capture%20%26%20QA%20Specialist" class="bold-link">gleb@sverkaus.com</a> oder nutzen Sie das Formular unten.',
                 formKicker: "Direktkontakt",
                 formHeading: "Kontakt aufnehmen.",
                 namePlaceholder: "Ihr Name",
                 msgLabel: "Profil, Standort & Rolle",
                 msgPlaceholder: "Beschreiben Sie Ihre Erfahrung mit Hardware/Daten-Pipelines und Ihren Standort...",
-                footerNote: 'Keine passende Rolle dabei? Wir freuen uns jederzeit über außergewöhnliche Ingenieure und Builder: <a href="mailto:main@sverkaus.com">main@sverkaus.com</a>'
+                footerNote: 'Keine passende Rolle dabei? Wir freuen uns jederzeit über außergewöhnliche Ingenieure und Builder: <a href="mailto:gleb@sverkaus.com">gleb@sverkaus.com</a>'
             }
         },
         pl: {
@@ -683,7 +683,7 @@
                 namePlaceholder: "Twoje imię i obiekt",
                 msgLabel: "Przestrzeń, sprzęt i miasto",
                 msgPlaceholder: "Miasto, typ obiektu, dostępne narzędzia i procesy...",
-                footerNote: 'Szukasz rekrutacji? Odwiedź <a href="/careers">Kariera</a> lub napisz na <a href="mailto:main@sverkaus.com">main@sverkaus.com</a>.'
+                footerNote: 'Szukasz rekrutacji? Odwiedź <a href="/careers">Kariera</a> lub napisz na <a href="mailto:gleb@sverkaus.com">gleb@sverkaus.com</a>.'
             },
             careers: {
                 title: "KARIERA",
@@ -703,18 +703,18 @@
                 terms2: "<strong>Praktyczne procesy:</strong> warsztaty, magazyny, kuchnie, produkcja i wyspecjalizowane prace manualne.",
                 terms3: "<strong>Minimalne obciążenie:</strong> nagrania planowane zgodnie z Twoim regularnym grafikiem.",
                 contactTitle: "Kontakt",
-                contactLead: 'Zainteresowany? Odwiedź <a href="/partners" class="bold-link">Partnerzy obiektów</a> lub napisz na <a href="mailto:main@sverkaus.com?subject=Data%20Collection%20Site%20Partner" class="bold-link">main@sverkaus.com</a>.',
+                contactLead: 'Zainteresowany? Odwiedź <a href="/partners" class="bold-link">Partnerzy obiektów</a> lub napisz na <a href="mailto:gleb@sverkaus.com?subject=Data%20Collection%20Site%20Partner" class="bold-link">gleb@sverkaus.com</a>.',
                 r2Eyebrow: "Inżynieria i operacje",
                 r2Title: "Specjalista ds. nagrań i QA danych",
                 r2Meta: "<strong>Ukraina / Zdalnie / Na miejscu</strong> · Projektowo",
                 r2Desc: "Konfiguracja zestawów wielokamerowych i sensorów pod specyfikację klienta, weryfikacja kalibracji i synchronizacji oraz kontrola QA przed dostawą.",
-                r2Apply: 'Wyślij swoje doświadczenie na <a href="mailto:main@sverkaus.com?subject=Capture%20%26%20QA%20Specialist" class="bold-link">main@sverkaus.com</a> lub użyj formularza poniżej.',
+                r2Apply: 'Wyślij swoje doświadczenie na <a href="mailto:gleb@sverkaus.com?subject=Capture%20%26%20QA%20Specialist" class="bold-link">gleb@sverkaus.com</a> lub użyj formularza poniżej.',
                 formKicker: "Kontakt bezpośredni",
                 formHeading: "Napisz do nas.",
                 namePlaceholder: "Twoje imię",
                 msgLabel: "Doświadczenie, lokalizacja i rola",
                 msgPlaceholder: "Opisz swoje doświadczenie ze sprzętem/danymi oraz lokalizację...",
-                footerNote: 'Nie widzisz swojej roli? Zawsze chętnie porozmawiamy z wyjątkowymi inżynierami i twórcami: <a href="mailto:main@sverkaus.com">main@sverkaus.com</a>'
+                footerNote: 'Nie widzisz swojej roli? Zawsze chętnie porozmawiamy z wyjątkowymi inżynierami i twórcami: <a href="mailto:gleb@sverkaus.com">gleb@sverkaus.com</a>'
             }
         },
         zh: {
@@ -861,7 +861,7 @@
                 namePlaceholder: "您的姓名与场地名称",
                 msgLabel: "场地、设备与城市",
                 msgPlaceholder: "城市、场地类型、可用工具与工作流程...",
-                footerNote: '寻找职位机会？请访问 <a href="/careers">招聘</a> 或发邮件至 <a href="mailto:main@sverkaus.com">main@sverkaus.com</a>。'
+                footerNote: '寻找职位机会？请访问 <a href="/careers">招聘</a> 或发邮件至 <a href="mailto:gleb@sverkaus.com">gleb@sverkaus.com</a>。'
             },
             careers: {
                 title: "招贤纳士",
@@ -881,18 +881,66 @@
                 terms2: "<strong>聚焦实操流程：</strong>车间、仓库、厨房、制造设施及专业技能任务。",
                 terms3: "<strong>低运营干扰：</strong>围绕您的常规日程安排录制。",
                 contactTitle: "联系方式",
-                contactLead: '有兴趣合作？请访问 <a href="/partners" class="bold-link">场地合作</a> 或发邮件至 <a href="mailto:main@sverkaus.com?subject=Data%20Collection%20Site%20Partner" class="bold-link">main@sverkaus.com</a>。',
+                contactLead: '有兴趣合作？请访问 <a href="/partners" class="bold-link">场地合作</a> 或发邮件至 <a href="mailto:gleb@sverkaus.com?subject=Data%20Collection%20Site%20Partner" class="bold-link">gleb@sverkaus.com</a>。',
                 r2Eyebrow: "工程与运营",
                 r2Title: "采集与数据质检专员",
                 r2Meta: "<strong>乌克兰 / 远程 / 现场</strong> · 项目制",
                 r2Desc: "依据客户规格搭建多相机及传感器配置，验证标定与帧同步，并在交付前执行批次质检。",
-                r2Apply: '请将个人履历与硬件/数据管线经验发送至 <a href="mailto:main@sverkaus.com?subject=Capture%20%26%20QA%20Specialist" class="bold-link">main@sverkaus.com</a> 或填写下方表单。',
+                r2Apply: '请将个人履历与硬件/数据管线经验发送至 <a href="mailto:gleb@sverkaus.com?subject=Capture%20%26%20QA%20Specialist" class="bold-link">gleb@sverkaus.com</a> 或填写下方表单。',
                 formKicker: "直接联系",
                 formHeading: "联系我们。",
                 namePlaceholder: "您的姓名",
                 msgLabel: "背景、所在城市与意向方向",
                 msgPlaceholder: "请分享您的相关硬件/数据管线经验及所在城市...",
-                footerNote: '未找到合适方向？我们始终欢迎优秀的工程师与创造者联系：<a href="mailto:main@sverkaus.com">main@sverkaus.com</a>'
+                footerNote: '未找到合适方向？我们始终欢迎优秀的工程师与创造者联系：<a href="mailto:gleb@sverkaus.com">gleb@sverkaus.com</a>'
+            }
+        },
+        ru: {
+            nav: { overview: "Обзор", specs: "Спецификации", partners: "Партнёры", careers: "Карьера" },
+            ui: { details: "Подробнее", close: "Свернуть" },
+            contact: {
+                nameLabel: "Имя и команда",
+                namePlaceholder: "Ваше имя и команда",
+                emailLabel: "Email",
+                emailPlaceholder: "you@company.com",
+                sendBtn: "Отправить",
+                sendingBtn: "Отправляем...",
+                errMissing: "Пожалуйста, укажите имя, email и сообщение.",
+                sentOk: "Отправлено. Мы прочитаем и скоро ответим.",
+                errFallback: "Прямая отправка сейчас недоступна.",
+                errNetwork: "Проблема с сетью.",
+                sendEmail: "Отправить письмом"
+            },
+            careers: {
+                title: "КАРЬЕРА",
+                tagline: "Physical AI Data Lab · Проектная инженерия, операции записи и партнёрства с площадками.",
+                eyebrow: "Партнёрство",
+                roleTitle: "Партнёр-площадка для сбора данных",
+                roleMeta: "<strong>Украина</strong> · Проектная работа",
+                overviewTitle: "Обзор",
+                overviewP1: "Мы работаем с владельцами бизнеса и профессионалами отрасли, которые могут дать доступ к рабочим пространствам, оборудованию и специализированным процессам для проектного сбора данных для робототехники.",
+                overviewP2: "Подходят мастерские, склады, профессиональные кухни, прачечные и производственные помещения.",
+                coordTitle: "Координация",
+                coord1: "<strong>Сбор данных координирует Sverkaus:</strong> порядок записи, контроль качества и работа на месте остаются под нашей координацией.",
+                coord2: "<strong>Доступ, а не датасеты:</strong> партнёры дают доступ к реальным рабочим местам, оборудованию и отраслевой экспертизе.",
+                coord3: "<strong>Разрешения и договоры:</strong> нужные разрешения и договоры оформляются под каждый проект.",
+                termsTitle: "Условия",
+                terms1: "<strong>Проектная работа:</strong> гибкий график, условия согласуются отдельно под каждый проект.",
+                terms2: "<strong>Реальные процессы:</strong> мастерские, склады, кухни, производство и квалифицированные задачи.",
+                terms3: "<strong>Минимум помех работе:</strong> планируем вокруг вашего обычного графика.",
+                contactTitle: "Контакт",
+                contactLead: 'Интересно? Откройте страницу <a href="/ru/partners" class="bold-link">для площадок</a> или напишите на <a href="mailto:gleb@sverkaus.com?subject=%D0%9F%D0%B0%D1%80%D1%82%D0%BD%D1%91%D1%80-%D0%BF%D0%BB%D0%BE%D1%89%D0%B0%D0%B4%D0%BA%D0%B0%20Sverkaus" class="bold-link">gleb@sverkaus.com</a>.',
+                r2Eyebrow: "Инженерия и операции",
+                r2Title: "Специалист по записи и QA данных",
+                r2Meta: "<strong>Украина / удалённо / на месте</strong> · Проектная работа",
+                r2Desc: "Настраивать конфигурации из нескольких камер и сенсоров по спецификации клиента, проверять калибровку и синхронизацию кадров и проводить QA записанных партий перед передачей.",
+                r2Apply: 'Пришлите свой опыт, в том числе с оборудованием и пайплайнами данных, на <a href="mailto:gleb@sverkaus.com?subject=%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D0%B8%D1%81%D1%82%20%D0%BF%D0%BE%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B8%20%D0%B8%20QA" class="bold-link">gleb@sverkaus.com</a> или заполните форму ниже.',
+                formKicker: "Прямой контакт",
+                formHeading: "Напишите нам.",
+                namePlaceholder: "Ваше имя",
+                msgLabel: "Опыт, город и роль",
+                msgPlaceholder: "Расскажите об опыте, работе с оборудованием или пайплайнами и где вы находитесь...",
+                footerNote: 'Не нашли свою роль? Мы всегда открыты для сильных инженеров и тех, кто строит: <a href="mailto:gleb@sverkaus.com">gleb@sverkaus.com</a>'
             }
         },
         hi: {
@@ -1039,7 +1087,7 @@
                 namePlaceholder: "आपका नाम और कार्यस्थल",
                 msgLabel: "कार्यस्थल, उपकरण व शहर",
                 msgPlaceholder: "शहर, स्थान का प्रकार, उपलब्ध उपकरण और कार्यप्रवाह...",
-                footerNote: 'भूमिकाओं की तलाश है? <a href="/careers">करियर</a> देखें या <a href="mailto:main@sverkaus.com">main@sverkaus.com</a> पर ईमेल करें।'
+                footerNote: 'भूमिकाओं की तलाश है? <a href="/careers">करियर</a> देखें या <a href="mailto:gleb@sverkaus.com">gleb@sverkaus.com</a> पर ईमेल करें।'
             },
             careers: {
                 title: "करियर",
@@ -1059,18 +1107,18 @@
                 terms2: "<strong>व्यावहारिक कार्यप्रवाह:</strong> वर्कशॉप, गोदाम, किचन, विनिर्माण और कुशल कार्य।",
                 terms3: "<strong>न्यूनतम संचालन बाधा:</strong> आपके नियमित कार्य शेड्यूल के अनुसार योजना।",
                 contactTitle: "संपर्क",
-                contactLead: 'रुचि है? <a href="/partners" class="bold-link">साइट पार्टनर्स</a> देखें या <a href="mailto:main@sverkaus.com?subject=Data%20Collection%20Site%20Partner" class="bold-link">main@sverkaus.com</a> पर ईमेल करें।',
+                contactLead: 'रुचि है? <a href="/partners" class="bold-link">साइट पार्टनर्स</a> देखें या <a href="mailto:gleb@sverkaus.com?subject=Data%20Collection%20Site%20Partner" class="bold-link">gleb@sverkaus.com</a> पर ईमेल करें।',
                 r2Eyebrow: "इंजीनियरिंग और संचालन",
                 r2Title: "कैप्चर और डेटा QA विशेषज्ञ",
                 r2Meta: "<strong>यूक्रेन / रिमोट / ऑन-साइट</strong> · प्रोजेक्ट-आधारित",
                 r2Desc: "क्लाइंट विनिर्देश के अनुसार मल्टी-कैमरा व सेंसर सेटअप करना, कैलिब्रेशन और सिंक सत्यापित करना और डिलीवरी से पहले QA जांच चलाना।",
-                r2Apply: 'अपना अनुभव <a href="mailto:main@sverkaus.com?subject=Capture%20%26%20QA%20Specialist" class="bold-link">main@sverkaus.com</a> पर भेजें या नीचे फ़ॉर्म भरें।',
+                r2Apply: 'अपना अनुभव <a href="mailto:gleb@sverkaus.com?subject=Capture%20%26%20QA%20Specialist" class="bold-link">gleb@sverkaus.com</a> पर भेजें या नीचे फ़ॉर्म भरें।',
                 formKicker: "सीधा संपर्क",
                 formHeading: "संपर्क करें।",
                 namePlaceholder: "आपका नाम",
                 msgLabel: "पृष्ठभूमि, स्थान और भूमिका",
                 msgPlaceholder: "अपना हार्डवेयर/डेटा पाइपलाइन अनुभव और स्थान साझा करें...",
-                footerNote: 'अपनी भूमिका नहीं दिख रही? हम हमेशा उत्कृष्ट इंजीनियरों और निर्माताओं के लिए खुले हैं: <a href="mailto:main@sverkaus.com">main@sverkaus.com</a>'
+                footerNote: 'अपनी भूमिका नहीं दिख रही? हम हमेशा उत्कृष्ट इंजीनियरों और निर्माताओं के लिए खुले हैं: <a href="mailto:gleb@sverkaus.com">gleb@sverkaus.com</a>'
             }
         },
         ko: {
@@ -1217,7 +1265,7 @@
                 namePlaceholder: "성함 및 사업장명",
                 msgLabel: "작업 공간, 장비 및 도시",
                 msgPlaceholder: "도시, 시설 유형, 보유 공구 및 워크플로우...",
-                footerNote: '채용을 찾고 계신가요? <a href="/careers">채용 페이지</a> 또는 <a href="mailto:main@sverkaus.com">main@sverkaus.com</a>으로 문의하세요.'
+                footerNote: '채용을 찾고 계신가요? <a href="/careers">채용 페이지</a> 또는 <a href="mailto:gleb@sverkaus.com">gleb@sverkaus.com</a>으로 문의하세요.'
             },
             careers: {
                 title: "채용 정보",
@@ -1237,24 +1285,25 @@
                 terms2: "<strong>실무 중심 공정:</strong> 워크숍, 창고, 주방, 제조 시설 및 숙련 작업.",
                 terms3: "<strong>낮은 운영 부담:</strong> 기존 작업 일정에 맞춰 계획합니다.",
                 contactTitle: "문의",
-                contactLead: '관심이 있으신가요? <a href="/partners" class="bold-link">현장 파트너</a>를 방문하거나 <a href="mailto:main@sverkaus.com?subject=Data%20Collection%20Site%20Partner" class="bold-link">main@sverkaus.com</a>으로 문의하세요.',
+                contactLead: '관심이 있으신가요? <a href="/partners" class="bold-link">현장 파트너</a>를 방문하거나 <a href="mailto:gleb@sverkaus.com?subject=Data%20Collection%20Site%20Partner" class="bold-link">gleb@sverkaus.com</a>으로 문의하세요.',
                 r2Eyebrow: "엔지니어링 및 운영",
                 r2Title: "캡처 및 데이터 QA 스페셜리스트",
                 r2Meta: "<strong>우크라이나 / 원격 / 현장</strong> · 프로젝트 기반",
                 r2Desc: "고객 사양에 따라 멀티 카메라 및 센서 구성을 셋업하고, 캘리브레이션·프레임 동기화 검증 및 납품 전 QA 점검을 수행합니다.",
-                r2Apply: '<a href="mailto:main@sverkaus.com?subject=Capture%20%26%20QA%20Specialist" class="bold-link">main@sverkaus.com</a>으로 이력을 보내거나 아래 양식을 이용해 주세요.',
+                r2Apply: '<a href="mailto:gleb@sverkaus.com?subject=Capture%20%26%20QA%20Specialist" class="bold-link">gleb@sverkaus.com</a>으로 이력을 보내거나 아래 양식을 이용해 주세요.',
                 formKicker: "직접 문의",
                 formHeading: "연락하기.",
                 namePlaceholder: "성함",
                 msgLabel: "경력, 지역 및 지원 분야",
                 msgPlaceholder: "관련 하드웨어/데이터 파이프라인 경험과 거주 지역을 공유해 주세요...",
-                footerNote: '원하는 직무가 없나요? 뛰어난 엔지니어와 빌더의 연락은 언제든 환영합니다: <a href="mailto:main@sverkaus.com">main@sverkaus.com</a>'
+                footerNote: '원하는 직무가 없나요? 뛰어난 엔지니어와 빌더의 연락은 언제든 환영합니다: <a href="mailto:gleb@sverkaus.com">gleb@sverkaus.com</a>'
             }
         }
     };
 
     const staticPageLang = document.documentElement.getAttribute('data-static-lang');
-    let currentLang = staticPageLang || localStorage.getItem('sverkaus-lang') || 'en';
+    const cookieLangMatch = document.cookie.match(/(?:^|; )svk_lang=([a-z]{2})/);
+    let currentLang = staticPageLang || (cookieLangMatch && cookieLangMatch[1]) || localStorage.getItem('sverkaus-lang') || 'en';
     if (!translations[currentLang]) currentLang = 'en';
 
     // =========================================================
@@ -1397,10 +1446,12 @@
             const chooseLang = (e) => {
                 e.stopPropagation();
                 const targetLang = opt.getAttribute('data-value') || 'en';
+                // Same cookie as the language rows on the rest of the site, so the latest choice wins everywhere.
+                document.cookie = 'svk_lang=' + targetLang + '; path=/; max-age=31536000; SameSite=Lax';
                 const path = window.location.pathname;
                 const isSpecPage = /^\/(methodology|compare|domains|formats|privacy)(\.html)?\/?$/.test(path);
-                const localizedOverview = { de: '/de', pl: '/pl', uk: '/uk', zh: '/zh', ko: '/ko' };
-                const localizedPartners = { de: '/de/partners', pl: '/pl/partners', uk: '/uk/partners' };
+                const localizedOverview = { de: '/de', pl: '/pl', uk: '/uk', ru: '/ru', zh: '/zh', ko: '/ko' };
+                const localizedPartners = { de: '/de/partners', pl: '/pl/partners', uk: '/uk/partners', ru: '/ru/partners', zh: '/zh/partners', ko: '/ko/partners' };
 
                 if (staticPageLang && targetLang !== staticPageLang) {
                     const isPartnersRoute = path.includes('/partners');

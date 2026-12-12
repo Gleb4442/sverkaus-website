@@ -108,10 +108,10 @@
             document.documentElement.classList.add('intro-done');
         }
     </script>
-    <link rel="stylesheet" href="/assets/css/site.css?v=20261128c">
+    <link rel="stylesheet" href="/assets/css/site.css?v=20261212a">
     <link rel="stylesheet" href="/assets/v3/v3.css?v=12">
     <link rel="stylesheet" href="/assets/v3/legal.css?v=1">
-    <link rel="stylesheet" href="/assets/v4/min.css?v=21">
+    <link rel="stylesheet" href="/assets/v4/min.css?v=24">
 </head>
 <body>
 
@@ -178,6 +178,7 @@
             </div>
             <p class="ask-toast" id="ask-toast" role="status" aria-live="polite"></p>
         </div>
+        <p class="page-def">Sverkaus — лабораторія даних для Physical AI з України, яка записує кваліфікованих фахівців під час їхньої звичайної роботи на діючих робочих місцях і постачає дані для навчання роботів за специфікацією кожного замовника. Ця сторінка описує формати експорту, маніфест походження та контрольні суми, що постачаються з кожною партією.</p>
     </section>
     <section class="mn" id="export" aria-labelledby="mn-export">
         <div class="mn-wrap">
@@ -213,15 +214,15 @@
             <h2 class="mn-kicker" id="mn-faq">Питання про пайплайн</h2>
             <div class="geo-faq-list">
                 <details class="geo-faq-item">
-                    <summary>Які формати ви експортуєте?</summary>
+                    <summary><h3 class="faq-q">Які формати ви експортуєте?</h3></summary>
                     <div class="geo-faq-answer">LeRobot (Parquet + MP4), RLDS (TensorFlow / JAX, Open X-Embodiment), MCAP із записами Rerun для синхронізованого перегляду, HDF5 / Zarr для пайплайнів ACT, Diffusion Policy і UMI — або власна схема Parquet + MP4 за вашою специфікацією.</div>
                 </details>
                 <details class="geo-faq-item">
-                    <summary>Чи генеруєте ви команди для суглобів робота з відео людини?</summary>
+                    <summary><h3 class="faq-q">Чи генеруєте ви команди для суглобів робота з відео людини?</h3></summary>
                     <div class="geo-faq-answer">Ні. Відео людини, що містить лише спостереження, і фізично виміряні потоки (3D-суглоби рук, розкриття й поза захвату UMI, кути рукавичок, сила контакту) зберігаються в окремих типізованих каналах, кожен із задокументованим походженням сенсорних даних. Ретаргетинг залишається окремим, валідованим етапом.</div>
                 </details>
                 <details class="geo-faq-item">
-                    <summary>Що містить маніфест партії?</summary>
+                    <summary><h3 class="faq-q">Що містить маніфест партії?</h3></summary>
                     <div class="geo-faq-answer">Специфікації сенсорів, внутрішні й зовнішні параметри камер для кожної сесії, системи координат і одиниці, дрейф синхронізації p95, контрольні суми SHA-256 для кожного епізоду, записані / подані / прийняті години, мітки задач і підзадач, позначки помилок і виправлень, статус Edge QA (RELEASE / HOLD / REJECT) та журнали виключень з міркувань приватності.</div>
                 </details>
             </div>
@@ -260,7 +261,7 @@
     <div class="ft-mark" aria-hidden="true" translate="no">Sverkaus</div>
 </footer>
 <script>window.SVK_I18N = {"object": "предмет", "wrist cam": "камера на зап’ясті", "Close": "Згорнути", "Details": "Детальніше", "Please fill in all fields.": "Будь ласка, заповніть усі поля.", "Please enter a valid email.": "Будь ласка, введіть коректний email.", "Sending…": "Надсилаємо…", "Sent. We’ll get back to you shortly.": "Надіслано. Ми скоро з вами зв’яжемося.", "Couldn’t send — please": "Не вдалося надіслати — будь ласка,", "Network error — please": "Помилка мережі — будь ласка,", "email us": "напишіть нам", "Diagnose": "Діагностика", "Identify": "Виявлення", "Collect": "Збір", "Validate": "Валідація", "Evaluate": "Оцінка", "Iterate": "Ітерація", "Data Engine": "Рушій даних", "BATCH AFTER BATCH": "ПАРТІЯ ЗА ПАРТІЄЮ"};</script>
-<script src="/assets/v3/v3.js?v=14"></script>
-<script src="/assets/v4/ask.js?v=8" defer></script>
+<script src="/assets/v3/v3.js?v=16"></script>
+<script src="/assets/v4/ask.js?v=9" defer></script>
 </body>
 </html>

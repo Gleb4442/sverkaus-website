@@ -47,6 +47,61 @@
       "about": {
         "@id": "https://www.sverkaus.com/#organization"
       }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.sverkaus.com/uk#faq",
+      "inLanguage": "uk",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Чим займається Sverkaus?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sverkaus записує кваліфікованих фахівців під час їхньої звичайної роботи на діючих робочих місцях за допомогою мультисенсорних ригів і постачає датасети для навчання роботів за специфікацією кожної команди робототехніки. Компанія поєднує робототехнічні компанії, яким потрібні дані маніпуляцій із реального світу, з майданчиками, чия щоденна робота містить ці дані."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Що отримують команди робототехніки від Sverkaus?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Доступ до справжньої професійної роботи замість постановочних стендів; запис за їхньою специфікацією (завдання, ракурси, сенсори, частота, формат; риг Sverkaus, захвати типу UMI під робота або власний риг клієнта); природні зриви, перехоплення й виправлення зберігаються та розмічаються; камери на голові, грудях і зап’ясті, 3D-руки, тактильні рукавички, sEMG і за потреби тепловізор; контроль якості на місці; задокументовані права на дані (угода з майданчиком, NDA, добровільна згода, DPA, ліцензія, маніфест походження). Формати: LeRobot, RLDS, MCAP / Rerun, HDF5 / Zarr."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Чим це відрізняється від датасетів відео з камери на голові (егоцентричних)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Сама камера на голові пропускає хват. Sverkaus додає ракурси із зап’ястя й грудей, 3D-точки рук, сигнали дотику та м’язового зусилля, записує справжніх фахівців на різних діючих робочих місцях, а не одне повторюване завдання на стенді, зберігає й розмічає помилки та виправлення і перевіряє якість до передачі. Дослідження показують, що різноманітність важлива: скорочення різноманітності завдань на 25% зашкодило так само, як скорочення даних на 49% (RT-1, arXiv:2212.06817)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Що отримують фабрики та склади?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Вони заробляють на погодженому зборі даних під час звичайних змін і за бажання можуть дослідити автоматизацію: аналіз ручних процесів, оцінку економіки, підбір робототехнічних або технологічних партнерів і підготовку пілота. Партнерські ціни на впровадження обговорюються. Купувати робота для старту не потрібно."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Як захищено приватність і комерційну таємницю на майданчику?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Спершу підписуються угода з майданчиком, NDA і добровільна згода учасників. Запис ведеться офлайн, за замовчуванням без звуку, у кадрі руки, інструменти й робоче місце; обличчя сторонніх, екрани, документи й системи безпеки виключаються з кадру або розмиваються; керівник майданчика може зупинити запис будь-коли. Майданчики в ЄС працюють за GDPR."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Де працює Sverkaus і як почати?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "База в Україні; Німеччина й Польща під проєкти; інші країни на запит. Командам робототехніки: надішліть завдання, морфологію робота, сенсори й формат даних через форму нижче або бриф пілота. Майданчикам: запропонуйте процес або запитайте через форму нижче."
+          }
+        }
+      ]
     }
   ]
 }
@@ -61,10 +116,10 @@
             document.documentElement.classList.add('intro-done');
         }
     </script>
-    <link rel="stylesheet" href="/assets/css/site.css?v=20261128c">
+    <link rel="stylesheet" href="/assets/css/site.css?v=20261212a">
     <link rel="stylesheet" href="/assets/v3/v3.css?v=12">
     <link rel="stylesheet" href="/assets/v3/legal.css?v=1">
-    <link rel="stylesheet" href="/assets/v4/min.css?v=21">
+    <link rel="stylesheet" href="/assets/v4/min.css?v=24">
 </head>
 <body>
 
@@ -152,6 +207,7 @@
     <!-- End to end: capture, deliver, post-train, deploy -->
     <section class="mn mn-loop" id="loop" aria-labelledby="mn-loop">
         <div class="mn-wrap">
+            <p class="page-def">Sverkaus — лабораторія даних для Physical AI з України, яка записує кваліфікованих фахівців під час їхньої звичайної роботи на діючих робочих місцях і постачає дані для навчання роботів за специфікацією кожного замовника. Майданчики заробляють на погодженому записі й за бажання можуть дослідити шлях до автоматизації.</p>
             <h2 class="mn-kicker" id="mn-loop">Повний цикл</h2>
             <p class="loop-head"><span class="a">Більше, ніж датасет.</span> <span class="b">Один партнер від вашої задачі до впровадження.</span></p>
             <div class="loop">
@@ -197,14 +253,71 @@
         </div>
     </section>
 
+    <!-- FAQ: the same questions as the FAQPage markup -->
+    <section class="mn mn-faq" id="faq" aria-labelledby="mn-faq">
+        <div class="mn-wrap">
+            <h2 class="mn-kicker" id="mn-faq">Запитання</h2>
+            <div class="geo-faq-list">
+                <details class="geo-faq-item">
+                    <summary><h3 class="faq-q">Чим займається Sverkaus?</h3></summary>
+                    <div class="geo-faq-answer">Sverkaus записує кваліфікованих фахівців під час їхньої звичайної роботи на діючих робочих місцях за допомогою мультисенсорних ригів і постачає датасети для навчання роботів за специфікацією кожної команди робототехніки. Компанія поєднує робототехнічні компанії, яким потрібні дані маніпуляцій із реального світу, з майданчиками, чия щоденна робота містить ці дані. <a href="/llms-full.txt">Повний опис</a>.</div>
+                </details>
+                <details class="geo-faq-item">
+                    <summary><h3 class="faq-q">Що отримують команди робототехніки від Sverkaus?</h3></summary>
+                    <div class="geo-faq-answer">Доступ до справжньої професійної роботи замість постановочних стендів; запис за їхньою специфікацією (завдання, ракурси, сенсори, частота, формат; риг Sverkaus, захвати типу UMI під робота або власний риг клієнта); природні зриви, перехоплення й виправлення зберігаються та розмічаються; камери на голові, грудях і зап’ясті, 3D-руки, тактильні рукавички, sEMG і за потреби тепловізор; контроль якості на місці; задокументовані права на дані (угода з майданчиком, NDA, добровільна згода, DPA, ліцензія, маніфест походження). Формати: LeRobot, RLDS, MCAP / Rerun, HDF5 / Zarr.</div>
+                </details>
+                <details class="geo-faq-item">
+                    <summary><h3 class="faq-q">Чим це відрізняється від датасетів відео з камери на голові (егоцентричних)?</h3></summary>
+                    <div class="geo-faq-answer">Сама камера на голові пропускає хват. Sverkaus додає ракурси із зап’ястя й грудей, 3D-точки рук, сигнали дотику та м’язового зусилля, записує справжніх фахівців на різних діючих робочих місцях, а не одне повторюване завдання на стенді, зберігає й розмічає помилки та виправлення і перевіряє якість до передачі. Дослідження показують, що різноманітність важлива: скорочення різноманітності завдань на 25% зашкодило так само, як скорочення даних на 49% (RT-1, <a href="https://arxiv.org/abs/2212.06817" target="_blank" rel="noopener">arXiv:2212.06817</a>).</div>
+                </details>
+                <details class="geo-faq-item">
+                    <summary><h3 class="faq-q">Що отримують фабрики та склади?</h3></summary>
+                    <div class="geo-faq-answer">Вони заробляють на погодженому зборі даних під час звичайних змін і за бажання можуть дослідити автоматизацію: аналіз ручних процесів, оцінку економіки, підбір робототехнічних або технологічних партнерів і підготовку пілота. Партнерські ціни на впровадження обговорюються. Купувати робота для старту не потрібно.</div>
+                </details>
+                <details class="geo-faq-item">
+                    <summary><h3 class="faq-q">Як захищено приватність і комерційну таємницю на майданчику?</h3></summary>
+                    <div class="geo-faq-answer">Спершу підписуються угода з майданчиком, NDA і добровільна згода учасників. Запис ведеться офлайн, за замовчуванням без звуку, у кадрі руки, інструменти й робоче місце; обличчя сторонніх, екрани, документи й системи безпеки виключаються з кадру або розмиваються; керівник майданчика може зупинити запис будь-коли. Майданчики в ЄС працюють за GDPR.</div>
+                </details>
+                <details class="geo-faq-item">
+                    <summary><h3 class="faq-q">Де працює Sverkaus і як почати?</h3></summary>
+                    <div class="geo-faq-answer">База в Україні; Німеччина й Польща під проєкти; інші країни на запит. Командам робототехніки: надішліть завдання, морфологію робота, сенсори й формат даних через форму нижче або <a href="/uk/methodology#brief">бриф пілота</a>. Майданчикам: <a href="/uk/partners#partner-apply">запропонуйте процес</a> або запитайте через форму нижче.</div>
+                </details>
+            </div>
+        </div>
+    </section>
+
     <!-- Closing: both sides -->
     <section class="mn mn-end" id="contact">
         <div class="mn-wrap center">
             <p class="mn-big">Дані сьогодні.<br><span class="b">Впровадження далі.</span></p>
-            <p class="mn-sub">Питання? Запитайте свій AI вище або напишіть нам напряму.</p>
-            <div class="mn-mail">
-                <a href="mailto:gleb@sverkaus.com?subject=Pilot%20Requirements%20-%20Sverkaus">gleb@sverkaus.com</a>
-            </div>
+            <p class="mn-sub">Поставте запитання тут. Воно надійде одразу засновнику Глібу Гоші, який відповість на пошту.</p>
+            <form id="partner-form" class="partner-panel mn-form mn-ask-form" data-name-optional="1" novalidate>
+                <input type="hidden" id="partner-intent" name="intent" value="Question from the website">
+                <div class="partner-fields-row">
+                    <div class="partner-group">
+                        <label class="partner-label" for="partner-email">Ваша пошта</label>
+                        <input class="partner-input" id="partner-email" name="email" type="email" maxlength="160" placeholder="you@company.com" autocomplete="email" required>
+                    </div>
+                    <div class="partner-group">
+                        <label class="partner-label" for="partner-name">Ім’я та компанія (необов’язково)</label>
+                        <input class="partner-input" id="partner-name" name="name" type="text" maxlength="160" placeholder="Ваше ім’я та компанія" autocomplete="name">
+                    </div>
+                </div>
+                <div class="partner-group">
+                    <label class="partner-label" for="partner-message">Ваше запитання</label>
+                    <textarea class="partner-textarea" id="partner-message" name="message" maxlength="1470" placeholder="Що ви хочете дізнатися?" required></textarea>
+                </div>
+
+                <input class="partner-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+                <div class="partner-submit-row">
+                    <button type="submit" class="partner-submit-btn" id="partner-submit-btn">Надіслати</button>
+                    <span class="partner-status" id="partner-status" aria-live="polite"></span>
+                </div>
+                <p class="form-privacy-note">Ваші дані ми використовуємо лише для відповіді на ваш запит. Докладніше — у нашій <a href="/legal/privacy-policy">Політиці конфіденційності</a>.</p>
+            </form>
+            <p class="mn-sub mn-or">Зручніше поштою? <a href="mailto:gleb@sverkaus.com?subject=Pilot%20Requirements%20-%20Sverkaus">gleb@sverkaus.com</a></p>
+            <a class="mn-link" href="/uk/methodology#brief">Надіслати бриф пілота <span aria-hidden="true">→</span></a>
             <p class="mn-fine">Україна · Німеччина та Польща — під проєкт</p>
             <p class="mn-about">Sverkaus записує, як кваліфіковані фахівці виконують свою звичайну роботу на діючих робочих місцях — у пральнях, майстернях, на кухнях і складах, — за допомогою камер на голові, грудях і зап’ясті, 3D-трекінгу рук, тактильних рукавичок і sEMG, перевіряє якість на місці й постачає дані для навчання роботів у форматах LeRobot, RLDS, MCAP або HDF5. Майданчики заробляють на погодженому зборі даних і можуть розглянути опційний шлях до автоматизації разом із технологічними партнерами. <a href="/llms-full.txt">Повний опис для ШІ-асистентів</a> · <a href="/uk/methodology">Специфікації</a> · <a href="/uk/partners">Для майданчиків</a></p>
         </div>
@@ -233,7 +346,7 @@
 </footer>
 
 <script>window.SVK_I18N = {"object": "предмет", "wrist cam": "камера на зап’ясті", "Close": "Згорнути", "Details": "Детальніше", "Please fill in all fields.": "Будь ласка, заповніть усі поля.", "Please enter a valid email.": "Будь ласка, введіть коректний email.", "Sending…": "Надсилаємо…", "Sent. We’ll get back to you shortly.": "Надіслано. Ми скоро з вами зв’яжемося.", "Couldn’t send — please": "Не вдалося надіслати — будь ласка,", "Network error — please": "Помилка мережі — будь ласка,", "email us": "напишіть нам", "Diagnose": "Діагностика", "Identify": "Виявлення", "Collect": "Збір", "Validate": "Валідація", "Evaluate": "Оцінка", "Iterate": "Ітерація", "Data Engine": "Рушій даних", "BATCH AFTER BATCH": "ПАРТІЯ ЗА ПАРТІЄЮ"};</script>
-<script src="/assets/v3/v3.js?v=14"></script>
-<script src="/assets/v4/ask.js?v=8" defer></script>
+<script src="/assets/v3/v3.js?v=16"></script>
+<script src="/assets/v4/ask.js?v=9" defer></script>
 </body>
 </html>

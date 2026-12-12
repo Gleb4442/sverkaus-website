@@ -51,5 +51,10 @@ jobs:
           else
             git diff --name-only "$BEFORE" "${{ github.sha }}" > changed.txt
             cat changed.txt
-            xargs -r -a changed.txt python3 tools/indexnow.py --files
+            old=()
+            if grep -qx sitemap.xml changed.txt; then
+              git show "$BEFORE:sitemap.xml" > "$RUNNER_TEMP/old-sitemap.xml" 2>/dev/null || true
+              old=(--old-sitemap "$RUNNER_TEMP/old-sitemap.xml")
+            fi
+            xargs -r -a changed.txt python3 tools/indexnow.py --files "${old[@]}"
           fi

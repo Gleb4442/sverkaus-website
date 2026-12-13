@@ -17,7 +17,20 @@
         const toast = box.querySelector('.ask-toast');
         const copied = box.dataset.copied || 'Prompt copied — paste it into Gemini.';
         let aud = seg ? 'buyer' : 'one';
-        const prompt = () => box.dataset['prompt' + aud.charAt(0).toUpperCase() + aud.slice(1)] || box.dataset.promptOne || box.dataset.promptBuyer || '';
+        // Localized pages carry prompts in their own language. On the English page, a visitor whose
+        // browser speaks another language (one the site has no page for, or who picked EN) gets a
+        // line asking the assistant to answer in that language.
+        const replyIn = (() => {
+            const page = (document.documentElement.lang || 'en').toLowerCase().split('-')[0];
+            const tag = ((navigator.languages && navigator.languages[0]) || navigator.language || '').replace('_', '-');
+            const base = tag.toLowerCase().split('-')[0];
+            if (page !== 'en' || !base || base === 'en') return '';
+            let name = '';
+            try { name = new Intl.DisplayNames(['en'], { type: 'language' }).of(base) || ''; } catch (e) { /* old browser */ }
+            if (base === 'zh') name = /-(tw|hk|mo|hant)\b/i.test(tag) ? 'Traditional Chinese' : 'Simplified Chinese';
+            return name && name.toLowerCase() !== base ? ` Answer in ${name}.` : ` Answer in the language with code "${tag}".`;
+        })();
+        const prompt = () => (box.dataset['prompt' + aud.charAt(0).toUpperCase() + aud.slice(1)] || box.dataset.promptOne || box.dataset.promptBuyer || '') + replyIn;
         const apply = () => box.querySelectorAll('.ask-btn').forEach(a => { if (URLS[a.dataset.ai]) a.href = URLS[a.dataset.ai](prompt()); });
         const thumb = seg && seg.querySelector('.seg-thumb');
         const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

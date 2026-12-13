@@ -1,4 +1,4 @@
-/* DiskPulse product page. No network requests, no storage beyond the language choice. */
+/* One product page. No network requests, no storage beyond the language choice. */
 (function () {
   "use strict";
 
@@ -16,7 +16,7 @@
     var fromQuery = new URLSearchParams(location.search).get("lang");
     if (fromQuery === "ru" || fromQuery === "en") return fromQuery;
     try {
-      var saved = localStorage.getItem("diskpulse-lang");
+      var saved = localStorage.getItem("one-lang");
       if (saved === "ru" || saved === "en") return saved;
     } catch (e) { /* private mode */ }
     var preferred = (navigator.languages && navigator.languages[0]) || navigator.language || "en";
@@ -43,7 +43,7 @@
     applyRelease();
     applyGitHub();
     demo.render();
-    try { localStorage.setItem("diskpulse-lang", next); } catch (e) { /* ignore */ }
+    try { localStorage.setItem("one-lang", next); } catch (e) { /* ignore */ }
   }
 
   // ------------------------------------------------------------------ release state

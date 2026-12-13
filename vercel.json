@@ -4,7 +4,7 @@
   "trailingSlash": false,
   "headers": [
     {
-      "source": "/((?!assets/|specs/|any/|diskpulse/|api/).*)",
+      "source": "/((?!assets/|specs/|any/|one/|api/).*)",
       "headers": [
         {
           "key": "Link",
@@ -44,6 +44,16 @@
     }
   ],
   "redirects": [
+    {
+      "source": "/diskpulse",
+      "destination": "/one",
+      "permanent": true
+    },
+    {
+      "source": "/diskpulse/:path*",
+      "destination": "/one/:path*",
+      "permanent": true
+    },
     {
       "source": "/",
       "has": [

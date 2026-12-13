@@ -1,5 +1,5 @@
-/* DiskPulse — product page. Self-contained: system fonts, no external requests, no trackers.
-   Every URL in this module is relative, so the folder works at /diskpulse/ and as a subdomain root.
+/* One — product page. Self-contained: system fonts, no external requests, no trackers.
+   Every URL in this module is relative, so the folder works at /one/ and as a subdomain root.
    Palette mirrors the macOS app (PulseTheme.swift): grey window, lighter plates, near-black ink,
    one warm signal colour used only for "attention". Frameless: surfaces, never outlines. */
 

@@ -16,7 +16,9 @@
     var fromQuery = new URLSearchParams(location.search).get("lang");
     if (fromQuery === "ru" || fromQuery === "en") return fromQuery;
     try {
-      var saved = localStorage.getItem("one-lang");
+      // Shared with /one/index.html; the older keys only carry an earlier choice over.
+      var saved = localStorage.getItem("sverkaus-one-lang") || localStorage.getItem("one-lang") ||
+        localStorage.getItem("diskpulse-lang");
       if (saved === "ru" || saved === "en") return saved;
     } catch (e) { /* private mode */ }
     var preferred = (navigator.languages && navigator.languages[0]) || navigator.language || "en";
@@ -40,10 +42,13 @@
     document.querySelectorAll(".lang button").forEach(function (b) {
       b.setAttribute("aria-pressed", String(b.dataset.lang === next));
     });
+    document.querySelectorAll(".copy-btn").forEach(function (b) {
+      b.setAttribute("aria-label", LABELS[next].copy);
+    });
     applyRelease();
     applyGitHub();
     demo.render();
-    try { localStorage.setItem("one-lang", next); } catch (e) { /* ignore */ }
+    try { localStorage.setItem("sverkaus-one-lang", next); } catch (e) { /* ignore */ }
   }
 
   // ------------------------------------------------------------------ release state

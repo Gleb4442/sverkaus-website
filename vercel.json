@@ -4,7 +4,7 @@
   "trailingSlash": false,
   "headers": [
     {
-      "source": "/((?!assets/|specs/|any/|one/|api/).*)",
+      "source": "/((?!assets/|specs/|any/|one(?:/|$)|api/).*)",
       "headers": [
         {
           "key": "Link",
@@ -44,6 +44,36 @@
     }
   ],
   "redirects": [
+    {
+      "source": "/diskpulse/assets/css/diskpulse.css",
+      "destination": "/one/assets/css/one.css",
+      "permanent": true
+    },
+    {
+      "source": "/diskpulse/assets/js/diskpulse.js",
+      "destination": "/one/assets/js/one.js",
+      "permanent": true
+    },
+    {
+      "source": "/diskpulse/assets/img/diskpulse-icon-128.png",
+      "destination": "/one/assets/img/one-icon-128.png",
+      "permanent": true
+    },
+    {
+      "source": "/diskpulse/assets/img/diskpulse-icon-512.png",
+      "destination": "/one/assets/img/one-icon-512.png",
+      "permanent": true
+    },
+    {
+      "source": "/diskpulse/diskpulse-icon.png",
+      "destination": "/one/one-icon.png",
+      "permanent": true
+    },
+    {
+      "source": "/diskpulse-icon.png",
+      "destination": "/one/one-icon.png",
+      "permanent": true
+    },
     {
       "source": "/diskpulse",
       "destination": "/one",

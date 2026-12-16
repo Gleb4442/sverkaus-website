@@ -17,8 +17,9 @@ Until the first signed release exists, two switches stay off:
 
 - `index.html`: `const ONE_RELEASED = false;` shows the build-from-source command (`git clone … && ./install.sh`)
   and hides the Homebrew, DMG and `get.sh` options, which would answer 404.
-- `help.html` and `privacy.html`: `"released": false` in `<script id="release-config">` dims the Homebrew and `get.sh` commands (`.js-release-cmd`) and the download buttons.
-  `"repoPublic": true` there shows the GitHub links (the repository is public since 2026-12-16).
+- `help.html`: `"released": false` in `<script id="release-config">` dims the Homebrew and `get.sh` commands (`.js-release-cmd`).
+- `help.html` and `privacy.html`: `"repoPublic": true` in the same config shows the GitHub links
+  (the repository is public since 2026-12-16). `privacy.html` has no install commands; its `"released"` only keeps both configs in step.
 
 After the first public release:
 

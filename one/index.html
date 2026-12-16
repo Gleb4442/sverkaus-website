@@ -709,6 +709,8 @@
             overflow-x: auto;
         }
 
+        [hidden] { display: none !important; }
+
         .copy-btn {
             background: rgba(255, 255, 255, 0.08);
             border: 1px solid var(--border);
@@ -1047,9 +1049,15 @@
         <section class="install-box">
             <h2 class="install-title" id="txt-install-title">Get One for Mac</h2>
             <p class="install-sub" id="txt-install-sub">
-                Free &amp; open source under MIT. No accounts, no telemetry, verified Developer ID signature.
+                Free &amp; open source under MIT. No accounts, no telemetry. Signed downloads are coming soon; for now, build it from source with one command (macOS 15+ and the Xcode Command Line Tools).
             </p>
 
+            <div class="cmd-pill" id="install-source">
+                <code class="cmd-text">git clone https://github.com/Gleb4442/one.git &amp;&amp; cd one &amp;&amp; ./install.sh</code>
+                <button class="copy-btn" data-copy="git clone https://github.com/Gleb4442/one.git &amp;&amp; cd one &amp;&amp; ./install.sh">Copy</button>
+            </div>
+
+            <div id="install-release" hidden>
             <div class="cmd-pill">
                 <code class="cmd-text">brew install --cask gleb4442/tap/one</code>
                 <button class="copy-btn" data-copy="brew install --cask gleb4442/tap/one">Copy</button>
@@ -1069,6 +1077,7 @@
                     <code class="cmd-text" style="font-size:11px;">curl -fsSL https://github.com/Gleb4442/one/releases/latest/download/get.sh | bash</code>
                     <button class="copy-btn" data-copy="curl -fsSL https://github.com/Gleb4442/one/releases/latest/download/get.sh | bash" style="padding:4px 8px; font-size:9px;">Copy</button>
                 </div>
+            </div>
             </div>
         </section>
 
@@ -1096,6 +1105,12 @@
         </div>
     </footer>
 
+    <script>
+        // Flip to true once the first signed release (One.dmg, get.sh, the Homebrew tap) is published.
+        const ONE_RELEASED = false;
+        document.getElementById('install-release').hidden = !ONE_RELEASED;
+        document.getElementById('install-source').hidden = ONE_RELEASED;
+    </script>
     <script>
         // Copy to clipboard
         document.querySelectorAll('.copy-btn[data-copy]').forEach(btn => {
@@ -1259,6 +1274,7 @@
                 c4Desc: "Cleans only files that safely rebuild themselves. Open applications are never quit. Uncommitted git work, user documents, and active agent sessions are strictly untouchable.",
                 installTitle: "Get One for Mac",
                 installSub: "Free & open source under MIT. No accounts, no telemetry, verified Developer ID signature.",
+                installSubSource: "Free & open source under MIT. No accounts, no telemetry. Signed downloads are coming soon; for now, build it from source with one command (macOS 15+ and the Xcode Command Line Tools).",
                 dmgBtn: "Download One.dmg"
             },
             ru: {
@@ -1288,6 +1304,7 @@
                 c4Desc: "Удаляется только то, что пересоберётся само. Открытые программы не закрываются никогда. Репозитории с незакоммиченной работой и документы абсолютно неприкосновенны.",
                 installTitle: "Установить One на Mac",
                 installSub: "Бесплатно и с открытым исходным кодом (MIT). Без аккаунтов и аналитики, подписано Apple Developer ID.",
+                installSubSource: "Бесплатно и с открытым исходным кодом (MIT). Без аккаунтов и аналитики. Подписанная сборка для скачивания скоро появится, а пока One собирается из исходников одной командой (нужны macOS 15+ и Xcode Command Line Tools).",
                 dmgBtn: "Скачать One.dmg"
             }
         };
@@ -1329,7 +1346,7 @@
             document.getElementById('c4-desc').textContent = t.c4Desc;
 
             document.getElementById('txt-install-title').textContent = t.installTitle;
-            document.getElementById('txt-install-sub').textContent = t.installSub;
+            document.getElementById('txt-install-sub').textContent = ONE_RELEASED ? t.installSub : t.installSubSource;
             document.getElementById('btn-dmg-link').querySelector('span').textContent = t.dmgBtn;
         }
 

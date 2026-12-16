@@ -17,14 +17,15 @@ Until the first signed release exists, two switches stay off:
 
 - `index.html`: `const ONE_RELEASED = false;` shows the build-from-source command (`git clone … && ./install.sh`)
   and hides the Homebrew, DMG and `get.sh` options, which would answer 404.
-- `help.html` and `privacy.html`: `"released": false` in `<script id="release-config">` dims the install commands.
+- `help.html` and `privacy.html`: `"released": false` in `<script id="release-config">` dims the Homebrew and `get.sh` commands (`.js-release-cmd`) and the download buttons.
   `"repoPublic": true` there shows the GitHub links (the repository is public since 2026-12-16).
 
 After the first public release:
 
 1. check that `https://github.com/Gleb4442/one/releases/latest/download/One.dmg` answers 200;
 2. set `ONE_RELEASED = true` in `index.html`;
-3. set `"released": true` (and optionally `"version"`) in `help.html` and `privacy.html`.
+3. set `"released": true, "dmgURL": "https://github.com/Gleb4442/one/releases/latest/download/One.dmg"`
+   (and optionally `"version"`) in `help.html` and `privacy.html`; `one.js` treats the page as released only when both are set.
 
 The DMG link always points at the latest release, so later releases need no change here.
 The Homebrew command works once `github.com/Gleb4442/homebrew-tap` contains `Casks/one.rb`

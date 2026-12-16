@@ -70,7 +70,7 @@
       var key = code.dataset.cmd;
       if (config[key]) code.textContent = config[key];
     });
-    document.querySelectorAll(".copy-chip, .cmd-card").forEach(function (el) {
+    document.querySelectorAll(".copy-chip, .cmd-card, .js-release-cmd").forEach(function (el) {
       el.style.opacity = released ? "" : "0.6";
     });
     var version = document.querySelector(".js-version");

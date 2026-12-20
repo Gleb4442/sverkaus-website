@@ -368,5 +368,11 @@
  "s396": "姓名和公司（选填）",
  "s397": "您的问题",
  "s398": "您想了解什么？",
- "s399": "更喜欢邮件？<a href=\"mailto:gleb@sverkaus.com?subject=Pilot%20Requirements%20-%20Sverkaus\">gleb@sverkaus.com</a>"
+ "s399": "更喜欢邮件？<a href=\"mailto:gleb@sverkaus.com?subject=Pilot%20Requirements%20-%20Sverkaus\">gleb@sverkaus.com</a>",
+ "s400": "为什么要在现场",
+ "s401": "<span class=\"a\">机器人在真实工作中学习。</span> <span class=\"b\">造机器人的人也这么说。</span>",
+ "s403": "部署数据买不到，只能靠自己挣来。",
+ "s404": "机器人自主工作，需要时会请求帮助。正是这些帮助带来最有价值的数据。",
+ "s405": "<span class=\"a\">帮你挣到这些数据，是我们的工作。</span> <span class=\"b\">我们安排现场、派人驻场，并运行数据闭环。</span>",
+ "s406": "引语来自公开采访。Sverkaus 与 Walden Robotics 无任何关联。"
 }

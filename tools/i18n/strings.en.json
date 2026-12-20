@@ -3089,5 +3089,53 @@
   "where": [
    "index:body"
   ]
+ },
+ {
+  "id": "s400",
+  "en": "Why on site",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s401",
+  "en": "<span class=\"a\">Robots learn where the work is.</span> <span class=\"b\">The people building them say so too.</span>",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s403",
+  "en": "Deployment data can’t be bought. It has to be earned.",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s404",
+  "en": "The robots work on their own and call for help when needed. That help is the most valuable data.",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s405",
+  "en": "<span class=\"a\">Earning it is our job.</span> <span class=\"b\">We arrange the site, put a person on the floor and run the data loop.</span>",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s406",
+  "en": "Quotes from public interviews. Sverkaus is not affiliated with Walden Robotics.",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
  }
 ]

@@ -368,5 +368,11 @@
  "s396": "Imię i firma (opcjonalnie)",
  "s397": "Twoje pytanie",
  "s398": "Co chcesz wiedzieć?",
- "s399": "Wolisz e-mail? <a href=\"mailto:gleb@sverkaus.com?subject=Pilot%20Requirements%20-%20Sverkaus\">gleb@sverkaus.com</a>"
+ "s399": "Wolisz e-mail? <a href=\"mailto:gleb@sverkaus.com?subject=Pilot%20Requirements%20-%20Sverkaus\">gleb@sverkaus.com</a>",
+ "s400": "Dlaczego na miejscu",
+ "s401": "<span class=\"a\">Roboty uczą się tam, gdzie toczy się praca.</span> <span class=\"b\">Mówią to też ci, którzy je budują.</span>",
+ "s403": "Danych z wdrożeń nie da się kupić. Trzeba na nie zapracować.",
+ "s404": "Roboty pracują samodzielnie i w razie potrzeby wzywają pomoc. To właśnie ta pomoc daje najcenniejsze dane.",
+ "s405": "<span class=\"a\">Zapracowanie na nie to nasza robota.</span> <span class=\"b\">Organizujemy miejsce, zapewniamy człowieka na miejscu i prowadzimy pętlę danych.</span>",
+ "s406": "Cytaty z publicznych wywiadów. Sverkaus nie jest powiązany z Walden Robotics."
 }

@@ -3123,14 +3123,6 @@
   ]
  },
  {
-  "id": "s405",
-  "en": "<span class=\"a\">Earning it is our job.</span> <span class=\"b\">We arrange the site, put a person on the floor and run the data loop.</span>",
-  "kind": "html",
-  "where": [
-   "index:body"
-  ]
- },
- {
   "id": "s407",
   "en": "Stronger models need fewer corrections on site, yet improve more from them.",
   "kind": "html",
@@ -3141,14 +3133,6 @@
  {
   "id": "s408",
   "en": "Quotes from public talks and interviews. Photos: SiliconANGLE, MIT CSAIL. Sverkaus is not affiliated with Walden Robotics.",
-  "kind": "html",
-  "where": [
-   "index:body"
-  ]
- },
- {
-  "id": "s409",
-  "en": "<b>Sverkaus</b> <span>That’s where we come in</span>",
   "kind": "html",
   "where": [
    "index:body"

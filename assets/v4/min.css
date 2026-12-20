@@ -472,18 +472,18 @@ html.js-mn .mn-lines li.lit { opacity: 1; }
 .vo-card::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(15,23,42,.10) 0%, rgba(15,23,42,.35) 45%, rgba(15,23,42,.78) 100%); }
 .vo-q { margin: 0; max-width: 820px; font-family: var(--font-display); font-size: clamp(26px, 3.6vw, 46px); font-weight: 800; line-height: 1.08; letter-spacing: -0.03em; color: #fff; text-wrap: balance; text-shadow: 0 2px 24px rgba(0,0,0,.25); }
 .vo-q p { margin: 0; }
-.vo-q-us .b { color: rgba(255,255,255,.7); }
 .vo-gist { max-width: 640px; margin: 14px 0 0; font-size: 15px; line-height: 1.5; color: rgba(255,255,255,.82); }
 html[lang="en"] .vo-gist { display: none; }
 .vo-by { margin-top: 20px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; font-size: 14px; color: rgba(255,255,255,.72); }
 .vo-by b { font-family: var(--font-display); font-weight: 800; color: #fff; }
 .vo-by a { color: #bcd4ff; font-weight: 600; text-decoration: none; }
 .vo-by a:hover { text-decoration: underline; }
-/* closing card: just the logo on a pale, quiet wash of the site blue */
-.vo-us { justify-content: center; align-items: center; }
+/* closing card: our promise, logo + text, no background */
+.vo-us { justify-content: center; -webkit-mask-image: none; mask-image: none; }
 .vo-us::after { display: none; }
-.vo-us .vo-photo { filter: none; background: radial-gradient(55% 65% at 30% 30%, #ffffff, rgba(255,255,255,0) 70%), radial-gradient(60% 70% at 75% 75%, #dce8ff, rgba(220,232,255,0) 70%), #edf3ff; }
-.vo-logo { width: clamp(96px, 12vw, 140px); height: auto; filter: drop-shadow(0 14px 28px rgba(37,99,235,.18)); }
+.vo-us .vo-q { color: #0f172a; text-shadow: none; }
+.vo-us .vo-q-us .b { color: #64748b; }
+.vo-logo { width: 56px; height: 56px; margin-bottom: 22px; filter: drop-shadow(0 8px 18px rgba(37,99,235,.18)); }
 .vo-note { margin: 24px 0 0; font-size: 12.5px; color: #94a3b8; text-align: center; }
 
 /* scroll stage: one card at a time, coming out of the centre */

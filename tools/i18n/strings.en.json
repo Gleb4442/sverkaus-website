@@ -3123,6 +3123,14 @@
   ]
  },
  {
+  "id": "s405",
+  "en": "<span class=\"a\">Earning it is our job.</span> <span class=\"b\">We arrange the site, put a person on the floor and run the data loop.</span>",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
   "id": "s407",
   "en": "Stronger models need fewer corrections on site, yet improve more from them.",
   "kind": "html",

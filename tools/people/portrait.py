@@ -1,0 +1,89 @@
+"""Prepare a speaker photo for the "Why on site" quote cards.
+
+The person stays sharp; everything behind them is blurred (portrait mode).
+The card's CSS then feathers the picture into the page at the edges.
+
+    pip install rembg onnxruntime 'opencv-contrib-python-headless<5'
+
+    python3 tools/people/portrait.py <src> <name> [--crop x0,y0,x1,y1]
+        [--keep-x x0,x1] [--fade-y y0,y1] [--upscale models/EDSR_x4.pb] [--backdrop]
+        -> assets/people/<name>.jpg  (1920x1080, JPEG q82)
+
+--crop      region of the source to use before anything else
+--keep-x    keep only the part of the person mask between these x (source
+            pixels) - drops other people in the frame into the blurred background
+--fade-y    let the person melt into the blur between these y (cropped pixels),
+            like a shallow depth of field, instead of a hard cut at a table edge
+--upscale   EDSR x4 model for small sources (raw.githubusercontent.com/
+            Saafke/EDSR_Tensorflow/master/models/EDSR_x4.pb)
+--backdrop  for studio headshots: put the person, right of centre and a bit
+            smaller, on a soft
+            navy backdrop in the site palette instead of the studio wall
+"""
+import argparse
+import numpy as np
+from PIL import Image, ImageFilter
+from rembg import new_session, remove
+
+W, H = 1920, 1080
+
+ap = argparse.ArgumentParser()
+ap.add_argument('src'); ap.add_argument('name')
+ap.add_argument('--crop'); ap.add_argument('--keep-x'); ap.add_argument('--fade-y'); ap.add_argument('--upscale')
+ap.add_argument('--backdrop', action='store_true')
+a = ap.parse_args()
+
+im = Image.open(a.src).convert('RGB')
+if a.crop:
+    im = im.crop(tuple(int(v) for v in a.crop.split(',')))
+if a.upscale:
+    import cv2
+    sr = cv2.dnn_superres.DnnSuperResImpl_create(); sr.readModel(a.upscale); sr.setModel('edsr', 4)
+    im = Image.fromarray(sr.upsample(np.asarray(im)[:, :, ::-1])[:, :, ::-1])
+
+mask = remove(im, session=new_session('birefnet-portrait'), only_mask=True)
+m = np.asarray(mask, dtype=np.float32) / 255
+if a.keep_x:
+    x0, x1 = (int(v) for v in a.keep_x.split(','))
+    m[:, :x0] = 0; m[:, x1:] = 0
+if a.fade_y:
+    y0, y1 = (int(v) for v in a.fade_y.split(','))
+    t = np.clip((np.arange(m.shape[0], dtype=np.float32) - y0) / (y1 - y0), 0, 1)
+    m *= (1 - t * t * (3 - 2 * t))[:, None]
+
+
+def blur(arr, r):
+    return np.asarray(Image.fromarray(arr).filter(ImageFilter.GaussianBlur(r)), dtype=np.float32)
+
+
+if a.backdrop:
+    # tighten the matte a touch so no studio-white fringe shows on the dark backdrop
+    m = np.clip((m - 0.12) / 0.88, 0, 1)
+    # smaller and higher than a plain crop, so the face sits clear of the quote
+    # on a phone; the cut-off shoulders melt into the backdrop
+    ph = int(H * 0.64); pw = round(im.width * ph / im.height)
+    person = np.asarray(im.resize((pw, ph), Image.LANCZOS), dtype=np.float32)
+    pm = np.asarray(Image.fromarray((m * 255).astype(np.uint8)).resize((pw, ph), Image.LANCZOS), dtype=np.float32) / 255
+    t = np.clip((np.arange(ph, dtype=np.float32) / ph - 0.55) / 0.45, 0, 1)
+    pm = (pm * (1 - t * t * (3 - 2 * t))[:, None])[..., None]
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    glow = np.exp(-(((xx - W * 0.74) / (W * 0.42)) ** 2 + ((yy - H * 0.30) / (H * 0.75)) ** 2))[..., None]
+    out = np.array([15, 23, 42], np.float32) * (1 - glow) + np.array([37, 72, 160], np.float32) * glow
+    cx = int(W * 0.74) - pw // 2; top = int(H * 0.04)
+    region = out[top:top + ph, cx:cx + pw]
+    out[top:top + ph, cx:cx + pw] = person * pm + region * (1 - pm)
+else:
+    rgb = np.asarray(im, dtype=np.float32)
+    bgw = 1 - m
+    r = im.width / 70
+    # blur only the background so the person does not bleed into it
+    num = np.stack([blur(np.clip(rgb[..., c] * bgw, 0, 255).astype(np.uint8), r) for c in range(3)], -1)
+    den = blur((bgw * 255).astype(np.uint8), r)[..., None] / 255
+    bg = np.where(den > 0.02, num / np.maximum(den, 1e-3), blur(np.asarray(im), r))
+    out = rgb * m[..., None] + bg * (1 - m[..., None])
+    out = np.asarray(Image.fromarray(np.clip(out, 0, 255).astype(np.uint8)).resize((W, H), Image.LANCZOS), dtype=np.float32)
+
+res = Image.fromarray(np.clip(out, 0, 255).astype(np.uint8))
+path = f'assets/people/{a.name}.jpg'
+res.save(path, quality=82, optimize=True, progressive=True)
+print(path, res.size)

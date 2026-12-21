@@ -7,7 +7,7 @@ The card's CSS then feathers the picture into the page at the edges.
 
     python3 tools/people/portrait.py <src> <name> [--crop x0,y0,x1,y1]
         [--keep-x x0,x1] [--fade-y y0,y1] [--upscale models/EDSR_x4.pb] [--backdrop]
-        -> assets/people/<name>.jpg  (1920x1080, JPEG q82)
+        -> assets/people/<name>.jpg  (1920x1080 frame plus a blurred margin, JPEG q82)
 
 --crop      region of the source to use before anything else
 --keep-x    keep only the part of the person mask between these x (source
@@ -69,7 +69,7 @@ if a.backdrop:
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
     glow = np.exp(-(((xx - W * 0.74) / (W * 0.42)) ** 2 + ((yy - H * 0.30) / (H * 0.75)) ** 2))[..., None]
     out = np.array([15, 23, 42], np.float32) * (1 - glow) + np.array([37, 72, 160], np.float32) * glow
-    cx = int(W * 0.74) - pw // 2; top = int(H * 0.04)
+    cx = int(W * 0.74) - pw // 2; top = int(H * 0.08)
     region = out[top:top + ph, cx:cx + pw]
     out[top:top + ph, cx:cx + pw] = person * pm + region * (1 - pm)
 else:
@@ -82,6 +82,22 @@ else:
     bg = np.where(den > 0.02, num / np.maximum(den, 1e-3), blur(np.asarray(im), r))
     out = rgb * m[..., None] + bg * (1 - m[..., None])
     out = np.asarray(Image.fromarray(np.clip(out, 0, 255).astype(np.uint8)).resize((W, H), Image.LANCZOS), dtype=np.float32)
+
+# Margin around the frame (PX of the width each side, PY of the height top and
+# bottom), filled by stretching the frame's edge pixels and blurring hard. The
+# card's photo layer reaches this far past the card (min.css: .vo-photo inset)
+# and fades out over it, so the person keeps their size while the picture
+# melts into the page over a long distance.
+PX, PY = 0.12, 0.24
+px, py = int(W * PX), int(H * PY)
+pad = np.pad(out, ((py, py), (px, px), (0, 0)), mode='edge')
+soft = blur(np.clip(pad, 0, 255).astype(np.uint8), 48)
+yy, xx = np.mgrid[0:pad.shape[0], 0:pad.shape[1]].astype(np.float32)
+dx = np.maximum(np.maximum(px - xx, xx - (px + W - 1)), 0) / px
+dy = np.maximum(np.maximum(py - yy, yy - (py + H - 1)), 0) / py
+k = np.clip(np.maximum(dx, dy) * 2.5, 0, 1)[..., None]
+k = k * k * (3 - 2 * k)
+out = pad * (1 - k) + soft * k
 
 res = Image.fromarray(np.clip(out, 0, 255).astype(np.uint8))
 path = f'assets/people/{a.name}.jpg'

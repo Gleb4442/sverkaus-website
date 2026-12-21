@@ -1,12 +1,14 @@
 /* "Why on site": quote cards held in a sticky stage. As the page scrolls,
-   each card comes out of the centre (small, blurred, faint -> sharp), holds,
-   then drifts forward and fades while the next one emerges.
-   Photos: set style="--photo:url(/assets/people/x.jpg)" on a .vo-card; min.css blurs it.
+   each card comes out of the centre (small, faint, photo blurred -> sharp),
+   holds, then drifts forward and fades while the next one emerges. Only the
+   photo layer is blurred in motion; the text just fades and scales.
+   Photos: set style="--photo:url(/assets/people/x.jpg)" on a .vo-card.
    Without JS or with reduced motion the cards simply stack. */
 (() => {
     const vo = document.querySelector('.vo');
     if (!vo || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const cards = [...vo.querySelectorAll('.vo-card')];
+    const photos = cards.map(c => c.querySelector('.vo-photo'));
     const n = cards.length;
     if (!n) return;
     vo.classList.add('js-vo');
@@ -35,7 +37,7 @@
             const b = d < 0 ? 22 * e : 12 * e;
             c.style.opacity = o.toFixed(3);
             c.style.transform = `translate(-50%, -50%) scale(${s.toFixed(4)})`;
-            c.style.filter = b > 0.2 ? `blur(${b.toFixed(1)}px)` : 'none';
+            if (photos[i]) photos[i].style.filter = b > 0.2 ? `blur(${b.toFixed(1)}px)` : 'none';
             c.style.visibility = o < 0.01 ? 'hidden' : 'visible';
             c.classList.toggle('is-on', o > 0.6);
         });

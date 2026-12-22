@@ -3139,8 +3139,24 @@
   ]
  },
  {
-  "id": "s408",
-  "en": "Quotes from public talks and interviews. Photos: SiliconANGLE, MIT CSAIL. Sverkaus is not affiliated with Walden Robotics.",
+  "id": "s409",
+  "en": "The real world is the best model there is: always up to date, with every detail in it.",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s410",
+  "en": "Real robots can collect data while they do useful work, like driving taxis or sorting packages.",
+  "kind": "html",
+  "where": [
+   "index:body"
+  ]
+ },
+ {
+  "id": "s412",
+  "en": "Quotes from public talks, interviews and papers. Photos: SiliconANGLE, MIT CSAIL, UC Berkeley AUTOLAB, adriengaidon.com. Sverkaus is not affiliated with the people quoted or their organizations.",
   "kind": "html",
   "where": [
    "index:body"

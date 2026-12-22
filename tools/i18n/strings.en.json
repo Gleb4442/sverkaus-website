@@ -268,14 +268,6 @@
   ]
  },
  {
-  "id": "s041",
-  "en": "Sverkaus records skilled professionals doing their normal jobs in live workplaces — laundries, workshops, kitchens, warehouses — with head, chest and wrist cameras, 3D hand tracking, tactile gloves and sEMG, checks quality on site and delivers robot-training data in LeRobot, RLDS, MCAP or HDF5. Sites earn from agreed capture and can explore an optional path to automation with technology partners. <a href=\"/llms-full.txt\">Full description for AI assistants</a> · <a href=\"/methodology\">Specs</a> · <a href=\"/partners\">For sites</a>",
-  "kind": "html",
-  "where": [
-   "index:body"
-  ]
- },
- {
   "id": "s044",
   "en": "Sverkaus Physical AI Data Lab",
   "kind": "html",
@@ -2527,14 +2519,6 @@
   ]
  },
  {
-  "id": "s329",
-  "en": "Wrist cameras · 3D hand pose · touch · sEMG",
-  "kind": "html",
-  "where": [
-   "index:body"
-  ]
- },
- {
   "id": "s330",
   "en": "<span class=\"a\">More than a dataset.</span> <span class=\"b\">One partner from your task to deployment.</span>",
   "kind": "html",
@@ -2699,27 +2683,11 @@
   ]
  },
  {
-  "id": "s351",
-  "en": "Sverkaus is a Physical AI data lab based in Ukraine that records skilled professionals doing their normal jobs in live workplaces and delivers robot-training data captured to each buyer’s spec. Sites earn from agreed capture and can explore an optional path to automation.",
-  "kind": "html",
-  "where": [
-   "index:body"
-  ]
- },
- {
   "id": "s352",
   "en": "Send a pilot brief <span aria-hidden=\"true\">→</span>",
   "kind": "html",
   "where": [
    "index:body"
-  ]
- },
- {
-  "id": "s353",
-  "en": "Sverkaus is a Physical AI data lab based in Ukraine that records skilled professionals doing their normal jobs in live workplaces and delivers robot-training data captured to each buyer’s spec. This page explains how a capture is scoped, how quality is checked on site and how each batch is released.",
-  "kind": "html",
-  "where": [
-   "methodology:body"
   ]
  },
  {
@@ -2896,46 +2864,6 @@
   "kind": "attr",
   "where": [
    "methodology:body"
-  ]
- },
- {
-  "id": "s376",
-  "en": "Sverkaus is a Physical AI data lab based in Ukraine that records skilled professionals doing their normal jobs in live workplaces and delivers robot-training data captured to each buyer’s spec. This page compares four ways robotics teams source manipulation data and where each one stalls.",
-  "kind": "html",
-  "where": [
-   "compare:body"
-  ]
- },
- {
-  "id": "s377",
-  "en": "Sverkaus is a Physical AI data lab based in Ukraine that records skilled professionals doing their normal jobs in live workplaces and delivers robot-training data captured to each buyer’s spec. This page maps the workplaces where Sverkaus records to the sensors each task needs.",
-  "kind": "html",
-  "where": [
-   "domains:body"
-  ]
- },
- {
-  "id": "s378",
-  "en": "Sverkaus is a Physical AI data lab based in Ukraine that records skilled professionals doing their normal jobs in live workplaces and delivers robot-training data captured to each buyer’s spec. This page covers the export formats, provenance manifest and checksums delivered with each batch.",
-  "kind": "html",
-  "where": [
-   "formats:body"
-  ]
- },
- {
-  "id": "s379",
-  "en": "Sverkaus is a Physical AI data lab based in Ukraine that records skilled professionals doing their normal jobs in live workplaces and delivers robot-training data captured to each buyer’s spec. This page covers the agreements, consent and on-site privacy rules that apply before, during and after capture.",
-  "kind": "html",
-  "where": [
-   "privacy:body"
-  ]
- },
- {
-  "id": "s380",
-  "en": "Sverkaus is a Physical AI data lab based in Ukraine that records skilled professionals doing their normal jobs in live workplaces for robotics teams. Sites that open an operation earn from agreed capture and can explore an optional, per-project path to automation.",
-  "kind": "html",
-  "where": [
-   "partners:body"
   ]
  },
  {

@@ -605,8 +605,6 @@
         const wordEl = bar.querySelector('.brand-word');
         const slotEl = bar.querySelector('.brand-slot');
         const glassEl = bar.querySelector('.glass');
-        // fade the inner line: .bottom-projects has opacity:1 !important after the intro
-        const tagEl = scene ? (scene.querySelector('.bottom-projects .tagline') || scene.querySelector('.bottom-projects')) : null;
         const smooth = t => t * t * (3 - 2 * t);
         const lerpN = (a, b, t) => a + (b - a) * t;
         const clamp01 = v => Math.min(1, Math.max(0, v));
@@ -643,7 +641,6 @@
             }
             if (brandEl) brandEl.style.gap = (10 * (1 - e)).toFixed(1) + 'px';
             if (slotEl) { const z = lerpN(38, 36, e).toFixed(1) + 'px'; slotEl.style.width = z; slotEl.style.height = z; }
-            if (tagEl) tagEl.style.opacity = clamp01(1 - cur * 2.2).toFixed(3);
 
             const nowDocked = e > 0.5;
             if (nowDocked !== docked) { docked = nowDocked; hdr.classList.toggle('docked', docked); }

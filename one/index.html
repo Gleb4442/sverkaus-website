@@ -1,1361 +1,150 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta property="og:title" content="One — Sverkaus">
-    <meta property="og:description" content="Lightweight macOS menu-bar utility that stops your disk and memory from filling up mid-build. Safe, visual, 100% local.">
-    <title>One — Sverkaus</title>
-    <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg: #141416;
-            --surface: #1c1c1f;
-            --surface-elevated: #242428;
-            --border: rgba(255, 255, 255, 0.08);
-            --border-hover: rgba(255, 255, 255, 0.18);
-            --text-main: #f0f0f2;
-            --text-muted: #888890;
-            --text-dim: #5c5c64;
-            --accent: #a3e635;
-            --accent-dim: rgba(163, 230, 53, 0.12);
-            --accent-glow: rgba(163, 230, 53, 0.28);
-            --danger: #ef4444;
-            --warning: #f59e0b;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            background-color: var(--bg);
-            color: var(--text-main);
-            font-family: 'JetBrains Mono', monospace;
-            cursor: crosshair;
-            overflow-x: hidden;
-            overflow-y: auto;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            line-height: 1.5;
-        }
-
-        /* Top Header Navigation */
-        .site-header {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 20px 32px;
-            z-index: 1000;
-            background: rgba(20, 20, 22, 0.85);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border-bottom: 1px solid var(--border);
-        }
-
-        .brand-link {
-            font-size: 11px;
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
-            color: var(--text-main);
-            text-decoration: none;
-            font-weight: 800;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            transition: color 0.2s ease;
-        }
-
-        .brand-link:hover {
-            color: var(--accent);
-        }
-
-        .brand-link span.arrow {
-            color: var(--text-dim);
-            transition: transform 0.2s ease, color 0.2s ease;
-        }
-
-        .brand-link:hover span.arrow {
-            color: var(--accent);
-            transform: translateX(-3px);
-        }
-
-        .header-actions {
-            display: flex;
-            align-items: center;
-            gap: 16px;
-        }
-
-        .lang-btn {
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid var(--border);
-            color: var(--text-muted);
-            font-family: inherit;
-            font-size: 10px;
-            font-weight: 800;
-            letter-spacing: 0.14em;
-            padding: 5px 11px;
-            border-radius: 9999px;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-
-        .lang-btn:hover {
-            color: #ffffff;
-            border-color: rgba(255, 255, 255, 0.3);
-            background: rgba(255, 255, 255, 0.08);
-        }
-
-        .github-btn {
-            font-size: 11px;
-            font-weight: 700;
-            color: var(--text-muted);
-            text-decoration: none;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-            transition: color 0.2s ease;
-        }
-
-        .github-btn:hover {
-            color: #ffffff;
-        }
-
-        /* Page Layout */
-        .page-wrap {
-            flex: 1;
-            width: 100%;
-            max-width: 960px;
-            margin: 0 auto;
-            padding: 110px 24px 80px;
-            display: flex;
-            flex-direction: column;
-            gap: 80px;
-        }
-
-        /* Hero */
-        .hero {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-            gap: 20px;
-            padding-top: 20px;
-        }
-
-        .hero-badge-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            padding: 4px 12px;
-            border-radius: 9999px;
-            background: var(--accent-dim);
-            color: var(--accent);
-            border: 1px solid rgba(163, 230, 53, 0.24);
-        }
-
-        .hero-badge-pill .pulse-dot {
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            background: var(--accent);
-            box-shadow: 0 0 8px var(--accent);
-            animation: pulse 2s infinite;
-        }
-
-        @keyframes pulse {
-            0%, 100% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.5; transform: scale(0.85); }
-        }
-
-        .hero-title {
-            font-family: 'Outfit', sans-serif;
-            font-size: clamp(48px, 9vw, 84px);
-            font-weight: 900;
-            letter-spacing: 0.04em;
-            text-transform: uppercase;
-            line-height: 0.95;
-            color: #ffffff;
-        }
-
-        .hero-subtitle {
-            font-size: clamp(14px, 2.5vw, 17px);
-            color: var(--text-muted);
-            max-width: 640px;
-            line-height: 1.6;
-        }
-
-        .hero-meta-row {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 16px;
-            flex-wrap: wrap;
-            font-size: 11px;
-            color: var(--text-dim);
-            letter-spacing: 0.06em;
-        }
-
-        .hero-meta-row span.sep {
-            opacity: 0.3;
-        }
-
-        /* Interactive Menu Bar Mockup (The Hero Centerpiece) */
-        .mockup-container {
-            width: 100%;
-            max-width: 580px;
-            margin: 10px auto 0;
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-        }
-
-        /* Simulated macOS Menu Bar Strip */
-        .sim-menubar {
-            background: rgba(30, 30, 34, 0.7);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 6px 16px;
-            display: flex;
-            align-items: center;
-            justify-content: flex-end;
-            gap: 16px;
-            font-size: 11px;
-            color: var(--text-muted);
-            user-select: none;
-        }
-
-        .sim-menu-item {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            font-weight: 600;
-            cursor: pointer;
-            padding: 2px 6px;
-            border-radius: 4px;
-            transition: all 0.2s ease;
-        }
-
-        .sim-menu-item.active {
-            background: rgba(255, 255, 255, 0.08);
-            color: #ffffff;
-        }
-
-        .sim-pulse-icon {
-            width: 14px;
-            height: 14px;
-            border-radius: 3px;
-        }
-
-        /* The One Popover Card */
-        .popover-card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 24px;
-            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), 0 0 1px rgba(255, 255, 255, 0.1);
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-            text-align: left;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .popover-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 20%;
-            width: 60%;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, rgba(163, 230, 53, 0.4), transparent);
-        }
-
-        .popover-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .popover-app-title {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .popover-app-title img {
-            width: 28px;
-            height: 28px;
-            border-radius: 7px;
-        }
-
-        .popover-app-name {
-            font-family: 'Outfit', sans-serif;
-            font-size: 16px;
-            font-weight: 800;
-            color: #ffffff;
-            letter-spacing: 0.02em;
-        }
-
-        .popover-app-tag {
-            font-size: 10px;
-            color: var(--text-dim);
-            letter-spacing: 0.05em;
-        }
-
-        .live-status-chip {
-            background: rgba(163, 230, 53, 0.1);
-            border: 1px solid rgba(163, 230, 53, 0.2);
-            color: var(--accent);
-            font-size: 10px;
-            font-weight: 700;
-            padding: 3px 8px;
-            border-radius: 9999px;
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-        }
-
-        /* Gauge Area */
-        .gauge-area {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .gauge-numbers {
-            display: flex;
-            align-items: baseline;
-            justify-content: space-between;
-        }
-
-        .gauge-free {
-            font-family: 'Outfit', sans-serif;
-            font-size: 32px;
-            font-weight: 900;
-            color: #ffffff;
-            line-height: 1;
-        }
-
-        .gauge-free span.unit {
-            font-size: 18px;
-            font-weight: 600;
-            color: var(--text-muted);
-            margin-left: 2px;
-        }
-
-        .gauge-velocity {
-            font-size: 11px;
-            font-weight: 700;
-            color: var(--warning);
-            background: rgba(245, 158, 11, 0.1);
-            border: 1px solid rgba(245, 158, 11, 0.2);
-            padding: 3px 9px;
-            border-radius: 6px;
-        }
-
-        .gauge-bar-track {
-            width: 100%;
-            height: 12px;
-            background: #101012;
-            border-radius: 9999px;
-            overflow: hidden;
-            display: flex;
-            border: 1px solid var(--border);
-        }
-
-        .bar-seg {
-            height: 100%;
-            transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        .bar-xcode { background: #3b82f6; }
-        .bar-sims { background: #8b5cf6; }
-        .bar-agents { background: #ec4899; }
-        .bar-free { background: var(--accent); }
-
-        .gauge-legend {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 10px;
-            font-size: 10px;
-            color: var(--text-muted);
-        }
-
-        .legend-item {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-        }
-
-        .legend-dot {
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-        }
-
-        /* Action Row inside popover */
-        .popover-actions {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding-top: 4px;
-        }
-
-        .btn-clean {
-            flex: 1;
-            background: var(--accent);
-            color: #0b1104;
-            font-family: inherit;
-            font-size: 12px;
-            font-weight: 800;
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
-            padding: 12px 18px;
-            border-radius: 10px;
-            border: none;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            transition: all 0.2s ease;
-        }
-
-        .btn-clean:hover {
-            background: #b6f545;
-            box-shadow: 0 4px 20px var(--accent-glow);
-            transform: translateY(-1px);
-        }
-
-        .btn-clean:active {
-            transform: translateY(0);
-        }
-
-        .btn-clean.cleaned {
-            background: #22c55e;
-            color: #ffffff;
-        }
-
-        .autoclean-toggle {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid var(--border);
-            padding: 10px 14px;
-            border-radius: 10px;
-            font-size: 11px;
-            color: var(--text-muted);
-            cursor: pointer;
-            user-select: none;
-            transition: border-color 0.2s ease;
-        }
-
-        .autoclean-toggle:hover {
-            border-color: var(--border-hover);
-        }
-
-        .toggle-switch {
-            width: 28px;
-            height: 16px;
-            background: var(--accent);
-            border-radius: 9999px;
-            position: relative;
-            transition: background 0.2s ease;
-        }
-
-        .toggle-switch::after {
-            content: '';
-            position: absolute;
-            top: 2px;
-            right: 2px;
-            width: 12px;
-            height: 12px;
-            background: #000000;
-            border-radius: 50%;
-            transition: transform 0.2s ease;
-        }
-
-        /* Scenarios Switcher */
-        .scenarios-row {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-
-        .scenario-pill {
-            background: transparent;
-            border: 1px solid var(--border);
-            color: var(--text-muted);
-            font-family: inherit;
-            font-size: 11px;
-            font-weight: 600;
-            padding: 6px 14px;
-            border-radius: 9999px;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-
-        .scenario-pill:hover {
-            color: #ffffff;
-            border-color: rgba(255, 255, 255, 0.25);
-        }
-
-        .scenario-pill.active {
-            background: rgba(255, 255, 255, 0.08);
-            color: #ffffff;
-            border-color: rgba(255, 255, 255, 0.3);
-            font-weight: 700;
-        }
-
-        /* 4 Killer Features Grid (Visual & Concise) */
-        .features-section {
-            display: flex;
-            flex-direction: column;
-            gap: 28px;
-        }
-
-        .section-tag {
-            font-size: 10px;
-            font-weight: 800;
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
-            color: var(--accent);
-        }
-
-        .section-headline {
-            font-family: 'Outfit', sans-serif;
-            font-size: clamp(28px, 5vw, 42px);
-            font-weight: 900;
-            letter-spacing: 0.02em;
-            color: #ffffff;
-            line-height: 1.1;
-        }
-
-        .cards-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 20px;
-        }
-
-        .card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 26px;
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-            transition: transform 0.2s ease, border-color 0.2s ease;
-        }
-
-        .card:hover {
-            border-color: var(--border-hover);
-            transform: translateY(-2px);
-        }
-
-        .card-top {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .card-badge {
-            font-size: 10px;
-            font-weight: 700;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            padding: 3px 8px;
-            border-radius: 6px;
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid var(--border);
-            color: var(--text-muted);
-        }
-
-        .card-title {
-            font-family: 'Outfit', sans-serif;
-            font-size: 20px;
-            font-weight: 800;
-            color: #ffffff;
-            letter-spacing: 0.01em;
-        }
-
-        .card-desc {
-            font-size: 13px;
-            color: var(--text-muted);
-            line-height: 1.6;
-        }
-
-        /* Micro-Visual Inside Card */
-        .card-micro {
-            background: #111113;
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 12px 14px;
-            font-size: 11px;
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-            margin-top: 4px;
-        }
-
-        .micro-line {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .micro-label {
-            color: var(--text-dim);
-        }
-
-        .micro-val {
-            font-weight: 700;
-            color: #ffffff;
-        }
-
-        .micro-val.green { color: var(--accent); }
-        .micro-val.orange { color: var(--warning); }
-
-        /* Terminal Hook Snippet */
-        .terminal-snippet {
-            font-size: 11px;
-            line-height: 1.5;
-            color: #a0a0a8;
-            font-family: 'JetBrains Mono', monospace;
-        }
-
-        .terminal-snippet span.prompt { color: var(--accent); }
-        .terminal-snippet span.refuse { color: #f87171; font-weight: 700; }
-        .terminal-snippet span.pass { color: var(--accent); font-weight: 700; }
-
-        /* Install CTA Section */
-        .install-box {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 36px 30px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-            gap: 24px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .install-title {
-            font-family: 'Outfit', sans-serif;
-            font-size: clamp(26px, 4.5vw, 36px);
-            font-weight: 900;
-            color: #ffffff;
-        }
-
-        .install-sub {
-            font-size: 13px;
-            color: var(--text-muted);
-            max-width: 500px;
-            margin-top: -12px;
-        }
-
-        .cmd-pill {
-            background: #101012;
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 10px 14px 10px 18px;
-            display: flex;
-            align-items: center;
-            gap: 16px;
-            width: 100%;
-            max-width: 540px;
-            justify-content: space-between;
-            transition: border-color 0.2s ease;
-        }
-
-        .cmd-pill:hover {
-            border-color: rgba(255, 255, 255, 0.25);
-        }
-
-        .cmd-text {
-            color: #ffffff;
-            font-size: 12px;
-            white-space: nowrap;
-            overflow-x: auto;
-        }
-
-        [hidden] { display: none !important; }
-
-        .copy-btn {
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid var(--border);
-            color: #ffffff;
-            font-family: inherit;
-            font-size: 10px;
-            font-weight: 800;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            padding: 6px 14px;
-            border-radius: 6px;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            white-space: nowrap;
-        }
-
-        .copy-btn:hover {
-            background: rgba(255, 255, 255, 0.15);
-            border-color: rgba(255, 255, 255, 0.3);
-        }
-
-        .copy-btn.copied {
-            background: var(--accent);
-            color: #0b1104;
-            border-color: var(--accent);
-        }
-
-        .install-alt-row {
-            display: flex;
-            align-items: center;
-            gap: 16px;
-            flex-wrap: wrap;
-            justify-content: center;
-        }
-
-        .btn-dmg {
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid var(--border);
-            color: #ffffff;
-            font-family: inherit;
-            font-size: 12px;
-            font-weight: 700;
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
-            padding: 11px 20px;
-            border-radius: 8px;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            transition: all 0.2s ease;
-        }
-
-        .btn-dmg:hover {
-            background: rgba(255, 255, 255, 0.1);
-            border-color: rgba(255, 255, 255, 0.3);
-        }
-
-        /* Footer */
-        .site-footer {
-            border-top: 1px solid var(--border);
-            padding: 36px 20px 30px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 14px;
-            margin-top: auto;
-            text-align: center;
-        }
-
-        .footer-brand {
-            font-size: 11px;
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
-            font-weight: 800;
-            color: var(--text-dim);
-            text-decoration: none;
-            transition: color 0.2s ease;
-        }
-
-        .footer-brand:hover {
-            color: #ffffff;
-        }
-
-        .footer-links {
-            display: flex;
-            gap: 18px;
-        }
-
-        .footer-link {
-            color: var(--text-dim);
-            transition: color 0.2s ease;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .footer-link:hover {
-            color: var(--accent);
-        }
-
-        .footer-link svg {
-            width: 15px;
-            height: 15px;
-            fill: currentColor;
-        }
-
-        .footer-copy {
-            font-size: 11px;
-            color: var(--text-dim);
-        }
-
-        @media (max-width: 768px) {
-            .site-header { padding: 16px 20px; }
-            .page-wrap { padding: 90px 18px 50px; gap: 50px; }
-            .cards-grid { grid-template-columns: 1fr; }
-            .gauge-numbers { flex-direction: column; gap: 6px; }
-            .cmd-pill { flex-direction: column; align-items: flex-start; gap: 10px; }
-            .copy-btn { align-self: flex-end; }
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>One — Disk cleanup and coding agent scheduling for macOS | Sverkaus</title>
+  <meta name="description" content="Monitor disk space and memory, clean rebuildable caches and schedule heavy commands across Claude Code and Codex on your Mac. Open source under MIT.">
+  <link rel="canonical" href="https://www.sverkaus.com/one">
+  <meta property="og:url" content="https://www.sverkaus.com/one">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="One — Disk cleanup and coding agent scheduling for macOS">
+  <meta property="og:description" content="Keep parallel builds moving with a local workload queue and opt-in cache cleanup. Open source under MIT.">
+  <meta property="og:image" content="https://www.sverkaus.com/one/one-icon.png">
+  <meta property="og:image:alt" content="One app icon">
+  <link rel="icon" href="/one/assets/img/favicon-32.png">
+  <link rel="stylesheet" href="/one/assets/css/landing.css">
+  <script defer src="/one/assets/js/landing.js"></script>
 </head>
 <body>
-
-    <!-- Header Navigation -->
-    <header class="site-header">
-        <a href="../index.html" class="brand-link">
-            <span class="arrow">&larr;</span>
-            <span>SVERKAUS</span>
+<header class="wrap">
+  <a class="brand" href="/">Sverkaus</a>
+  <nav>
+    <a href="#workflow" data-ru="Как работает">How it works</a>
+    <a href="#safety" data-ru="Безопасность">Safety</a>
+    <button type="button" hidden lang="ru">RU</button>
+  </nav>
+</header>
+<main>
+  <section class="hero wrap">
+    <div>
+      <div class="meta"><img src="/one/assets/img/one-icon-128.png" alt="" width="38" height="38">macOS 15+ <span>/</span> Open source</div>
+      <h1>ONE</h1>
+      <p class="lead" data-ru="Один Mac для нескольких ИИ-агентов.">One Mac, multiple coding agents.</p>
+      <p data-ru="One следит за местом на диске, по запросу очищает кэш и ставит тяжёлые сборки в очередь, пока на Mac не освободятся ресурсы.">One monitors disk space, clears rebuildable caches on request and queues heavy builds until your Mac has capacity.</p>
+      <div class="actions">
+        <a class="primary" href="https://github.com/Gleb4442/one">
+          <span data-ru="Код на GitHub">View on GitHub</span> <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10" stroke="currentColor" stroke-width="1.7" fill="none"/></svg>
         </a>
-
-        <div class="header-actions">
-            <button class="lang-btn" id="lang-btn" title="Toggle language / Сменить язык">RU</button>
-            <a href="https://github.com/Gleb4442/one" target="_blank" class="github-btn">
-                <span>GitHub</span>
-                <span>&nearr;</span>
-            </a>
+        <a class="link" href="https://github.com/Gleb4442/one/blob/main/README.md" data-ru="Документация">Read the docs</a>
+      </div>
+    </div>
+    <figure>
+      <svg viewBox="0 0 600 460" aria-hidden="true">
+        <defs>
+          <linearGradient id="metal" x2="1" y2=".4">
+            <stop stop-color="#fcfdff"/><stop offset="1" stop-color="#c1ccde"/>
+          </linearGradient>
+          <linearGradient id="blue" x2=".8" y2="1">
+            <stop stop-color="#709cff"/><stop offset="1" stop-color="#164aef"/>
+          </linearGradient>
+          <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+            <path d="M20 0H0V20" stroke="#8797b4" stroke-width="1" fill="none"/>
+          </pattern>
+          <pattern id="ribs" width="5" height="5" patternUnits="userSpaceOnUse">
+            <path d="M1 0V5" stroke="#161f36" stroke-width="2"/>
+          </pattern>
+          <rect id="plate" width="200" height="200" rx="14" transform="matrix(1 .5 -1 .5 228 0)"/>
+          <g id="job">
+            <rect width="200" height="40" rx="8" y="13" fill="#082487"/>
+            <rect width="200" height="40" rx="8" y="7" fill="#103ac9"/>
+            <rect width="200" height="40" rx="8" fill="url(#blue)" stroke="#9abaff"/>
+            <path d="M14 20h16" stroke="white" stroke-width="3" stroke-linecap="round"/>
+          </g>
+        </defs>
+        <g transform="translate(0 224)">
+          <use href="#plate" y="24" fill="#101728"/>
+          <use href="#plate" y="16" fill="#374155"/>
+          <use href="#plate" y="10" fill="#374155"/>
+          <use href="#plate" y="15" fill="url(#ribs)"/>
+          <use href="#plate" fill="#515e76" stroke="#172339"/>
+          <use href="#plate" y="-4" fill="url(#metal)" stroke="#78869f"/>
+        </g>
+        <path d="M43 119v205M413 119v205M228 27v200" stroke="#7c8aa8" stroke-dasharray="3 5"/>
+        <g transform="translate(0 127)">
+          <use href="#plate" y="12" fill="#6f819e"/>
+          <use href="#plate" y="8" fill="#acbdd6"/>
+          <use href="#plate" fill="url(#metal)" stroke="#8092af"/>
+          <rect width="200" height="200" rx="14" transform="matrix(1 .5 -1 .5 228 0)" fill="url(#grid)"/>
+          <g transform="matrix(1 .5 -1 .5 228 0)" stroke="#2454d5" stroke-width="2" fill="none">
+            <path d="M0 100h60v40h80v60M100 0v60h40v40h60"/>
+            <circle cx="60" cy="100" r="4" fill="white"/><circle cx="140" cy="100" r="4" fill="white"/>
+          </g>
+        </g>
+        <g transform="matrix(1 .5 -1 .5 228 22)">
+          <use href="#job"/><use href="#job" y="53"/><use href="#job" y="106"/><use href="#job" y="159"/>
+        </g>
+        <g stroke="#455370" fill="none">
+          <path d="M352 95l38-19h52M365 215l38-19h39M365 315l38-19h39"/>
+        </g>
+        <g fill="#16213b" stroke="white" stroke-width="1.5">
+          <circle cx="352" cy="95" r="4"/><circle cx="365" cy="215" r="4"/><circle cx="365" cy="315" r="4"/>
+        </g>
+        <text x="455" y="82" data-ru="Задачи">Jobs</text>
+        <text x="455" y="202" data-ru="Очередь">Queue</text>
+        <text x="455" y="302">Mac</text>
+      </svg>
+      <figcaption data-ru="Схема распределения задач">Workload scheduling diagram</figcaption>
+    </figure>
+  </section>
+  <section class="wrap split" id="workflow">
+    <h2 data-ru="Как работает One">How One works</h2>
+    <div>
+      <article>
+        <h3 data-ru="Загрузка Mac">Check capacity</h3>
+        <p data-ru="В строке меню видно, что занимает диск, сколько памяти используют приложения и сколько данных macOS выгрузила на диск.">Open One in the menu bar to see what takes up disk space, how much memory apps use and how much has spilled over to swap.</p>
+      </article>
+      <article>
+        <h3 data-ru="Очередь сборок">Queue heavy work</h3>
+        <p data-ru="Подключите Claude Code или Codex к локальному планировщику. Когда все слоты заняты, следующая сборка или тест ждёт. Лёгкие команды проходят сразу, и другие агенты могут продолжать работу.">Connect Claude Code or Codex to the local scheduler. When all slots are busy, the next build or test waits. Lightweight commands pass straight through so other agents can keep working.</p>
+      </article>
+      <article>
+        <h3 data-ru="Контроль ресурсов">Inspect the queue</h3>
+        <p data-ru="Команда arm.py status показывает очередь и нагрузку на Mac. Если места на диске меньше заданного порога, защита отклонит тяжёлую команду и объяснит причину.">Run arm.py status to see the queue and resource usage. Below your free-space limit, the disk guard rejects heavy commands and explains why.</p>
+      </article>
+    </div>
+  </section>
+  <section id="safety">
+    <div class="wrap split">
+      <h2 data-ru="Правила очистки">Cleanup rules</h2>
+      <div>
+        <p class="lead" data-ru="Автоочистка выключена по умолчанию.">Automatic cleanup is off by default.</p>
+        <p data-ru="Если её включить, One проверяет только разрешённые данные, которые можно восстановить, например кэш npm или данные сборки удалённых проектов Xcode.">Enable it to clear only approved, rebuildable data, such as idle npm caches and build files from deleted Xcode projects.</p>
+        <p data-ru="Документы, история агентов и открытые файлы защищены. Если обязательная проверка не даёт ответа, One оставляет данные на месте.">Documents, agent history and open files stay protected. If a required check fails, One leaves the data in place.</p>
+        <div class="actions">
+          <a class="link" href="https://github.com/Gleb4442/one/blob/main/docs/SAFETY.md" data-ru="Все проверки">Safety policy</a>
+          <a class="link" href="/one/privacy" data-ru="Конфиденциальность">Privacy</a>
         </div>
-    </header>
-
-    <main class="page-wrap">
-
-        <!-- 1. HERO SECTION -->
-        <section class="hero">
-            <div class="hero-badge-pill">
-                <span class="pulse-dot"></span>
-                <span id="txt-pill">macOS Menu Bar Utility · Open Source</span>
-            </div>
-
-            <h1 class="hero-title">ONE</h1>
-
-            <p class="hero-subtitle" id="txt-hero-sub">
-                Stops your Mac's disk and memory from running out mid-build. Safe background auto-cleanup built specifically for developer tools and AI coding agents.
-            </p>
-
-            <div class="hero-meta-row">
-                <span id="txt-meta-local">100% Local &amp; Private</span>
-                <span class="sep">·</span>
-                <span>macOS 15+ Sequoia</span>
-                <span class="sep">·</span>
-                <span id="txt-meta-arch">Apple Silicon &amp; Intel</span>
-                <span class="sep">·</span>
-                <span id="txt-meta-shortcut">Shortcut: ^ ⌥ D</span>
-            </div>
-
-            <!-- Interactive Menu Bar App Mockup -->
-            <div class="mockup-container">
-                
-                <!-- Simulated Menu Bar Strip -->
-                <div class="sim-menubar">
-                    <span style="font-size:10px; opacity:0.6;">15:37</span>
-                    <div class="sim-menu-item active" id="sim-menu-trigger" title="Click to toggle popover">
-                        <img src="/one/one-icon.png" alt="" class="sim-pulse-icon">
-                        <span id="bar-free-label">18.5 GB</span>
-                    </div>
-                </div>
-
-                <!-- Popover Window -->
-                <div class="popover-card" id="popover-card">
-                    <div class="popover-header">
-                        <div class="popover-app-title">
-                            <img src="/one/one-icon.png" alt="One">
-                            <div>
-                                <div class="popover-app-name">One</div>
-                                <div class="popover-app-tag" id="txt-popover-tag">Safe Background Care</div>
-                            </div>
-                        </div>
-                        <div class="live-status-chip">
-                            <span class="pulse-dot" style="width:5px; height:5px;"></span>
-                            <span id="txt-chip-status">Watching Space</span>
-                        </div>
-                    </div>
-
-                    <!-- Gauge Display -->
-                    <div class="gauge-area">
-                        <div class="gauge-numbers">
-                            <div class="gauge-free" id="gauge-val">18.5 <span class="unit">GB free</span></div>
-                            <div class="gauge-velocity" id="gauge-vel">+4.3 GB/h · Forecast: ~4h left</div>
-                        </div>
-
-                        <div class="gauge-bar-track">
-                            <div class="bar-seg bar-xcode" id="seg-xcode" style="width: 32%;" title="Xcode DerivedData: 24 GB"></div>
-                            <div class="bar-seg bar-sims" id="seg-sims" style="width: 22%;" title="Simulators: 17 GB"></div>
-                            <div class="bar-seg bar-agents" id="seg-agents" style="width: 16%;" title="AI Agent Caches: 12 GB"></div>
-                            <div class="bar-seg bar-free" id="seg-free" style="width: 30%;" title="Free Space: 18.5 GB"></div>
-                        </div>
-
-                        <div class="gauge-legend">
-                            <span class="legend-item"><span class="legend-dot" style="background:#3b82f6;"></span> Xcode (24 GB)</span>
-                            <span class="legend-item"><span class="legend-dot" style="background:#8b5cf6;"></span> Simulators (17 GB)</span>
-                            <span class="legend-item"><span class="legend-dot" style="background:#ec4899;"></span> Agent Caches (12 GB)</span>
-                            <span class="legend-item"><span class="legend-dot" style="background:var(--accent);"></span> <span id="txt-leg-free">Free (18.5 GB)</span></span>
-                        </div>
-                    </div>
-
-                    <!-- Popover Interactive Action -->
-                    <div class="popover-actions">
-                        <button class="btn-clean" id="btn-live-clean">
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M12 3v18M3 12h18"></path>
-                            </svg>
-                            <span id="txt-btn-clean">Clean Safe Cache (+14.2 GB)</span>
-                        </button>
-                        <div class="autoclean-toggle" id="toggle-autoclean" title="Toggle background timer">
-                            <span class="toggle-switch"></span>
-                            <span id="txt-toggle-label">Auto 5m</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Interactive Scenario Buttons -->
-                <div class="scenarios-row">
-                    <button class="scenario-pill active" data-scenario="normal" id="sc-btn-1">Default</button>
-                    <button class="scenario-pill" data-scenario="build" id="sc-btn-2">Xcode Build Surge</button>
-                    <button class="scenario-pill" data-scenario="agent" id="sc-btn-3">Claude Code Agent</button>
-                </div>
-            </div>
-        </section>
-
-        <!-- 2. THE 4 CRITICAL FEATURES -->
-        <section class="features-section">
-            <div>
-                <span class="section-tag" id="tag-features">// ARCHITECTURE &amp; GUARANTEES</span>
-                <h2 class="section-headline" id="title-features">What Makes One Indispensable</h2>
-            </div>
-
-            <div class="cards-grid">
-                
-                <!-- Card 1: Velocity & Forecast -->
-                <div class="card">
-                    <div class="card-top">
-                        <span class="card-badge">01 · TELEMETRY</span>
-                        <span style="font-size:18px;">⚡️</span>
-                    </div>
-                    <h3 class="card-title" id="c1-title">Real-Time Velocity &amp; Burn Forecast</h3>
-                    <p class="card-desc" id="c1-desc">
-                        Standard tools only show static bytes. One tracks the burn velocity in GB/hour and forecasts exactly when Xcode or agent tasks will exhaust your SSD before compilation crashes.
-                    </p>
-                    <div class="card-micro">
-                        <div class="micro-line">
-                            <span class="micro-label">Velocity Rate</span>
-                            <span class="micro-val orange">+4.3 GB / hour</span>
-                        </div>
-                        <div class="micro-line">
-                            <span class="micro-label">Crash Forecast</span>
-                            <span class="micro-val">42 minutes remaining</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Card 2: PreToolUse Guard for Claude Code -->
-                <div class="card">
-                    <div class="card-top">
-                        <span class="card-badge">02 · AI AGENTS</span>
-                        <span style="font-size:18px;">🛡️</span>
-                    </div>
-                    <h3 class="card-title" id="c2-title">PreToolUse Guard for AI Agents</h3>
-                    <p class="card-desc" id="c2-desc">
-                        Cleaning cannot outrun 3 parallel agent compiler tasks. The PreToolUse hook intercepts heavy bash commands before disk hits 0 GB, pausing builds until space is reclaimed.
-                    </p>
-                    <div class="card-micro terminal-snippet">
-                        <div><span class="prompt">$</span> claude code &rarr; bash [xcodebuild]</div>
-                        <div><span class="refuse">[guard] Refused:</span> Free space &lt; 5 GB (4.8 GB)</div>
-                        <div><span class="pass">[auto-clean]</span> Reclaimed 9.2 GB &rarr; Running build</div>
-                    </div>
-                </div>
-
-                <!-- Card 3: Memory Pressure & Swap Protection -->
-                <div class="card">
-                    <div class="card-top">
-                        <span class="card-badge">03 · KERNEL</span>
-                        <span style="font-size:18px;">🧠</span>
-                    </div>
-                    <h3 class="card-title" id="c3-title">Swap &amp; Memory Pressure Relief</h3>
-                    <p class="card-desc" id="c3-desc">
-                        macOS swap lives on your SSD. A full disk causes macOS to force-quit apps. One frees disk space under memory pressure and gently sends SIGTERM to dead orphan language/MCP servers.
-                    </p>
-                    <div class="card-micro">
-                        <div class="micro-line">
-                            <span class="micro-label">Swap File Condition</span>
-                            <span class="micro-val">1.6 GB (Encrypted)</span>
-                        </div>
-                        <div class="micro-line">
-                            <span class="micro-label">Dead LSP / MCP Servers</span>
-                            <span class="micro-val green">1 terminated (gentle SIGTERM)</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Card 4: Zero-Harm Principle -->
-                <div class="card">
-                    <div class="card-top">
-                        <span class="card-badge">04 · INTEGRITY</span>
-                        <span style="font-size:18px;">🔒</span>
-                    </div>
-                    <h3 class="card-title" id="c4-title">Strict Zero-Harm Allow-List</h3>
-                    <p class="card-desc" id="c4-desc">
-                        Cleans only files that safely rebuild themselves. Open applications are never quit. Uncommitted git work, user documents, and active agent sessions are strictly untouchable.
-                    </p>
-                    <div class="card-micro">
-                        <div class="micro-line">
-                            <span class="micro-label">Git Uncommitted Work</span>
-                            <span class="micro-val green">Strictly untouchable</span>
-                        </div>
-                        <div class="micro-line">
-                            <span class="micro-label">Running Apps</span>
-                            <span class="micro-val green">Never quit</span>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- 3. INSTALLATION CTA -->
-        <section class="install-box">
-            <h2 class="install-title" id="txt-install-title">Get One for Mac</h2>
-            <p class="install-sub" id="txt-install-sub">
-                Free &amp; open source under MIT. No accounts, no telemetry. Signed downloads are coming soon; for now, build it from source with one command (macOS 15+ and the Xcode Command Line Tools).
-            </p>
-
-            <div class="cmd-pill" id="install-source">
-                <code class="cmd-text">git clone https://github.com/Gleb4442/one.git &amp;&amp; cd one &amp;&amp; ./install.sh</code>
-                <button class="copy-btn" data-copy="git clone https://github.com/Gleb4442/one.git &amp;&amp; cd one &amp;&amp; ./install.sh">Copy</button>
-            </div>
-
-            <div id="install-release" hidden style="display: flex; flex-direction: column; align-items: center; gap: 24px; width: 100%;">
-            <div class="cmd-pill">
-                <code class="cmd-text">brew install --cask gleb4442/tap/one</code>
-                <button class="copy-btn" data-copy="brew install --cask gleb4442/tap/one">Copy</button>
-            </div>
-
-            <div class="install-alt-row">
-                <a href="https://github.com/Gleb4442/one/releases/latest/download/One.dmg" class="btn-dmg" id="btn-dmg-link">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                        <polyline points="7 10 12 15 17 10"></polyline>
-                        <line x1="12" y1="15" x2="12" y2="3"></line>
-                    </svg>
-                    <span>Download One.dmg</span>
-                </a>
-
-                <div class="cmd-pill" style="max-width: unset; width: auto; padding: 6px 12px;">
-                    <code class="cmd-text" style="font-size:11px;">curl -fsSL https://github.com/Gleb4442/one/releases/latest/download/get.sh | bash</code>
-                    <button class="copy-btn" data-copy="curl -fsSL https://github.com/Gleb4442/one/releases/latest/download/get.sh | bash" style="padding:4px 8px; font-size:9px;">Copy</button>
-                </div>
-            </div>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- Footer -->
-    <footer class="site-footer">
-        <a href="../index.html" class="footer-brand">SVERKAUS</a>
-        <div class="footer-links">
-            <a href="https://www.linkedin.com/in/gleb-gosha" target="_blank" class="footer-link" title="LinkedIn">
-                <svg viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
-            </a>
-            <a href="https://x.com/gleb443?s=11" target="_blank" class="footer-link" title="X">
-                <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-            </a>
-            <a href="https://t.me/GGen1e" target="_blank" class="footer-link" title="Telegram">
-                <svg viewBox="0 0 192 192"><path d="M23.073 88.132s65.458-26.782 88.16-36.212c8.702-3.772 38.215-15.843 38.215-15.843s13.621-5.28 12.486 7.544c-.379 5.281-3.406 23.764-6.433 43.756-4.54 28.291-9.459 59.221-9.459 59.221s-.756 8.676-7.188 10.185c-6.433 1.509-17.027-5.281-18.919-6.79-1.513-1.132-28.377-18.106-38.214-26.404-2.649-2.263-5.676-6.79.378-12.071 13.621-12.447 29.891-27.913 39.728-37.72 4.54-4.527 9.081-15.089-9.837-2.264-26.864 18.483-53.35 35.835-53.35 35.835s-6.053 3.772-17.404.377c-11.351-3.395-24.594-7.921-24.594-7.921s-9.08-5.659 6.433-11.693Z"/></svg>
-            </a>
-            <a href="mailto:main@sverkaus.com" class="footer-link" title="Email">
-                <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
-            </a>
-        </div>
-        <div class="footer-copy">
-            &copy; 2026 Sverkaus. Open source under MIT License.
-        </div>
-    </footer>
-
-    <script>
-        // Flip to true once the first signed release (One.dmg, get.sh, the Homebrew tap) is published.
-        const ONE_RELEASED = false;
-        document.getElementById('install-release').hidden = !ONE_RELEASED;
-        document.getElementById('install-source').hidden = ONE_RELEASED;
-    </script>
-    <script>
-        // Copy to clipboard
-        document.querySelectorAll('.copy-btn[data-copy]').forEach(btn => {
-            btn.addEventListener('click', () => {
-                const text = btn.getAttribute('data-copy');
-                navigator.clipboard.writeText(text).then(() => {
-                    const orig = btn.textContent;
-                    btn.textContent = 'Copied!';
-                    btn.classList.add('copied');
-                    setTimeout(() => {
-                        btn.textContent = orig;
-                        btn.classList.remove('copied');
-                    }, 1800);
-                });
-            });
-        });
-
-        // Interactive Live Mockup State & Animation
-        let isCleaned = false;
-        const btnClean = document.getElementById('btn-live-clean');
-        const gaugeVal = document.getElementById('gauge-val');
-        const gaugeVel = document.getElementById('gauge-vel');
-        const barFreeLabel = document.getElementById('bar-free-label');
-        const segXcode = document.getElementById('seg-xcode');
-        const segSims = document.getElementById('seg-sims');
-        const segAgents = document.getElementById('seg-agents');
-        const segFree = document.getElementById('seg-free');
-        const txtBtnClean = document.getElementById('txt-btn-clean');
-
-        const scenarios = {
-            normal: {
-                free: "18.5",
-                vel: "+4.3 GB/h · Forecast: ~4h left",
-                xcodeW: "32%",
-                simsW: "22%",
-                agentsW: "16%",
-                freeW: "30%",
-                cleanAmount: "14.2"
-            },
-            build: {
-                free: "8.2",
-                vel: "+18.6 GB/h · Critical: ~26m left",
-                xcodeW: "48%",
-                simsW: "24%",
-                agentsW: "14%",
-                freeW: "14%",
-                cleanAmount: "22.5"
-            },
-            agent: {
-                free: "5.1",
-                vel: "[guard active] Blocked 2 jobs",
-                xcodeW: "26%",
-                simsW: "18%",
-                agentsW: "46%",
-                freeW: "10%",
-                cleanAmount: "19.8"
-            }
-        };
-
-        let currentScenario = 'normal';
-
-        function updateMockup(scenarioKey) {
-            currentScenario = scenarioKey;
-            const s = scenarios[scenarioKey];
-            isCleaned = false;
-            btnClean.classList.remove('cleaned');
-            gaugeVal.innerHTML = `${s.free} <span class="unit">GB free</span>`;
-            barFreeLabel.textContent = `${s.free} GB`;
-            gaugeVel.textContent = s.vel;
-            segXcode.style.width = s.xcodeW;
-            segSims.style.width = s.simsW;
-            segAgents.style.width = s.agentsW;
-            segFree.style.width = s.freeW;
-            txtBtnClean.textContent = currentLang === 'ru' 
-                ? `Очистить кэш (+${s.cleanAmount} ГБ)` 
-                : `Clean Safe Cache (+${s.cleanAmount} GB)`;
-        }
-
-        // Scenario Pills
-        document.querySelectorAll('.scenario-pill').forEach(pill => {
-            pill.addEventListener('click', () => {
-                document.querySelectorAll('.scenario-pill').forEach(p => p.classList.remove('active'));
-                pill.classList.add('active');
-                updateMockup(pill.dataset.scenario);
-            });
-        });
-
-        // Live Clean Simulation Click
-        btnClean.addEventListener('click', () => {
-            if (!isCleaned) {
-                isCleaned = true;
-                btnClean.classList.add('cleaned');
-                const s = scenarios[currentScenario];
-                const newFree = (parseFloat(s.free) + parseFloat(s.cleanAmount)).toFixed(1);
-                gaugeVal.innerHTML = `${newFree} <span class="unit">GB free</span>`;
-                barFreeLabel.textContent = `${newFree} GB`;
-                gaugeVel.textContent = currentLang === 'ru' 
-                    ? `✓ Очищено ${s.cleanAmount} ГБ · Диск в безопасности` 
-                    : `✓ Reclaimed ${s.cleanAmount} GB · Disk Protected`;
-                gaugeVel.style.color = 'var(--accent)';
-                gaugeVel.style.background = 'rgba(163, 230, 53, 0.1)';
-                gaugeVel.style.borderColor = 'rgba(163, 230, 53, 0.2)';
-                
-                segXcode.style.width = "10%";
-                segSims.style.width = "8%";
-                segAgents.style.width = "6%";
-                segFree.style.width = "76%";
-
-                txtBtnClean.textContent = currentLang === 'ru' ? '✓ Готово (+14.2 ГБ)' : '✓ Freed Successfully';
-            } else {
-                updateMockup(currentScenario);
-                gaugeVel.style.color = '';
-                gaugeVel.style.background = '';
-                gaugeVel.style.borderColor = '';
-            }
-        });
-
-        // Autoclean Toggle
-        const toggleAutoclean = document.getElementById('toggle-autoclean');
-        let autoActive = true;
-        toggleAutoclean.addEventListener('click', () => {
-            autoActive = !autoActive;
-            const sw = toggleAutoclean.querySelector('.toggle-switch');
-            const lbl = document.getElementById('txt-toggle-label');
-            if (autoActive) {
-                sw.style.background = 'var(--accent)';
-                sw.style.justifyContent = 'flex-end';
-                lbl.textContent = currentLang === 'ru' ? 'Авто 5м' : 'Auto 5m';
-            } else {
-                sw.style.background = '#444';
-                lbl.textContent = currentLang === 'ru' ? 'Выкл' : 'Off';
-            }
-        });
-
-        // Bilingual Dictionary
-        const i18n = {
-            en: {
-                toggleBtn: "RU",
-                pill: "macOS Menu Bar Utility · Open Source",
-                heroSub: "Stops your Mac's disk and memory from running out mid-build. Safe background auto-cleanup built specifically for developer tools and AI coding agents.",
-                metaLocal: "100% Local & Private",
-                metaArch: "Apple Silicon & Intel",
-                metaShortcut: "Shortcut: ^ ⌥ D",
-                popoverTag: "Safe Background Care",
-                chipStatus: "Watching Space",
-                legFree: "Free (18.5 GB)",
-                cleanBtn: "Clean Safe Cache (+14.2 GB)",
-                toggleLabel: "Auto 5m",
-                sc1: "Default",
-                sc2: "Xcode Build Surge",
-                sc3: "Claude Code Agent",
-                tagFeatures: "// ARCHITECTURE & GUARANTEES",
-                titleFeatures: "What Makes One Indispensable",
-                c1Title: "Real-Time Velocity & Burn Forecast",
-                c1Desc: "Standard tools only show static bytes. One tracks the burn velocity in GB/hour and forecasts exactly when Xcode or agent tasks will exhaust your SSD before compilation crashes.",
-                c2Title: "PreToolUse Guard for AI Agents",
-                c2Desc: "Cleaning cannot outrun 3 parallel agent compiler tasks. The PreToolUse hook intercepts heavy bash commands before disk hits 0 GB, pausing builds until space is reclaimed.",
-                c3Title: "Swap & Memory Pressure Relief",
-                c3Desc: "macOS swap lives on your SSD. A full disk causes macOS to force-quit apps. One frees disk space under memory pressure and gently sends SIGTERM to dead orphan language/MCP servers.",
-                c4Title: "Strict Zero-Harm Allow-List",
-                c4Desc: "Cleans only files that safely rebuild themselves. Open applications are never quit. Uncommitted git work, user documents, and active agent sessions are strictly untouchable.",
-                installTitle: "Get One for Mac",
-                installSub: "Free & open source under MIT. No accounts, no telemetry, verified Developer ID signature.",
-                installSubSource: "Free & open source under MIT. No accounts, no telemetry. Signed downloads are coming soon; for now, build it from source with one command (macOS 15+ and the Xcode Command Line Tools).",
-                dmgBtn: "Download One.dmg"
-            },
-            ru: {
-                toggleBtn: "EN",
-                pill: "Утилита в строке меню macOS · Open Source",
-                heroSub: "Не даёт диску и памяти закончиться посреди сборки. Безопасная фоновая автоуборка специально для инструментов разработки и AI-агентов.",
-                metaLocal: "100% Локально и приватно",
-                metaArch: "Apple Silicon и Intel",
-                metaShortcut: "Вызов: ^ ⌥ D",
-                popoverTag: "Безопасная уборка в фоне",
-                chipStatus: "Мониторинг диска",
-                legFree: "Свободно (18.5 ГБ)",
-                cleanBtn: "Очистить кэш (+14.2 ГБ)",
-                toggleLabel: "Авто 5м",
-                sc1: "Обычный режим",
-                sc2: "Пиковая сборка Xcode",
-                sc3: "AI-агент Claude Code",
-                tagFeatures: "// АРХИТЕКТУРА И ГАРАНТИИ",
-                titleFeatures: "Почему One незаменим",
-                c1Title: "Скорость заполнения и прогноз",
-                c1Desc: "Обычные утилиты показывают лишь сухие гигабайты. One рассчитывает скорость заполнения в ГБ/час и заранее предупреждает, когда диск закончится из-за сборки.",
-                c2Title: "PreToolUse Guard для AI-агентов",
-                c2Desc: "Автоуборка не обгонит 3 параллельные сборки. Хук PreToolUse для Claude Code перехватывает тяжёлые команды bash, если места меньше 5 ГБ, спасая систему от зависания.",
-                c3Title: "Защита памяти и спасение свопа",
-                c3Desc: "Файл подкачки лежит на диске. При забитом SSD программы вылетают. One освобождает диск при давлении памяти и вежливо завершает зависшие языковые/MCP серверы.",
-                c4Title: "Строгий белый список безопасности",
-                c4Desc: "Удаляется только то, что пересоберётся само. Открытые программы не закрываются никогда. Репозитории с незакоммиченной работой и документы абсолютно неприкосновенны.",
-                installTitle: "Установить One на Mac",
-                installSub: "Бесплатно и с открытым исходным кодом (MIT). Без аккаунтов и аналитики, подписано Apple Developer ID.",
-                installSubSource: "Бесплатно и с открытым исходным кодом (MIT). Без аккаунтов и аналитики. Подписанная сборка для скачивания скоро появится, а пока One собирается из исходников одной командой (нужны macOS 15+ и Xcode Command Line Tools).",
-                dmgBtn: "Скачать One.dmg"
-            }
-        };
-
-        let currentLang = localStorage.getItem('sverkaus-one-lang') || 
-            (navigator.language.startsWith('ru') ? 'ru' : 'en');
-
-        function applyLanguage(lang) {
-            currentLang = lang;
-            localStorage.setItem('sverkaus-one-lang', lang);
-            const t = i18n[lang];
-
-            document.getElementById('lang-btn').textContent = t.toggleBtn;
-            document.getElementById('txt-pill').textContent = t.pill;
-            document.getElementById('txt-hero-sub').textContent = t.heroSub;
-            document.getElementById('txt-meta-local').textContent = t.metaLocal;
-            document.getElementById('txt-meta-arch').textContent = t.metaArch;
-            document.getElementById('txt-meta-shortcut').textContent = t.metaShortcut;
-
-            document.getElementById('txt-popover-tag').textContent = t.popoverTag;
-            document.getElementById('txt-chip-status').textContent = t.chipStatus;
-            document.getElementById('txt-leg-free').textContent = t.legFree;
-            document.getElementById('txt-btn-clean').textContent = isCleaned ? (lang === 'ru' ? '✓ Готово' : '✓ Done') : t.cleanBtn;
-            document.getElementById('txt-toggle-label').textContent = autoActive ? t.toggleLabel : (lang === 'ru' ? 'Выкл' : 'Off');
-
-            document.getElementById('sc-btn-1').textContent = t.sc1;
-            document.getElementById('sc-btn-2').textContent = t.sc2;
-            document.getElementById('sc-btn-3').textContent = t.sc3;
-
-            document.getElementById('tag-features').textContent = t.tagFeatures;
-            document.getElementById('title-features').textContent = t.titleFeatures;
-            document.getElementById('c1-title').textContent = t.c1Title;
-            document.getElementById('c1-desc').textContent = t.c1Desc;
-            document.getElementById('c2-title').textContent = t.c2Title;
-            document.getElementById('c2-desc').textContent = t.c2Desc;
-            document.getElementById('c3-title').textContent = t.c3Title;
-            document.getElementById('c3-desc').textContent = t.c3Desc;
-            document.getElementById('c4-title').textContent = t.c4Title;
-            document.getElementById('c4-desc').textContent = t.c4Desc;
-
-            document.getElementById('txt-install-title').textContent = t.installTitle;
-            document.getElementById('txt-install-sub').textContent = ONE_RELEASED ? t.installSub : t.installSubSource;
-            document.getElementById('btn-dmg-link').querySelector('span').textContent = t.dmgBtn;
-        }
-
-        document.getElementById('lang-btn').addEventListener('click', () => {
-            const next = currentLang === 'en' ? 'ru' : 'en';
-            applyLanguage(next);
-        });
-
-        applyLanguage(currentLang);
-    </script>
+      </div>
+    </div>
+  </section>
+  <section class="wrap source">
+    <h2 data-ru="Сборка из исходников">Build from source</h2>
+    <div class="actions">
+      <a class="primary" href="https://github.com/Gleb4442/one/blob/main/README.md#install-2-minutes"><span data-ru="Инструкция на GitHub">Setup on GitHub</span> <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10" stroke="currentColor" stroke-width="1.7" fill="none"/></svg></a>
+      <a class="link" href="https://github.com/Gleb4442/one/blob/main/LICENSE" data-ru="Лицензия MIT">MIT license</a>
+    </div>
+  </section>
+</main>
+<footer class="wrap">
+  <a class="brand" href="/">Sverkaus</a>
+  <small>© 2026 Sverkaus</small>
+  <div>
+    <a href="https://www.linkedin.com/in/gleb-gosha">LinkedIn</a>
+    <a href="https://x.com/gleb443?s=11">X</a>
+    <a href="https://t.me/GGen1e">Telegram</a>
+    <a href="mailto:main@sverkaus.com">Email</a>
+  </div>
+</footer>
 </body>
 </html>

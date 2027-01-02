@@ -24,8 +24,6 @@
  "s036": "Zaproponuj operację <span aria-hidden=\"true\">→</span>",
  "s037": "Dane dziś.<br><span class=\"b\">Wdrożenie jutro.</span>",
  "s039": "<a href=\"mailto:gleb@sverkaus.com?subject=Pilot%20Requirements%20-%20Sverkaus\">gleb@sverkaus.com</a>",
- "s040": "Ukraina · Niemcy i Polska w zależności od projektu",
- "s044": "Sverkaus Physical AI Data Lab",
  "s045": "Metodyka nagrań i Edge QA — Sverkaus Physical AI Data Lab",
  "s046": "Jak Sverkaus planuje, nagrywa i sprawdza dane dla robotów: ścieżki A/B/C, Edge QA na miejscu, 2 bramki nadzoru, 6-etapowy silnik danych, LeRobot/RLDS/MCAP/HDF5.",
  "s047": "Metodyka nagrań, Edge QA i transfer polityk — Sverkaus Physical AI Data Lab",
@@ -286,7 +284,6 @@
  "s308": "Udostępnij swój obiekt.",
  "s309": "<a href=\"/methodology\">Specyfikacja</a> <span aria-hidden=\"true\">·</span> <a href=\"/compare\">Porównanie</a> <span aria-hidden=\"true\">·</span> <a href=\"/domains\">Branże</a> <span aria-hidden=\"true\">·</span> <a href=\"/formats\">Formaty</a> <span aria-hidden=\"true\">·</span> <a href=\"/partners\">Dla obiektów</a>",
  "s310": "<a href=\"/methodology\">Specyfikacja</a>\n            <a href=\"/partners\">Dla obiektów</a>\n            <a href=\"/compare\">Porównanie</a>\n            <a href=\"/careers\">Kariera</a>\n            <a href=\"mailto:gleb@sverkaus.com\">gleb@sverkaus.com</a>",
- "s311": "<a href=\"/privacy\">Prywatność</a> <a href=\"/legal\">Informacje prawne</a> <a href=\"/llms.txt\">llms.txt</a>",
  "s312": "<span class=\"a\">Różnorodność ponad ilość.</span> <span class=\"b\">Wiele obiektów, narzędzi i rąk. Nie jedno stanowisko w kółko.</span>",
  "s313": "<span class=\"a\">Udane wyniki i braki.</span> <span class=\"b\">Wszystko oznaczone.</span>",
  "s314": "Wyniki i błędy",
@@ -359,7 +356,6 @@
  "s396": "Imię i firma (opcjonalnie)",
  "s397": "Twoje pytanie",
  "s398": "Co chcesz wiedzieć?",
- "s399": "Wolisz e-mail? <a href=\"mailto:gleb@sverkaus.com?subject=Pilot%20Requirements%20-%20Sverkaus\">gleb@sverkaus.com</a>",
  "s400": "Dlaczego na miejscu",
  "s401": "<span class=\"a\">Roboty uczą się tam, gdzie toczy się praca.</span> <span class=\"b\">Mówią to też ci, którzy je budują.</span>",
  "s403": "Danych z wdrożeń nie da się kupić. Trzeba na nie zapracować.",
@@ -368,5 +364,6 @@
  "s407": "Silniejsze modele potrzebują na miejscu mniej poprawek, a mimo to uczą się z nich więcej.",
  "s409": "Prawdziwy świat to najlepszy model: zawsze aktualny i zawiera każdy szczegół.",
  "s410": "Prawdziwe roboty mogą zbierać dane podczas użytecznej pracy, na przykład prowadząc taksówki lub sortując paczki.",
- "s414": "Cytaty z publicznych wystąpień, wywiadów i publikacji. Zdjęcia: SiliconANGLE, Walden Robotics, MIT CSAIL, UC Berkeley, adriengaidon.com. Sverkaus nie jest powiązany z cytowanymi osobami ani ich organizacjami."
+ "s414": "Cytaty z publicznych wystąpień, wywiadów i publikacji. Zdjęcia: SiliconANGLE, Walden Robotics, MIT CSAIL, UC Berkeley, adriengaidon.com. Sverkaus nie jest powiązany z cytowanymi osobami ani ich organizacjami.",
+ "s415": "<a href=\"/privacy\">Prywatność</a> <a href=\"/legal\">Informacje prawne</a>"
 }

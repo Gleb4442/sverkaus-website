@@ -498,3 +498,21 @@ html[lang="en"] .vo-gist { display: none; }
     .vo-card, .vo.js-vo .vo-card { aspect-ratio: auto; height: min(76svh, 460px); }
     .vo-q { font-size: clamp(21px, 6vw, 26px); }
 }
+
+/* ---------- footer: light, centred, one nav row and one fine row ---------- */
+.site-footer.ft .ft-wrap { gap: 16px; justify-items: center; text-align: center; }
+.ft-nav { justify-content: center; gap: 10px 28px; }
+.ft-nav a { font-size: 14.5px; }
+.ft-base { justify-content: center; gap: 6px 26px; }
+.ft-base .lang-row { gap: 0; }
+.ft-base .lang-row a { padding: 4px 6px; font-size: 12px; font-weight: 600; color: #94a3b8; }
+.ft-base .lang-row a:hover { color: var(--dim-color); }
+.ft-base .lang-row a[aria-current] { color: var(--dim-color); background: none; }
+.ft-fine { gap: 6px 18px; }
+.mn-end { padding-bottom: 96px; }
+@media (max-width: 640px) {
+    .site-footer.ft { padding-top: 16px; }
+    .ft-nav { gap: 10px 22px; }
+    .ft-base { flex-direction: column; align-items: center; }
+    .mn-end { padding-bottom: 64px; }
+}

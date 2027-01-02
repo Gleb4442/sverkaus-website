@@ -45,23 +45,16 @@
   "where": [
    "index:body",
    "index:body",
-   "index:body",
-   "methodology:body",
    "methodology:body",
    "methodology:body",
    "compare:body",
    "compare:body",
-   "compare:body",
-   "domains:body",
    "domains:body",
    "domains:body",
    "formats:body",
    "formats:body",
-   "formats:body",
    "privacy:body",
    "privacy:body",
-   "privacy:body",
-   "partners:body",
    "partners:body",
    "partners:body"
   ]
@@ -257,28 +250,6 @@
    "domains:body",
    "formats:body",
    "privacy:body"
-  ]
- },
- {
-  "id": "s040",
-  "en": "Ukraine · Germany &amp; Poland per project",
-  "kind": "html",
-  "where": [
-   "index:body"
-  ]
- },
- {
-  "id": "s044",
-  "en": "Sverkaus Physical AI Data Lab",
-  "kind": "html",
-  "where": [
-   "index:body",
-   "methodology:body",
-   "compare:body",
-   "domains:body",
-   "formats:body",
-   "privacy:body",
-   "partners:body"
   ]
  },
  {
@@ -2405,20 +2376,6 @@
   ]
  },
  {
-  "id": "s311",
-  "en": "<a href=\"/privacy\">Privacy</a> <a href=\"/legal\">Legal</a> <a href=\"/llms.txt\">llms.txt</a>",
-  "kind": "html",
-  "where": [
-   "index:body",
-   "methodology:body",
-   "compare:body",
-   "domains:body",
-   "formats:body",
-   "privacy:body",
-   "partners:body"
-  ]
- },
- {
   "id": "s312",
   "en": "<span class=\"a\">Variety over volume.</span> <span class=\"b\">Many sites, tools and hands. Not one bench on repeat.</span>",
   "kind": "html",
@@ -3011,14 +2968,6 @@
   ]
  },
  {
-  "id": "s399",
-  "en": "Prefer email? <a href=\"mailto:gleb@sverkaus.com?subject=Pilot%20Requirements%20-%20Sverkaus\">gleb@sverkaus.com</a>",
-  "kind": "html",
-  "where": [
-   "index:body"
-  ]
- },
- {
   "id": "s400",
   "en": "Why on site",
   "kind": "html",
@@ -3088,6 +3037,20 @@
   "kind": "html",
   "where": [
    "index:body"
+  ]
+ },
+ {
+  "id": "s415",
+  "en": "<a href=\"/privacy\">Privacy</a> <a href=\"/legal\">Legal</a>",
+  "kind": "html",
+  "where": [
+   "index:body",
+   "methodology:body",
+   "compare:body",
+   "domains:body",
+   "formats:body",
+   "privacy:body",
+   "partners:body"
   ]
  }
 ]

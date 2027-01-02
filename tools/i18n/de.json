@@ -24,8 +24,6 @@
  "s036": "Arbeitsgang vorschlagen <span aria-hidden=\"true\">→</span>",
  "s037": "Heute Daten.<br><span class=\"b\">Dann der Einsatz.</span>",
  "s039": "<a href=\"mailto:gleb@sverkaus.com?subject=Pilot%20Requirements%20-%20Sverkaus\">gleb@sverkaus.com</a>",
- "s040": "Ukraine · Deutschland &amp; Polen projektbezogen",
- "s044": "Sverkaus Physical AI Data Lab",
  "s045": "Erfassungsmethodik &amp; Edge QA — Sverkaus Physical AI Data Lab",
  "s046": "Wie Sverkaus Robotik-Daten plant, erfasst und prüft: Tracks A/B/C, Edge QA vor Ort, zwei Freigaben, 6-stufige Data Engine, Export in LeRobot, RLDS, MCAP, HDF5.",
  "s047": "Erfassungsmethodik, Edge QA &amp; Policy-Transfer — Sverkaus Physical AI Data Lab",
@@ -286,7 +284,6 @@
  "s308": "Öffnen Sie Ihren Standort.",
  "s309": "<a href=\"/methodology\">Specs</a> <span aria-hidden=\"true\">·</span> <a href=\"/compare\">Vergleich</a> <span aria-hidden=\"true\">·</span> <a href=\"/domains\">Einsatzbereiche</a> <span aria-hidden=\"true\">·</span> <a href=\"/formats\">Formate</a> <span aria-hidden=\"true\">·</span> <a href=\"/partners\">Für Standorte</a>",
  "s310": "<a href=\"/methodology\">Specs</a>\n            <a href=\"/partners\">Für Standorte</a>\n            <a href=\"/compare\">Vergleich</a>\n            <a href=\"/careers\">Karriere</a>\n            <a href=\"mailto:gleb@sverkaus.com\">gleb@sverkaus.com</a>",
- "s311": "<a href=\"/privacy\">Datenschutz</a> <a href=\"/legal\">Rechtliches</a> <a href=\"/llms.txt\">llms.txt</a>",
  "s312": "<span class=\"a\">Vielfalt statt Masse.</span> <span class=\"b\">Viele Standorte, Werkzeuge und Hände. Nicht eine Werkbank in Dauerschleife.</span>",
  "s313": "<span class=\"a\">Gute Ergebnisse und Fehler.</span> <span class=\"b\">Beides gelabelt.</span>",
  "s314": "Ergebnisse und Fehler",
@@ -359,7 +356,6 @@
  "s396": "Name und Unternehmen (optional)",
  "s397": "Ihre Frage",
  "s398": "Was möchten Sie wissen?",
- "s399": "Lieber per E-Mail? <a href=\"mailto:gleb@sverkaus.com?subject=Pilot%20Requirements%20-%20Sverkaus\">gleb@sverkaus.com</a>",
  "s400": "Warum vor Ort",
  "s401": "<span class=\"a\">Roboter lernen dort, wo gearbeitet wird.</span> <span class=\"b\">Das sagen auch die, die sie bauen.</span>",
  "s403": "Einsatzdaten kann man nicht kaufen. Man muss sie sich verdienen.",
@@ -368,5 +364,6 @@
  "s407": "Stärkere Modelle brauchen vor Ort weniger Korrekturen und lernen trotzdem mehr daraus.",
  "s409": "Die reale Welt ist das beste Modell: immer aktuell, mit jedem Detail.",
  "s410": "Echte Roboter können Daten sammeln, während sie nützliche Arbeit leisten, etwa Taxi fahren oder Pakete sortieren.",
- "s414": "Zitate aus öffentlichen Vorträgen, Interviews und Fachartikeln. Fotos: SiliconANGLE, Walden Robotics, MIT CSAIL, UC Berkeley, adriengaidon.com. Sverkaus steht in keiner Verbindung zu den zitierten Personen oder ihren Organisationen."
+ "s414": "Zitate aus öffentlichen Vorträgen, Interviews und Fachartikeln. Fotos: SiliconANGLE, Walden Robotics, MIT CSAIL, UC Berkeley, adriengaidon.com. Sverkaus steht in keiner Verbindung zu den zitierten Personen oder ihren Organisationen.",
+ "s415": "<a href=\"/privacy\">Datenschutz</a> <a href=\"/legal\">Rechtliches</a>"
 }

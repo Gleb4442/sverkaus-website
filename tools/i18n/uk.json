@@ -24,8 +24,6 @@
  "s036": "Запропонувати операцію <span aria-hidden=\"true\">→</span>",
  "s037": "Дані сьогодні.<br><span class=\"b\">Впровадження далі.</span>",
  "s039": "<a href=\"mailto:gleb@sverkaus.com?subject=Pilot%20Requirements%20-%20Sverkaus\">gleb@sverkaus.com</a>",
- "s040": "Україна · Німеччина та Польща — під проєкт",
- "s044": "Sverkaus Physical AI Data Lab",
  "s045": "Методологія збору та Edge QA — Sverkaus Physical AI Data Lab",
  "s046": "Як Sverkaus планує, збирає й перевіряє дані для навчання роботів: треки A/B/C, Edge QA на місці, дві контрольні точки, рушій даних, LeRobot/RLDS/MCAP/HDF5.",
  "s047": "Методологія збору, Edge QA та перенесення політик — Sverkaus Physical AI Data Lab",
@@ -286,7 +284,6 @@
  "s308": "Відкрийте свій майданчик.",
  "s309": "<a href=\"/methodology\">Специфікації</a> <span aria-hidden=\"true\">·</span> <a href=\"/compare\">Порівняння</a> <span aria-hidden=\"true\">·</span> <a href=\"/domains\">Галузі</a> <span aria-hidden=\"true\">·</span> <a href=\"/formats\">Формати</a> <span aria-hidden=\"true\">·</span> <a href=\"/partners\">Для майданчиків</a>",
  "s310": "<a href=\"/methodology\">Специфікації</a>\n            <a href=\"/partners\">Для майданчиків</a>\n            <a href=\"/compare\">Порівняння</a>\n            <a href=\"/careers\">Кар’єра</a>\n            <a href=\"mailto:gleb@sverkaus.com\">gleb@sverkaus.com</a>",
- "s311": "<a href=\"/privacy\">Приватність</a> <a href=\"/legal\">Правова інформація</a> <a href=\"/llms.txt\">llms.txt</a>",
  "s312": "<span class=\"a\">Різноманіття важливіше за обсяг.</span> <span class=\"b\">Багато майданчиків, інструментів і рук. А не один верстак по колу.</span>",
  "s313": "<span class=\"a\">Вдалі результати й&nbsp;брак.</span> <span class=\"b\">Усе розмічено.</span>",
  "s314": "Результати й помилки",
@@ -359,7 +356,6 @@
  "s396": "Ім’я та компанія (необов’язково)",
  "s397": "Ваше запитання",
  "s398": "Що ви хочете дізнатися?",
- "s399": "Зручніше поштою? <a href=\"mailto:gleb@sverkaus.com?subject=Pilot%20Requirements%20-%20Sverkaus\">gleb@sverkaus.com</a>",
  "s400": "Чому на місці",
  "s401": "<span class=\"a\">Роботи вчаться там, де відбувається робота.</span> <span class=\"b\">Про це кажуть і ті, хто їх створює.</span>",
  "s403": "Дані з реального впровадження не можна купити. Їх треба заробити.",
@@ -368,5 +364,6 @@
  "s407": "Сильнішим моделям на місці потрібно менше виправлень, але з них вони покращуються більше.",
  "s409": "Реальний світ — найкраща модель: він завжди актуальний і містить кожну деталь.",
  "s410": "Реальні роботи можуть збирати дані, поки виконують корисну роботу: водять таксі чи сортують посилки.",
- "s414": "Цитати з публічних виступів, інтерв’ю та публікацій. Фото: SiliconANGLE, Walden Robotics, MIT CSAIL, UC Berkeley, adriengaidon.com. Sverkaus не пов’язаний із цитованими людьми чи їхніми організаціями."
+ "s414": "Цитати з публічних виступів, інтерв’ю та публікацій. Фото: SiliconANGLE, Walden Robotics, MIT CSAIL, UC Berkeley, adriengaidon.com. Sverkaus не пов’язаний із цитованими людьми чи їхніми організаціями.",
+ "s415": "<a href=\"/privacy\">Приватність</a> <a href=\"/legal\">Правова інформація</a>"
 }

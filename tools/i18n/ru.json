@@ -24,8 +24,6 @@
  "s036": "Предложить операцию <span aria-hidden=\"true\">→</span>",
  "s037": "Данные сегодня.<br><span class=\"b\">Дальше — внедрение.</span>",
  "s039": "<a href=\"mailto:gleb@sverkaus.com?subject=Pilot%20Requirements%20-%20Sverkaus\">gleb@sverkaus.com</a>",
- "s040": "Украина · Германия и Польша — под проект",
- "s044": "Sverkaus Physical AI Data Lab",
  "s045": "Методология сбора данных и контроль качества на месте — Sverkaus Physical AI Data Lab",
  "s046": "Как Sverkaus планирует, собирает и проверяет данные для обучения роботов: треки сбора A/B/C, контроль качества на месте, два контрольных этапа, шестиэтапный движок данных и поставка в LeRobot, RLDS, MCAP или HDF5.",
  "s047": "Методология сбора данных, контроль качества на месте и перенос политик — Sverkaus Physical AI Data Lab",
@@ -286,7 +284,6 @@
  "s308": "Откройте свою площадку.",
  "s309": "<a href=\"/methodology\">Спецификации</a> <span aria-hidden=\"true\">·</span> <a href=\"/compare\">Сравнение</a> <span aria-hidden=\"true\">·</span> <a href=\"/domains\">Отрасли</a> <span aria-hidden=\"true\">·</span> <a href=\"/formats\">Форматы</a> <span aria-hidden=\"true\">·</span> <a href=\"/partners\">Для площадок</a>",
  "s310": "<a href=\"/methodology\">Спецификации</a>\n            <a href=\"/partners\">Для площадок</a>\n            <a href=\"/compare\">Сравнение</a>\n            <a href=\"/careers\">Карьера</a>\n            <a href=\"mailto:gleb@sverkaus.com\">gleb@sverkaus.com</a>",
- "s311": "<a href=\"/privacy\">Конфиденциальность</a> <a href=\"/legal\">Правовая информация</a> <a href=\"/llms.txt\">llms.txt</a>",
  "s312": "<span class=\"a\">Разнообразие важнее объёма.</span> <span class=\"b\">Много площадок, инструментов и рук. А не один верстак по кругу.</span>",
  "s313": "<span class=\"a\">Удачные результаты и брак.</span> <span class=\"b\">Всё размечено.</span>",
  "s314": "Результаты и ошибки",
@@ -359,7 +356,6 @@
  "s396": "Имя и компания (необязательно)",
  "s397": "Ваш вопрос",
  "s398": "Что вы хотите узнать?",
- "s399": "Удобнее почтой? <a href=\"mailto:gleb@sverkaus.com?subject=Pilot%20Requirements%20-%20Sverkaus\">gleb@sverkaus.com</a>",
  "s400": "Почему на месте",
  "s401": "<span class=\"a\">Роботы учатся там, где идёт работа.</span> <span class=\"b\">Об этом говорят и те, кто их создаёт.</span>",
  "s403": "Данные из реального внедрения нельзя купить. Их нужно заработать.",
@@ -368,5 +364,6 @@
  "s407": "Сильным моделям на месте нужно меньше исправлений, но из них они улучшаются сильнее.",
  "s409": "Реальный мир — лучшая модель: он всегда актуален и содержит каждую деталь.",
  "s410": "Реальные роботы могут собирать данные, пока делают полезную работу: водят такси или сортируют посылки.",
- "s414": "Цитаты из публичных выступлений, интервью и публикаций. Фото: SiliconANGLE, Walden Robotics, MIT CSAIL, UC Berkeley, adriengaidon.com. Sverkaus не связан с цитируемыми людьми и их организациями."
+ "s414": "Цитаты из публичных выступлений, интервью и публикаций. Фото: SiliconANGLE, Walden Robotics, MIT CSAIL, UC Berkeley, adriengaidon.com. Sverkaus не связан с цитируемыми людьми и их организациями.",
+ "s415": "<a href=\"/privacy\">Конфиденциальность</a> <a href=\"/legal\">Правовая информация</a>"
 }

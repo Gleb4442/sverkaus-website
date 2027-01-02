@@ -34,7 +34,7 @@ Used so far:
     gaidon   sa-gaidon.jpg (SiliconANGLE) --crop 0,40,2220,1289 --keep-x 1160,2220 --fade-y 760,1080
     tedrake  Walden Robotics photo via IEEE Spectrum (2000 px) --place 0.45,0.70 --fade-y 1840,2000 --soft-margin
     brooks   people.csail.mit.edu/brooks (400 px) --upscale EDSR_x4.pb --backdrop --size 0.86 --fade-from 0.8
-    goldberg autolab.berkeley.edu (512 px) --upscale EDSR_x4.pb --backdrop
+    goldberg goldberg.berkeley.edu/ken-photos (UC Berkeley headshot, 2147 px) --crop 250,480,1850,2080 --backdrop --size 0.66 --top 0
     gaidon-portrait  adriengaidon.com (814 px) --backdrop --size 0.5 --top 0.03
 """
 import argparse
